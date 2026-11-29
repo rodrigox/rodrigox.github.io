@@ -95,9 +95,9 @@
   }
   .layer{position:absolute;inset:0;background-repeat:repeat-x;background-size:auto 100%;will-change:background-position;}
   .layer.far{background-image:url(../assets/rubys-flame/hero_far.webp);animation:scrollFar 70s linear infinite;}
-  .layer.mid{background-image:url(../assets/rubys-flame/hero_mid.webp);background-position:0 100%;animation:scrollMid 32s linear infinite;opacity:.95;}
+  .layer.mid{background-image:url(../assets/rubys-flame/hero_mid.webp?v=3);background-position:0 100%;animation:scrollMid 64s linear infinite;opacity:.95;}
   @keyframes scrollFar{to{background-position:calc(var(--h) * -1.77917) 0;}}
-  @keyframes scrollMid{to{background-position:calc(var(--h) * -1.5) 100%;}}
+  @keyframes scrollMid{to{background-position:calc(var(--h) * -5.06096) 100%;}}
   .hero .shade{
     position:absolute;inset:0;z-index:1;pointer-events:none;
     background:
@@ -140,7 +140,8 @@
     background:rgba(7,6,13,.6);border:1px solid rgba(255,216,138,.28);color:var(--gold);
   }
 
-  .flight{position:relative;justify-self:center;width:min(440px,100%);}
+  /* --mx/--my: Ruby's mouth inside the sprite frame, where the fireballs start */
+  .flight{--mx:89%;--my:62%;position:relative;justify-self:center;width:min(440px,100%);}
   .ruby{
     position:relative;width:100%;aspect-ratio:400/289;
     animation:bob 2.6s ease-in-out infinite;
@@ -154,15 +155,13 @@
     50%{transform:translateY(12px) rotate(1.5deg);}
   }
   .shot{
-    position:absolute;left:88%;top:30%;width:22px;height:22px;border-radius:50%;z-index:-1;
-    background:radial-gradient(circle,#fff 0 22%,#ffe08a 40%,#ff9a2e 62%,rgba(255,90,20,0) 72%);
-    box-shadow:0 0 18px 6px rgba(255,140,40,.55);
-    opacity:0;animation:fire 1.6s linear infinite;
+    --w:121px;--h2:76px;
+    position:absolute;left:calc(var(--mx) - 20px);top:calc(var(--my) - var(--h2) / 2);width:var(--w);height:var(--h2);z-index:1;pointer-events:none;
+    background:url(../assets/rubys-flame/ruby_fireball.webp) 0 0 / calc(var(--w) * 47) var(--h2) no-repeat;
+    filter:drop-shadow(0 0 10px rgba(255,130,30,.55));transform-origin:left center;
+    opacity:0;animation:fire 1.6s linear infinite,burn 3.92s steps(47) infinite;
   }
-  .shot::after{
-    content:"";position:absolute;right:60%;top:30%;width:64px;height:40%;border-radius:999px;
-    background:linear-gradient(90deg,rgba(255,120,30,0),rgba(255,170,60,.85));filter:blur(2px);
-  }
+  @keyframes burn{to{background-position:calc(var(--w) * -47) 0;}}
   .shot:nth-child(2){animation-delay:.4s;}
   .shot:nth-child(3){animation-delay:.8s;}
   .shot:nth-child(4){animation-delay:1.2s;}
@@ -395,7 +394,7 @@
     .hero .shade{background:
       radial-gradient(ellipse 80% 40% at 50% 22%,rgba(255,122,26,.22),transparent 70%),
       linear-gradient(180deg,rgba(5,6,14,.35) 0%,rgba(5,6,14,.55) 30%,rgba(5,6,14,.86) 55%,rgba(5,6,14,.9) 85%,var(--abyss) 100%);}
-    .shot{animation-name:fireM;}
+    .shot{--w:86px;--h2:54px;animation-name:fireM,burn;}
     @keyframes fireM{0%{transform:translateX(0) scale(.4);opacity:0;}8%{opacity:1;transform:translateX(20px) scale(.9);}80%{opacity:1;}100%{transform:translateX(42vw) scale(.8);opacity:0;}}
     .legend{grid-template-columns:repeat(2,minmax(0,1fr));}
     .figure.egg{grid-column:1 / -1;order:-1;}
