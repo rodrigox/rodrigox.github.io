@@ -187,6 +187,14 @@
   footer a{text-decoration:underline;}
   footer .flinks{display:flex;gap:18px;flex-wrap:wrap;}
 
+  /* ---- Ruby's Flame ---- */
+  .rubys{background:linear-gradient(180deg,#2a0f14,#140a12);}
+  .rubys .feature{max-width:760px;margin:0 auto 28px;border-radius:18px;border:5px solid var(--shadow);box-shadow:0 10px 24px rgba(0,0,0,.35);}
+  .rf-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:32px;}
+  .rf-grid img{border-radius:12px;border:4px solid var(--shadow);}
+  .rubys .cta-row{justify-content:center;}
+  @media (max-width:640px){.rf-grid{grid-template-columns:1fr;}}
+
   @media (max-width:860px){
     .hero-inner{grid-template-columns:1fr;text-align:center;}
     .hero p.tagline{margin-left:auto;margin-right:auto;}
@@ -210,6 +218,7 @@
       <a href="#features">Features</a>
       <a href="#screens">Screenshots</a>
       <a href="#tiers">Speed tiers</a>
+      <a href="#rubys-flame">Ruby's Flame</a>
     </div>
     <a class="nav-cta" href="https://play.google.com/store/apps/details?id=com.rodrigox.droporpop" target="_blank" rel="noopener">Get it free</a>
   </div>
@@ -354,12 +363,33 @@
   </div>
 </section>
 
+<section class="rubys" id="rubys-flame">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">ALSO BY RODRIGOX</span>
+      <h2>Ruby's Flame: Dragon Flight</h2>
+      <p>Fly deep underground, breathe fire and rescue the last spark. Twenty Cantos, twenty Guardians, one brave little dragon.</p>
+    </div>
+    <img class="feature" src="assets/rubys-flame/feature_1024x500.jpg" alt="Ruby's Flame feature art" width="1024" height="500" loading="lazy">
+    <div class="rf-grid">
+      <img src="assets/rubys-flame/04_lets_fly.jpg" alt="Ruby flying through a cave" loading="lazy">
+      <img src="assets/rubys-flame/05_breathe_fire.jpg" alt="Ruby breathing fire" loading="lazy">
+      <img src="assets/rubys-flame/06_map_of_cantos.jpg" alt="Map of Cantos" loading="lazy">
+    </div>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.rodrigox.rubysflame" target="_blank" rel="noopener">Get it on Google Play</a>
+      <a class="btn btn-ghost" href="https://rodrigox.github.io/rubys-flame-privacy/" target="_blank" rel="noopener">Privacy Policy</a>
+    </div>
+  </div>
+</section>
+
 <footer>
   <div class="wrap">
-    <div>© <span id="yr"></span> rodrigox — DROP OR POP</div>
+    <div>© <span id="yr"></span> rodrigox — DROP OR POP · Ruby's Flame</div>
     <div class="flinks">
       <a href="https://play.google.com/store/apps/details?id=com.rodrigox.droporpop" target="_blank" rel="noopener">Google Play</a>
       <a href="https://rodrigox.github.io/droporpop-privacy/" target="_blank" rel="noopener">Privacy Policy</a>
+      <a href="https://rodrigox.github.io/rubys-flame-privacy/" target="_blank" rel="noopener">Ruby's Flame Privacy</a>
     </div>
   </div>
 </footer>
