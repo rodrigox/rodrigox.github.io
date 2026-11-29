@@ -25,6 +25,7 @@
   section{padding:36px 0;}
   h2{text-align:center;font-size:30px;margin:0 0 22px;}
   .story{max-width:640px;margin:0 auto;text-align:center;}
+  .video{display:block;width:100%;max-width:900px;height:auto;margin:0 auto;border-radius:14px;border:2px solid #4a2030;background:#000;}
   .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
   .card{background:#22101a;border:1px solid #4a2030;border-radius:14px;padding:18px;}
   .card h3{margin:0 0 6px;font-size:18px;}
@@ -50,6 +51,13 @@
   </div>
 </header>
 <main class="wrap">
+  <section>
+    <h2>Gameplay</h2>
+    <video class="video" controls playsinline preload="metadata" width="1280" height="592" poster="../assets/rubys-flame/gameplay_poster.jpg">
+      <source src="../assets/rubys-flame/gameplay.mp4" type="video/mp4">
+      <a href="../assets/rubys-flame/gameplay.mp4">Watch the gameplay video</a>
+    </video>
+  </section>
   <section class="story">
     <h2>The story</h2>
     <p>Deep underground, the cold villain Nix has stolen the last egg of the dragons: the Spark. Only Ruby, a small and stubborn dragon, can fly down and bring it home.</p>
