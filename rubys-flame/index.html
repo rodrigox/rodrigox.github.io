@@ -230,7 +230,8 @@
   .figure.egg .art::before{background:radial-gradient(circle,rgba(255,210,120,.75),transparent 65%);animation:pulse 3s ease-in-out infinite;}
   .figure.egg .art > img{height:170px;animation:egg 3s ease-in-out infinite;}
   .figure.warm .ruby{width:300px;max-width:100%;}
-  .figure.cold .art > img{width:270px;max-width:100%;height:auto;}
+  .nix{position:relative;z-index:1;width:270px;max-width:100%;aspect-ratio:320/240;overflow:hidden;animation:bob 3.4s ease-in-out -1.1s infinite;}
+  .nix img{position:absolute;top:0;left:0;width:3400%;max-width:none;height:100%;animation:flap 3.40s steps(34) infinite;}
   @keyframes pulse{0%,100%{opacity:.6;transform:scale(.92);}50%{opacity:1;transform:scale(1.08);}}
   @keyframes egg{0%,100%{transform:rotate(-3deg);}50%{transform:rotate(3deg);}}
   .figure h3{font-size:22px;margin-top:8px;}
@@ -557,7 +558,7 @@
         <p>The last dragon egg.</p>
       </div>
       <div class="figure cold">
-        <div class="art"><img src="../assets/rubys-flame/nix.webp" alt="Nix, an icy winged creature" width="384" height="271" loading="lazy"></div>
+        <div class="art"><div class="nix" role="img" aria-label="Nix, an icy winged creature, flying"><img src="../assets/rubys-flame/nix_fly.webp" alt="" width="10880" height="240" loading="lazy"></div></div>
         <h3>Nix</h3>
         <p>The cold villain who stole it.</p>
       </div>
