@@ -4,11 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Games by rodrigox — Ruby's Flame and Drop or Pop</title>
-<meta name="description" content="Drop or Pop and Ruby's Flame: free mobile games by rodrigox on Google Play. A fable of fire and cold, and a one-tap reflex arcade with real-time duels.">
+<meta name="description" content="Drop or Pop and Ruby's Flame: free mobile games by rodrigox on Google Play and the App Store. A fable of fire and cold, and a one-tap reflex arcade with real-time duels.">
 <meta name="theme-color" content="#07060d">
 <meta property="og:title" content="Games by rodrigox">
-<meta property="og:description" content="Ruby's Flame and Drop or Pop, free on Google Play.">
-<meta property="og:image" content="assets/rubys-flame/feature_1024x500.jpg">
+<meta property="og:description" content="Ruby's Flame and Drop or Pop, free on Google Play and the App Store.">
+<meta property="og:image" content="https://rodrigox.github.io/assets/rubys-flame/feature_1024x500.jpg">
+<meta property="og:url" content="https://rodrigox.github.io/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://rodrigox.github.io/">
 <link rel="icon" href="assets/icon_512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,7 +30,7 @@
   img{max-width:100%;height:auto;display:block;}
   a{color:inherit;}
   h1,h2,h3{margin:0;line-height:1.1;}
-  p{margin:0;}
+  p{margin:0;text-wrap:pretty;}
   .wrap{max-width:1560px;margin:0 auto;padding:0 var(--pad);}
   :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px;}
 
@@ -62,8 +66,9 @@
   .game .pitch{font-size:clamp(18px,1.4vw,21px);line-height:1.5;max-width:580px;margin-bottom:18px;}
   .chips{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0 0 22px;list-style:none;}
   .chips li{font-size:14px;font-weight:700;padding:5px 12px;border-radius:999px;}
-  .actions{display:flex;flex-wrap:wrap;gap:12px;}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 24px;border-radius:14px;text-decoration:none;font-weight:700;font-size:17px;transition:transform .15s ease,box-shadow .2s,filter .2s,background .2s,border-color .2s;}
+  .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:520px;}
+  .actions .btn-main{grid-column:1 / -1;}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 18px;white-space:nowrap;border-radius:14px;text-decoration:none;font-weight:700;font-size:17px;transition:transform .15s ease,box-shadow .2s,filter .2s,background .2s,border-color .2s;}
   .btn:hover{transform:translateY(-2px);}
   .btn svg{width:22px;height:22px;flex:none;}
 
@@ -125,6 +130,9 @@
   @media (max-width:860px){
     .top-grid{grid-template-columns:1fr;}
   }
+  @media (max-width:379px){
+    .actions{grid-template-columns:1fr;}
+  }
   @media (max-width:560px){
     body{font-size:17px;}
     .game{border-radius:22px;}
@@ -133,14 +141,13 @@
     .ruby{width:74%;right:2%;}
     .phones figure{width:30%;border-width:4px;border-radius:16px;}
     .phones figure:nth-child(2){width:34%;}
-    .btn{width:100%;}
-    footer .col a{padding:6px 0;}
+    footer .col a{padding:10px 0;}
+    .btn{padding:0 12px;gap:8px;}
   }
   @media (orientation:landscape) and (max-height:500px) and (max-width:1000px){
     .games{grid-template-columns:repeat(2,minmax(0,1fr));}
     .game .art{min-height:240px;}
     .game .pitch{font-size:16px;}
-    .btn{width:auto;}
   }
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation:none !important;transition:none !important;}
@@ -165,7 +172,7 @@
       <h1>Small games, made with <em>a lot of heart</em></h1>
     </div>
     <div>
-      <p class="lede">Two mobile games, both free on Google Play: a fable of fire and cold about a very small dragon, and a one-tap reflex arcade you can play against your friends.</p>
+      <p class="lede">Two mobile games, free on Google Play and the App Store: a fable of fire and cold about a very small dragon, and a one-tap reflex arcade you can play against your friends.</p>
       <nav class="jump" aria-label="Games">
         <a href="rubys-flame/"><img src="assets/rubys-flame/icon_512.jpg" alt="" width="34" height="34">Ruby's Flame</a>
         <a href="drop-or-pop/"><img src="assets/icon_512.png" alt="" width="34" height="34">Drop or Pop</a>
