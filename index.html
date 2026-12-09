@@ -3,46 +3,229 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Games by rodrigox</title>
-<meta name="description" content="Drop or Pop and Ruby's Flame: games by rodrigox.">
+<title>Games by rodrigox — Ruby's Flame and Drop or Pop</title>
+<meta name="description" content="Drop or Pop and Ruby's Flame: free mobile games by rodrigox on Google Play. A fable of fire and cold, and a one-tap reflex arcade with real-time duels.">
+<meta name="theme-color" content="#07060d">
+<meta property="og:title" content="Games by rodrigox">
+<meta property="og:description" content="Ruby's Flame and Drop or Pop, free on Google Play.">
+<meta property="og:image" content="assets/rubys-flame/feature_1024x500.jpg">
 <link rel="icon" href="assets/icon_512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+SC:wght@700&family=Alegreya+Sans:wght@400;500;700&family=Cinzel:wght@700;800&family=Silkscreen&display=swap" rel="stylesheet">
 <style>
+  :root{
+    --abyss:#07060d;--night:#0d0c18;--stone:#161526;
+    --ember:#ff7a1a;--flame:#ffb347;--gold:#ffd88a;--ice:#9fdcff;--parch:#f6e7cf;--muted:#c4b6a9;
+    --fire-grad:linear-gradient(180deg,#ffd27a 0%,#ff9a3c 45%,#e2501c 100%);
+    --pad:clamp(16px,4vw,56px);
+  }
   *{box-sizing:border-box;}
-  body{margin:0;font-family:'Nunito',sans-serif;line-height:1.6;}
+  html{overflow-x:hidden;}
+  body{margin:0;background:var(--abyss);color:var(--parch);font-family:'Alegreya Sans',system-ui,sans-serif;font-size:18px;line-height:1.6;overflow-x:hidden;}
   img{max-width:100%;height:auto;display:block;}
   a{color:inherit;}
-  .wrap{max-width:1040px;margin:0 auto;padding:0 20px;}
-  body{background:#0f0d1f;color:#fff6e6;min-height:100vh;}
-  h1{font-family:'Cinzel',serif;text-align:center;margin:48px 0 32px;font-size:clamp(28px,5vw,40px);}
-  .games{display:grid;grid-template-columns:1fr 1fr;gap:22px;padding-bottom:48px;}
-  .game{display:flex;flex-direction:column;align-items:center;text-align:center;text-decoration:none;background:#171f38;border:2px solid #2c3760;border-radius:18px;padding:28px 20px;}
-  .game:hover,.game:focus-visible{border-color:#ffb233;}
-  .game img{width:128px;height:128px;border-radius:26px;}
-  .game h2{margin:18px 0 6px;font-size:22px;}
-  .game p{margin:0;opacity:.8;}
-  footer{text-align:center;font-size:14px;opacity:.65;padding-bottom:30px;}
-  @media (max-width:620px){.games{grid-template-columns:1fr;}}
+  h1,h2,h3{margin:0;line-height:1.1;}
+  p{margin:0;}
+  .wrap{max-width:1560px;margin:0 auto;padding:0 var(--pad);}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px;}
+
+  /* ---------- header ---------- */
+  .top{position:relative;overflow:hidden;isolation:isolate;padding:clamp(44px,5.5vw,84px) 0 clamp(36px,4vw,60px);}
+  .top::before{content:"";position:absolute;inset:0;z-index:-2;background:url(assets/rubys-flame/hero_far.webp) center/cover no-repeat;opacity:.45;}
+  .top::after{content:"";position:absolute;inset:0;z-index:-1;background:
+    radial-gradient(ellipse 40% 60% at 20% 40%,rgba(255,122,26,.18),transparent 70%),
+    radial-gradient(ellipse 40% 60% at 85% 50%,rgba(82,184,255,.16),transparent 70%),
+    linear-gradient(180deg,rgba(7,6,13,.55),rgba(7,6,13,.75) 60%,var(--abyss));}
+  .embers{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;}
+  .embers i{position:absolute;bottom:-20px;width:5px;height:5px;border-radius:50%;background:#ffcf7a;box-shadow:0 0 8px 2px rgba(255,122,26,.9);animation:rise linear infinite;opacity:0;}
+  .embers i.cold{background:#e8f7ff;box-shadow:0 0 8px 2px rgba(120,200,255,.8);width:3px;height:3px;}
+  @keyframes rise{0%{transform:translate(0,0);opacity:0;}10%{opacity:1;}100%{transform:translate(var(--dx,40px),-520px);opacity:0;}}
+  .top-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px clamp(28px,5vw,90px);align-items:end;}
+  .kicker{display:inline-flex;align-items:center;gap:10px;margin-bottom:14px;font-family:'Alegreya SC';font-weight:700;font-size:14px;letter-spacing:.24em;color:var(--flame);}
+  .kicker::before,.kicker::after{content:"";width:7px;height:7px;transform:rotate(45deg);background:currentColor;box-shadow:0 0 10px var(--ember);}
+  h1{font-family:'Cinzel',serif;font-weight:800;font-size:clamp(38px,5.2vw,80px);color:#fff3e0;text-shadow:0 3px 0 #000,0 0 40px rgba(255,122,26,.3);text-wrap:balance;}
+  h1 em{font-style:normal;text-shadow:none;background:var(--fire-grad);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 rgba(0,0,0,.9));}
+  .lede{font-size:clamp(18px,1.5vw,22px);color:var(--muted);max-width:580px;}
+  .jump{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;}
+  .jump a{display:inline-flex;align-items:center;gap:10px;padding:7px 18px 7px 7px;border-radius:999px;text-decoration:none;font-weight:700;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);transition:background .2s,border-color .2s,transform .2s;}
+  .jump a:hover{background:rgba(255,179,71,.12);border-color:rgba(255,179,71,.45);transform:translateY(-2px);}
+  .jump img{width:34px;height:34px;border-radius:9px;}
+
+  /* ---------- game cards ---------- */
+  .games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,28px);padding-bottom:clamp(56px,6vw,96px);}
+  .game{--cp:clamp(24px,2.6vw,44px);position:relative;isolation:isolate;overflow:hidden;border-radius:28px;display:flex;flex-direction:column;padding:var(--cp);box-shadow:0 30px 80px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.1);transition:transform .35s ease,box-shadow .35s ease,border-color .35s;}
+  .game:hover{transform:translateY(-6px);}
+  .game .stage{position:absolute;inset:0;z-index:-1;overflow:hidden;}
+  .game .art{position:relative;flex:1;min-height:clamp(300px,25vw,400px);margin:calc(-1 * var(--cp)) calc(-1 * var(--cp)) 20px;}
+  .game h2{font-size:clamp(30px,2.8vw,44px);margin-bottom:10px;}
+  .game .pitch{font-size:clamp(18px,1.4vw,21px);line-height:1.5;max-width:580px;margin-bottom:18px;}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0 0 22px;list-style:none;}
+  .chips li{font-size:14px;font-weight:700;padding:5px 12px;border-radius:999px;}
+  .actions{display:flex;flex-wrap:wrap;gap:12px;}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 24px;border-radius:14px;text-decoration:none;font-weight:700;font-size:17px;transition:transform .15s ease,box-shadow .2s,filter .2s,background .2s,border-color .2s;}
+  .btn:hover{transform:translateY(-2px);}
+  .btn svg{width:22px;height:22px;flex:none;}
+
+  /* Ruby's Flame card */
+  .rf{border-color:rgba(255,179,71,.3);}
+  .rf:hover{border-color:rgba(255,179,71,.6);box-shadow:0 36px 90px rgba(0,0,0,.6),0 0 60px rgba(255,110,30,.2);}
+  .rf .stage{background:#0b0a14;}
+  .rf .stage .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s ease;}
+  .rf:hover .stage .bg{transform:scale(1.04);}
+  .rf .stage::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 40% at 62% 30%,rgba(255,122,26,.25),transparent 70%),linear-gradient(180deg,rgba(7,6,13,.2) 0%,rgba(7,6,13,.15) 38%,rgba(7,6,13,.9) 62%,var(--abyss) 100%);}
+  .rf .logo{position:absolute;left:var(--cp);top:var(--cp);width:min(300px,48%);filter:drop-shadow(0 6px 20px rgba(0,0,0,.7)) drop-shadow(0 0 24px rgba(255,110,20,.35));}
+  .ruby{position:absolute;right:4%;bottom:0;width:min(420px,60%);aspect-ratio:400/289;animation:bob 2.6s ease-in-out infinite;filter:drop-shadow(0 16px 20px rgba(0,0,0,.55)) drop-shadow(0 0 24px rgba(255,110,30,.4));}
+  .ruby .frames{position:absolute;inset:0;overflow:hidden;}
+  .ruby .frames img{position:absolute;top:0;left:0;width:1900%;max-width:none;height:100%;animation:flap 1.05s steps(19) infinite;}
+  @keyframes flap{to{transform:translateX(-100%);}}
+  @keyframes bob{0%,100%{transform:translateY(-10px) rotate(-1.5deg);}50%{transform:translateY(10px) rotate(1.5deg);}}
+  .rf .tag{font-family:'Alegreya SC';font-weight:700;letter-spacing:.28em;font-size:14px;color:var(--gold);margin-bottom:6px;}
+  .rf h2{font-family:'Cinzel',serif;font-weight:800;color:#fff3e0;text-shadow:0 2px 0 #000,0 0 30px rgba(255,122,26,.3);}
+  .rf .pitch{color:#f3e6d6;}
+  .rf .chips li{background:rgba(7,6,13,.65);border:1px solid rgba(255,216,138,.3);color:var(--gold);}
+  .rf .btn-main{color:#2a0d02;background:var(--fire-grad);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 0 0 2px #5c1d05,0 10px 28px rgba(255,90,20,.4);font-family:'Cinzel';font-weight:800;}
+  .rf .btn-alt{color:var(--parch);border:1px solid rgba(255,216,138,.4);background:rgba(7,6,13,.55);}
+  .rf .btn-alt:hover{border-color:var(--gold);}
+
+  /* Drop or Pop card: keeps the bright arcade look of its own page */
+  .dop{--ink:#0f0d1f;--orange:#ffb233;border-color:rgba(82,184,255,.35);color:#fff6e6;}
+  .dop:hover{border-color:rgba(255,178,51,.7);box-shadow:0 36px 90px rgba(0,0,0,.6),0 0 60px rgba(82,184,255,.2);}
+  .dop .stage{background:linear-gradient(180deg,#171f38,#0f0d1f);}
+  .dop .art{background:linear-gradient(180deg,#4fa8e8 0%,#8fd0f2 70%,#bfe6c9 100%);overflow:hidden;border-bottom:3px solid #0a0817;}
+  .dop .art svg{position:absolute;left:0;bottom:-2px;width:100%;height:100px;}
+  .cloud{position:absolute;background:#fff;border-radius:50%;opacity:.9;}
+  .phones{position:absolute;left:0;right:0;top:clamp(22px,2.4vw,36px);display:flex;justify-content:center;align-items:flex-start;}
+  .phones figure{margin:0 -16px;width:min(150px,24%);border-radius:22px;border:5px solid #0a0817;overflow:hidden;background:#0a0817;box-shadow:0 18px 30px rgba(0,0,0,.35);transition:transform .45s ease;}
+  .phones figure:nth-child(1){transform:rotate(-8deg) translateY(28px);}
+  .phones figure:nth-child(2){position:relative;z-index:1;width:min(176px,28%);}
+  .phones figure:nth-child(3){transform:rotate(8deg) translateY(28px);}
+  .dop:hover .phones figure:nth-child(1){transform:rotate(-11deg) translate(-10px,22px);}
+  .dop:hover .phones figure:nth-child(3){transform:rotate(11deg) translate(10px,22px);}
+  .badge{position:absolute;z-index:2;right:clamp(20px,4vw,60px);top:clamp(20px,3vw,40px);font-family:'Silkscreen';font-size:14px;background:#ed544d;color:#fff;padding:8px 12px;border-radius:10px;border:2px solid #0a0817;box-shadow:0 3px 0 #0a0817;transform:rotate(9deg);}
+  .dop .tag{font-family:'Silkscreen';font-size:13px;letter-spacing:.06em;color:var(--orange);margin-bottom:8px;}
+  .dop h2{font-family:'Silkscreen';font-weight:400;color:var(--orange);text-shadow:3px 3px 0 #0a0817,-1px -1px 0 #0a0817,1px -1px 0 #0a0817,-1px 1px 0 #0a0817;letter-spacing:1px;}
+  .dop .pitch{color:#e9e6f5;}
+  .dop .chips li{background:#212a4a;border:2px solid #0a0817;color:#fff6e6;}
+  .dop .btn-main{font-family:'Silkscreen';font-weight:400;font-size:15px;background:var(--orange);color:var(--ink);border:3px solid #0a0817;box-shadow:0 5px 0 #0a0817;}
+  .dop .btn-alt{background:#171f38;color:#fff6e6;border:3px solid #0a0817;box-shadow:0 5px 0 #0a0817;}
+
+  footer{background:#050409;border-top:1px solid rgba(255,179,71,.15);padding:30px 0;font-size:15px;color:var(--muted);}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:flex-start;justify-content:space-between;}
+  footer h3{font-family:'Alegreya SC';font-size:14px;letter-spacing:.16em;color:var(--flame);margin-bottom:6px;}
+  footer .col{display:flex;flex-direction:column;gap:2px;}
+  footer .cols{display:flex;flex-wrap:wrap;gap:16px 56px;}
+  footer a{text-decoration:none;color:var(--parch);transition:color .2s;}
+  footer a:hover{color:var(--flame);}
+
+  @media (max-width:1100px){
+    .games{grid-template-columns:1fr;}
+    .game .art{min-height:380px;}
+  }
+  @media (max-width:860px){
+    .top-grid{grid-template-columns:1fr;}
+  }
+  @media (max-width:560px){
+    body{font-size:17px;}
+    .game{border-radius:22px;}
+    .game .art{min-height:300px;}
+    .rf .logo{width:62%;}
+    .ruby{width:74%;right:2%;}
+    .phones figure{width:30%;border-width:4px;border-radius:16px;}
+    .phones figure:nth-child(2){width:34%;}
+    .btn{width:100%;}
+    footer .col a{padding:6px 0;}
+  }
+  @media (orientation:landscape) and (max-height:500px) and (max-width:1000px){
+    .games{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .game .art{min-height:240px;}
+    .game .pitch{font-size:16px;}
+    .btn{width:auto;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none !important;transition:none !important;}
+    .embers{display:none;}
+  }
 </style>
 </head>
 <body>
-<main class="wrap">
-  <h1>Games by rodrigox</h1>
-  <div class="games">
-    <a class="game" href="drop-or-pop/">
-      <img src="assets/icon_512.png" alt="" width="128" height="128">
-      <h2>DROP OR POP</h2>
-      <p>One-tap reflex arcade with real-time duels.</p>
-    </a>
-    <a class="game" href="rubys-flame/">
-      <img src="assets/rubys-flame/icon_512.jpg" alt="" width="128" height="128">
-      <h2>Ruby's Flame</h2>
-      <p>A brave little dragon on a fiery quest.</p>
-    </a>
+
+<header class="top">
+  <div class="embers" aria-hidden="true">
+    <i style="left:8%;animation-duration:9s;--dx:30px"></i>
+    <i class="cold" style="left:22%;animation-duration:12s;animation-delay:3s;--dx:-20px"></i>
+    <i style="left:37%;animation-duration:10s;animation-delay:5s;--dx:40px"></i>
+    <i class="cold" style="left:61%;animation-duration:13s;animation-delay:1s;--dx:-30px"></i>
+    <i style="left:78%;animation-duration:11s;animation-delay:6s;--dx:20px"></i>
+    <i class="cold" style="left:92%;animation-duration:12s;animation-delay:2s;--dx:-40px"></i>
   </div>
+  <div class="wrap top-grid">
+    <div>
+      <span class="kicker">GAMES BY RODRIGOX</span>
+      <h1>Small games, made with <em>a lot of heart</em></h1>
+    </div>
+    <div>
+      <p class="lede">Two mobile games, both free on Google Play: a fable of fire and cold about a very small dragon, and a one-tap reflex arcade you can play against your friends.</p>
+      <nav class="jump" aria-label="Games">
+        <a href="rubys-flame/"><img src="assets/rubys-flame/icon_512.jpg" alt="" width="34" height="34">Ruby's Flame</a>
+        <a href="drop-or-pop/"><img src="assets/icon_512.png" alt="" width="34" height="34">Drop or Pop</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main class="wrap games">
+  <article class="game rf">
+    <div class="stage" aria-hidden="true"><img class="bg" src="assets/rubys-flame/scene_i.webp" alt="" width="1600" height="900"></div>
+    <div class="art">
+      <img class="logo" src="assets/rubys-flame/rf_logo.webp" alt="" width="760" height="301">
+      <div class="ruby" role="img" aria-label="Ruby, a small red dragon, flying"><div class="frames"><img src="assets/rubys-flame/ruby_fly.webp" alt="" width="7600" height="289"></div></div>
+    </div>
+    <p class="tag">A FABLE OF FIRE AND COLD</p>
+    <h2>Ruby's Flame</h2>
+    <p class="pitch">The cold villain Nix stole the last dragon egg. Fly deep underground as Ruby, breathe fire through 20 Cantos, face their Guardians and bring the Spark home.</p>
+    <ul class="chips"><li>Free</li><li>Offline with Remove ads</li><li>20 Cantos</li><li>5 languages</li></ul>
+    <div class="actions">
+      <a class="btn btn-main" href="rubys-flame/">Enter the legend</a>
+      <a class="btn btn-alt" href="https://play.google.com/store/apps/details?id=com.rodrigox.rubysflame" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3.5v17c0 .4.2.7.5.9l9.6-9.4L3.5 2.6c-.3.2-.5.5-.5.9zM16.8 12l2.7-1.6c.7-.4.7-1.4 0-1.8L16.5 7 13.7 9.8 16.8 12zM4.3 21.4l9-8.8 2.4 2.4-9.9 6.9c-.5.3-1.1.1-1.5-.5zM4.3 2.6l9.9 6.9-2.4 2.4-9-8.8c.4-.6 1-.8 1.5-.5z"/></svg>Google Play</a>
+    </div>
+  </article>
+
+  <article class="game dop">
+    <div class="stage" aria-hidden="true"></div>
+    <div class="art">
+        <div class="cloud" style="width:90px;height:90px;top:40px;left:6%"></div>
+        <div class="cloud" style="width:60px;height:60px;top:70px;left:12%"></div>
+        <div class="cloud" style="width:70px;height:70px;top:120px;right:7%"></div>
+        <div class="cloud" style="width:44px;height:44px;top:96px;right:14%"></div>
+        <svg viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,220 0,140 160,55 300,120 470,30 640,110 820,60 980,130 1120,70 1200,100 1200,220" fill="#3a6ea8" opacity="0.55"/><polygon points="0,220 0,170 190,110 360,165 540,90 720,155 900,100 1080,160 1200,120 1200,220" fill="#4f86bd" opacity="0.65"/></svg>
+      <span class="badge" aria-hidden="true">FREE!</span>
+      <div class="phones">
+        <figure><img src="assets/home/dop_gameplay.webp" alt="Drop or Pop gameplay: a character on the beach between the down and up buttons" width="420" height="746"></figure>
+        <figure><img src="assets/home/dop_menu.webp" alt="Drop or Pop main menu with Start, Duel and Group buttons" width="420" height="746"></figure>
+        <figure><img src="assets/home/dop_multiplayer.webp" alt="A group match with several players" width="420" height="746"></figure>
+      </div>
+    </div>
+    <p class="tag">ONE-TAP REFLEX ARCADE</p>
+    <h2>DROP OR POP</h2>
+    <p class="pitch">Follow the command and react fast: POP up, DROP down, and push yourself from RELAXED all the way to GOD MODE.</p>
+    <ul class="chips"><li>Real-time 1v1 duels</li><li>Group matches, 3 to 6</li><li>7 characters</li><li>Global leaderboard</li></ul>
+    <div class="actions">
+      <a class="btn btn-main" href="drop-or-pop/">See the game</a>
+      <a class="btn btn-alt" href="https://play.google.com/store/apps/details?id=com.rodrigox.droporpop" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3.5v17c0 .4.2.7.5.9l9.6-9.4L3.5 2.6c-.3.2-.5.5-.5.9zM16.8 12l2.7-1.6c.7-.4.7-1.4 0-1.8L16.5 7 13.7 9.8 16.8 12zM4.3 21.4l9-8.8 2.4 2.4-9.9 6.9c-.5.3-1.1.1-1.5-.5zM4.3 2.6l9.9 6.9-2.4 2.4-9-8.8c.4-.6 1-.8 1.5-.5z"/></svg>Google Play</a>
+    </div>
+  </article>
 </main>
-<footer>© rodrigox</footer>
+
+<footer>
+  <div class="wrap">
+    <div>© <span id="yr">2026</span> rodrigox</div>
+    <div class="cols">
+      <div class="col"><h3>RUBY'S FLAME</h3><a href="rubys-flame/">Game page</a><a href="rubys-flame/support/">Support</a><a href="rubys-flame/privacy/">Privacy Policy</a></div>
+      <div class="col"><h3>DROP OR POP</h3><a href="drop-or-pop/">Game page</a><a href="drop-or-pop/support/">Support</a><a href="drop-or-pop/privacy/">Privacy Policy</a></div>
+    </div>
+  </div>
+</footer>
+<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
 </body>
 </html>

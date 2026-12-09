@@ -9,496 +9,520 @@
 <meta property="og:title" content="Ruby's Flame">
 <meta property="og:description" content="A fable of fire and cold. 20 Cantos, 20 Guardians, one brave little dragon.">
 <meta property="og:image" content="../assets/rubys-flame/feature_1024x500.jpg">
+<meta property="og:type" content="website">
 <link rel="icon" href="../assets/rubys-flame/icon_512.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alegreya+SC:wght@500;700&family=Alegreya+Sans:wght@400;500;700&family=Alegreya:ital,wght@1,500&family=Cinzel:wght@600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+SC:wght@500;700&family=Alegreya+Sans:wght@400;500;700&family=Alegreya:ital,wght@0,500;1,500&family=Cinzel:wght@600;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --abyss:#07060d;
-    --night:#0d0c18;
-    --stone:#161526;
-    --stone-2:#1f1d33;
-    --rim:#3a2a3c;
-    --ember:#ff7a1a;
-    --flame:#ffb347;
-    --gold:#ffd88a;
-    --ruby:#d8352a;
-    --ice:#9fdcff;
-    --ice-deep:#3d7fc4;
-    --frost:#d9f1ff;
-    --parch:#f6e7cf;
-    --muted:#bfb0a3;
+    --abyss:#07060d;--night:#0d0c18;--stone:#161526;--stone-2:#1f1d33;
+    --ember:#ff7a1a;--flame:#ffb347;--gold:#ffd88a;--ruby:#d8352a;
+    --ice:#9fdcff;--ice-deep:#3d7fc4;--frost:#d9f1ff;
+    --parch:#f6e7cf;--muted:#c4b6a9;
     --fire-grad:linear-gradient(180deg,#ffd27a 0%,#ff9a3c 45%,#e2501c 100%);
+    --ice-grad:linear-gradient(180deg,#fff,#9fdcff 60%,#3d7fc4);
+    --pad:clamp(16px,4vw,56px);
+    --p:0;
   }
   *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{
-    margin:0;background:var(--abyss);color:var(--parch);
-    font-family:'Alegreya Sans',system-ui,sans-serif;font-size:17px;line-height:1.6;
-    overflow-x:hidden;
-  }
+  html{scroll-behavior:smooth;overflow-x:hidden;}
+  body{margin:0;background:var(--abyss);color:var(--parch);font-family:'Alegreya Sans',system-ui,sans-serif;font-size:18px;line-height:1.6;overflow-x:hidden;}
   img,video{max-width:100%;height:auto;display:block;}
   a{color:inherit;}
-  h1,h2,h3{font-family:'Cinzel',serif;line-height:1.15;margin:0;}
+  h1,h2,h3{font-family:'Cinzel',serif;line-height:1.12;margin:0;}
+  p{margin:0;}
   .sc{font-family:'Alegreya SC',serif;letter-spacing:.08em;}
-  .wrap{max-width:1140px;margin:0 auto;padding:0 24px;}
-  h2,.head p,.tagline,.verse blockquote,.g-foot{text-wrap:balance;}
-  .fable,.verse blockquote{word-spacing:.08em;}
-  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+  .wrap{max-width:1560px;margin:0 auto;padding:0 var(--pad);}
+  h2,h3,.lede,.verse{text-wrap:balance;}
+  em.fire,.fire-t{text-shadow:none;font-style:normal;background:var(--fire-grad);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 rgba(0,0,0,.9));}
+  .cold-t{text-shadow:none;font-style:normal;background:var(--ice-grad);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 rgba(0,0,0,.9));}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px;}
 
   /* ---------- nav ---------- */
-  nav{
-    position:sticky;top:0;z-index:60;
-    background:linear-gradient(180deg,rgba(7,6,13,.92),rgba(7,6,13,.78));
-    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
-    border-bottom:1px solid rgba(255,179,71,.18);
-  }
+  nav{position:sticky;top:0;z-index:60;background:linear-gradient(180deg,rgba(7,6,13,.94),rgba(7,6,13,.8));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,179,71,.18);}
   nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:62px;}
   .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:'Cinzel';font-weight:800;font-size:16px;letter-spacing:.06em;color:var(--flame);white-space:nowrap;}
   .brand img{width:36px;height:36px;border-radius:9px;box-shadow:0 0 0 1px rgba(255,179,71,.5),0 0 16px rgba(255,122,26,.35);}
-  nav .links{display:flex;gap:26px;font-family:'Alegreya SC';font-weight:700;font-size:15px;letter-spacing:.06em;}
-  nav .links a{text-decoration:none;opacity:.8;transition:opacity .2s,color .2s;}
+  nav .links{display:flex;gap:30px;font-family:'Alegreya SC';font-weight:700;font-size:16px;letter-spacing:.06em;}
+  nav .links a{position:relative;text-decoration:none;opacity:.82;transition:opacity .2s,color .2s;padding:6px 0;}
+  nav .links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--fire-grad);transform:scaleX(0);transition:transform .25s;}
   nav .links a:hover{opacity:1;color:var(--flame);}
-  .nav-cta{
-    font-family:'Alegreya SC';font-weight:700;font-size:14px;letter-spacing:.06em;text-decoration:none;white-space:nowrap;
-    padding:8px 16px;border-radius:999px;color:#2a0d02;background:var(--fire-grad);
-    box-shadow:0 0 0 1px #7a2a08,0 4px 18px rgba(255,122,26,.35);
-  }
+  nav .links a:hover::after{transform:scaleX(1);}
+  .nav-cta{display:inline-flex;align-items:center;gap:8px;font-family:'Alegreya SC';font-weight:700;font-size:15px;letter-spacing:.06em;text-decoration:none;white-space:nowrap;padding:8px 18px;border-radius:999px;color:#2a0d02;background:var(--fire-grad);box-shadow:0 0 0 1px #7a2a08,0 4px 18px rgba(255,122,26,.35);transition:transform .15s,box-shadow .2s;}
+  .nav-cta:hover{transform:translateY(-1px);box-shadow:0 0 0 1px #7a2a08,0 6px 24px rgba(255,122,26,.55);}
+  .nav-cta svg{width:15px;height:15px;}
 
   /* ---------- buttons ---------- */
-  .btn{
-    display:inline-flex;align-items:center;gap:12px;text-decoration:none;
-    padding:14px 26px 14px 20px;border-radius:14px;font-weight:700;
-    transition:transform .15s ease,box-shadow .2s ease,filter .2s;
-  }
-  .btn-play{
-    color:#2a0d02;background:var(--fire-grad);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 0 0 2px #5c1d05,0 0 0 4px rgba(255,179,71,.35),0 10px 30px rgba(255,90,20,.45);
-  }
+  .btn{display:inline-flex;align-items:center;gap:12px;text-decoration:none;border-radius:14px;font-weight:700;transition:transform .15s ease,box-shadow .2s ease,filter .2s,border-color .2s;}
+  .btn-play{padding:14px 28px 14px 20px;color:#2a0d02;background:var(--fire-grad);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 0 0 2px #5c1d05,0 0 0 4px rgba(255,179,71,.35),0 10px 30px rgba(255,90,20,.45);}
   .btn-play:hover{transform:translateY(-2px);filter:brightness(1.06);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 0 0 2px #5c1d05,0 0 0 5px rgba(255,179,71,.5),0 14px 40px rgba(255,90,20,.6);}
   .btn-play svg{width:28px;height:28px;flex:none;}
   .btn-play .t{display:flex;flex-direction:column;line-height:1.1;text-align:left;}
   .btn-play .t small{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.75;}
-  .btn-play .t b{font-family:'Cinzel';font-size:20px;font-weight:800;}
-  .btn-ghost{
-    color:var(--frost);border:1px solid rgba(159,220,255,.45);background:rgba(13,30,52,.45);
-    font-family:'Alegreya SC';font-size:17px;letter-spacing:.05em;padding:14px 22px;
-    backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
-  }
+  .btn-play .t b{font-family:'Cinzel';font-size:21px;font-weight:800;}
+  .btn-ghost{min-height:58px;padding:0 24px;color:var(--frost);border:1px solid rgba(159,220,255,.45);background:rgba(13,30,52,.5);font-family:'Alegreya SC';font-size:17px;letter-spacing:.05em;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);}
   .btn-ghost:hover{transform:translateY(-2px);border-color:var(--ice);box-shadow:0 0 24px rgba(159,220,255,.3);}
   .btn-ghost svg{width:18px;height:18px;}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none;}
+  .chips li{font-size:14px;font-weight:700;letter-spacing:.03em;padding:5px 13px;border-radius:999px;background:rgba(7,6,13,.62);border:1px solid rgba(255,216,138,.3);color:var(--gold);}
 
-  /* ---------- hero ---------- */
-  .hero{
-    --h:660px;
-    position:relative;height:var(--h);overflow:hidden;isolation:isolate;
-    background:#18263b;
-  }
-  .layer{position:absolute;inset:0;background-repeat:repeat-x;background-size:auto 100%;will-change:background-position;}
-  .layer.far{background-image:url(../assets/rubys-flame/hero_far.webp);animation:scrollFar 70s linear infinite;}
-  .layer.mid{background-image:url(../assets/rubys-flame/hero_mid.webp?v=3);background-position:0 100%;animation:scrollMid 64s linear infinite;opacity:.95;}
-  @keyframes scrollFar{to{background-position:calc(var(--h) * -1.77917) 0;}}
-  @keyframes scrollMid{to{background-position:calc(var(--h) * -5.06096) 100%;}}
-  .hero .shade{
-    position:absolute;inset:0;z-index:1;pointer-events:none;
-    background:
-      radial-gradient(ellipse 60% 55% at 72% 50%,rgba(255,122,26,.20),transparent 70%),
-      linear-gradient(90deg,rgba(5,6,14,.92) 0%,rgba(5,6,14,.72) 34%,rgba(5,6,14,.15) 62%,rgba(5,6,14,.25) 100%),
-      linear-gradient(180deg,rgba(7,6,13,.55) 0%,transparent 22%,transparent 70%,var(--abyss) 100%);
-  }
-  .embers{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden;}
-  .embers i{
-    position:absolute;bottom:-20px;width:5px;height:5px;border-radius:50%;
-    background:#ffcf7a;box-shadow:0 0 8px 2px rgba(255,122,26,.9);
-    animation:rise linear infinite;opacity:0;
-  }
-  .embers i.cold{background:#e8f7ff;box-shadow:0 0 8px 2px rgba(120,200,255,.8);width:3px;height:3px;}
-  @keyframes rise{
-    0%{transform:translate(0,0);opacity:0;}
-    10%{opacity:1;}
-    100%{transform:translate(var(--dx,40px),calc(-1 * var(--h,700px) - 40px));opacity:0;}
-  }
-  .hero-inner{
-    position:relative;z-index:3;height:100%;
-    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:24px;
-  }
-  .hero-copy{max-width:540px;}
-  .hero h1 img{width:min(460px,100%);height:auto;filter:drop-shadow(0 6px 24px rgba(0,0,0,.7)) drop-shadow(0 0 30px rgba(255,110,20,.35));}
-  .subtitle{
-    display:flex;align-items:center;gap:14px;margin:6px 0 4px;white-space:nowrap;
-    font-family:'Alegreya SC';font-weight:700;letter-spacing:.32em;font-size:17px;color:var(--gold);
-    text-shadow:0 2px 10px rgba(0,0,0,.8);
-  }
-  .subtitle::before,.subtitle::after{content:"";height:1px;flex:0 1 52px;background:linear-gradient(90deg,transparent,var(--flame));}
-  .subtitle::after{background:linear-gradient(90deg,var(--flame),transparent);}
-  .fable{font-family:'Alegreya';font-style:italic;font-weight:500;font-size:20px;color:var(--frost);margin:0 0 14px;text-shadow:0 2px 10px #000;}
-  .tagline{font-size:19px;line-height:1.55;margin:0 0 26px;color:#f3e6d6;text-shadow:0 2px 12px rgba(0,0,0,.9);max-width:480px;}
-  .tagline b{color:var(--flame);font-weight:700;}
-  .cta-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;}
-  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;padding:0;list-style:none;}
-  .chips li{
-    font-size:13px;font-weight:700;letter-spacing:.04em;padding:5px 12px;border-radius:999px;
-    background:rgba(7,6,13,.6);border:1px solid rgba(255,216,138,.28);color:var(--gold);
-  }
+  .kicker{display:inline-flex;align-items:center;gap:10px;margin-bottom:14px;font-family:'Alegreya SC';font-weight:700;font-size:14px;letter-spacing:.24em;color:var(--flame);}
+  .kicker::before,.kicker::after{content:"";width:7px;height:7px;transform:rotate(45deg);background:currentColor;box-shadow:0 0 10px var(--ember);}
+  .kicker.ice{color:var(--ice);}
+  .kicker.ice::before,.kicker.ice::after{box-shadow:0 0 10px rgba(120,200,255,.9);}
+  .h2{font-size:clamp(32px,4.2vw,58px);font-weight:800;color:#fff3e0;text-shadow:0 2px 0 #000,0 0 32px rgba(255,122,26,.22);}
+  .lede{font-size:clamp(18px,1.5vw,21px);color:var(--muted);line-height:1.55;}
 
-  /* --mx/--my: Ruby's mouth inside the sprite frame, where the fireballs start */
-  .flight{--mx:89%;--my:62%;position:relative;justify-self:center;width:min(440px,100%);}
-  .ruby{
-    position:relative;width:100%;aspect-ratio:400/289;
-    animation:bob 2.6s ease-in-out infinite;
-    filter:drop-shadow(0 18px 24px rgba(0,0,0,.55)) drop-shadow(0 0 26px rgba(255,110,30,.35));
-  }
+  /* reveal (only when JS is on) */
+  .js .reveal{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s ease;}
+  .js .reveal.in{opacity:1;transform:none;}
+  .js .lines > span{opacity:0;transform:translateY(12px);filter:blur(4px);transition:opacity 1s ease,transform 1s ease,filter 1s ease;transition-delay:calc(var(--i,0) * .38s + .15s);}
+  .js .in .lines > span,.js .lines.in > span{opacity:1;transform:none;filter:none;}
+  .lines > span{display:block;}
+
+  /* ---------- depth gauge ---------- */
+  .gauge{position:fixed;right:16px;top:50%;transform:translateY(-50%);height:min(48vh,400px);width:2px;z-index:50;pointer-events:none;border-radius:2px;opacity:0;transition:opacity .5s;
+    background:linear-gradient(180deg,#ffb347 0%,#ff7a1a 22%,#9fdcff 50%,#3d7fc4 76%,#ff5a3a 100%);}
+  .gauge.on{opacity:.9;}
+  .gauge i{position:absolute;left:50%;top:calc(var(--p) * 100%);width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#ffe2a8;box-shadow:0 0 14px 4px rgba(255,122,26,.85);}
+  .gauge i::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid rgba(255,216,138,.45);animation:ping 2.2s ease-out infinite;}
+  @keyframes ping{from{transform:scale(.6);opacity:1}to{transform:scale(1.8);opacity:0}}
+  .gauge b{position:absolute;right:14px;top:calc(var(--p) * 100%);transform:translateY(-50%);white-space:nowrap;font-family:'Alegreya SC';font-weight:700;font-size:12px;letter-spacing:.18em;color:var(--gold);text-shadow:0 1px 6px #000;}
+  .gauge span{position:absolute;left:50%;transform:translateX(-50%);font-family:'Alegreya SC';font-size:10px;letter-spacing:.18em;color:var(--muted);white-space:nowrap;}
+  .gauge .top{top:-22px;} .gauge .bot{bottom:-22px;}
+
+  /* ---------- sprites ---------- */
+  .ruby{position:relative;width:100%;aspect-ratio:400/289;animation:bob 2.6s ease-in-out infinite;filter:drop-shadow(0 18px 24px rgba(0,0,0,.55)) drop-shadow(0 0 26px rgba(255,110,30,.35));}
   .ruby .frames{position:absolute;inset:0;overflow:hidden;}
   .ruby .frames img{position:absolute;top:0;left:0;width:1900%;max-width:none;height:100%;animation:flap 1.05s steps(19) infinite;}
+  .nix{position:relative;aspect-ratio:320/240;overflow:hidden;animation:bob 3.4s ease-in-out -1.1s infinite;}
+  .nix img{position:absolute;top:0;left:0;width:3400%;max-width:none;height:100%;animation:flap 3.4s steps(34) infinite;}
   @keyframes flap{to{transform:translateX(-100%);}}
-  @keyframes bob{
-    0%,100%{transform:translateY(-12px) rotate(-1.5deg);}
-    50%{transform:translateY(12px) rotate(1.5deg);}
+  @keyframes bob{0%,100%{transform:translateY(-10px) rotate(-1.5deg);}50%{transform:translateY(10px) rotate(1.5deg);}}
+  @keyframes egg{0%,100%{transform:rotate(-3deg);}50%{transform:rotate(3deg);}}
+  @keyframes pulse{0%,100%{opacity:.6;transform:scale(.92);}50%{opacity:1;transform:scale(1.08);}}
+  /* animated Guardian: horizontal strip of --k frames, played with steps() */
+  .gd{--gh:260px;position:relative;height:var(--gh);aspect-ratio:var(--ar);flex:none;}
+  .gd::before{content:"";position:absolute;inset:-8% -14%;border-radius:50%;background:radial-gradient(closest-side,rgba(var(--g),.42),transparent);filter:blur(8px);}
+  .gd .fr{position:absolute;inset:0;overflow:hidden;animation:bob 5s ease-in-out infinite;}
+  .gd img{position:absolute;top:0;left:0;height:100%;width:calc(var(--k) * 100%);max-width:none;animation:flap var(--d) steps(var(--k)) infinite;}
+  /* Guardians stay still until you hover (mouse) or tap (touch) them */
+  .gd img,.gd .fr{animation-play-state:paused;}
+  .gd.playing img,.gd.playing .fr,.gd:focus-visible img,.gd:focus-visible .fr{animation-play-state:running;}
+  @media (hover:hover){
+    .gd:hover img,.gd:hover .fr,.panel:hover .gd img,.panel:hover .gd .fr,.band:hover .gd img,.band:hover .gd .fr,.dc:hover .gd img,.dc:hover .gd .fr{animation-play-state:running;}
   }
-  .shot{
-    --w:121px;--h2:76px;
-    position:absolute;left:calc(var(--mx) - 20px);top:calc(var(--my) - var(--h2) / 2);width:var(--w);height:var(--h2);z-index:1;pointer-events:none;
-    background:url(../assets/rubys-flame/ruby_fireball.webp) 0 0 / calc(var(--w) * 47) var(--h2) no-repeat;
-    filter:drop-shadow(0 0 10px rgba(255,130,30,.55));transform-origin:left center;
-    opacity:0;animation:fire 1.6s linear infinite,burn 3.92s steps(47) infinite;
-  }
+  .gd[tabindex]{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;}
+  .gd[tabindex]:focus-visible{outline:2px dashed rgba(255,216,138,.65);outline-offset:8px;border-radius:14px;}
+  .dc{cursor:pointer;-webkit-tap-highlight-color:transparent;}
+  .hint{position:absolute;left:50%;bottom:-34px;transform:translateX(-50%);z-index:2;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;padding:4px 12px;border-radius:999px;font-family:'Alegreya SC';font-weight:700;font-size:12px;letter-spacing:.14em;color:var(--gold);background:rgba(7,6,13,.72);border:1px solid rgba(255,216,138,.35);pointer-events:none;transition:opacity .4s;}
+  .hint svg{width:13px;height:13px;}
+  .hint .t-touch{display:none;}
+  @media (hover:none){.hint .t-touch{display:inline;}.hint .t-mouse{display:none;}}
+  .gd.woke .hint{opacity:0;}
+
+  /* ---------- hero ---------- */
+  .hero{--h:min(calc(100svh - 62px),900px);position:relative;height:var(--h);min-height:600px;overflow:hidden;isolation:isolate;background:#18263b;}
+  .layer{position:absolute;inset:0;background-repeat:repeat-x;background-size:auto 100%;}
+  .layer.far{background-image:url(../assets/rubys-flame/hero_far.webp);animation:scrollFar 80s linear infinite;}
+  .layer.mid{background-image:url(../assets/rubys-flame/hero_mid.webp?v=3);background-position:0 100%;animation:scrollMid 64s linear infinite;opacity:.95;}
+  @keyframes scrollFar{to{background-position:-2400px 0;}}
+  @keyframes scrollMid{to{background-position:-4555px 100%;}}
+  .hero .shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:
+    radial-gradient(ellipse 55% 55% at 74% 52%,rgba(255,122,26,.22),transparent 70%),
+    linear-gradient(90deg,rgba(5,6,14,.93) 0%,rgba(5,6,14,.74) 36%,rgba(5,6,14,.12) 64%,rgba(5,6,14,.2) 100%),
+    linear-gradient(180deg,rgba(7,6,13,.5) 0%,transparent 22%,transparent 72%,var(--abyss) 100%);}
+  .embers{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden;}
+  .embers i{position:absolute;bottom:-20px;width:5px;height:5px;border-radius:50%;background:#ffcf7a;box-shadow:0 0 8px 2px rgba(255,122,26,.9);animation:rise linear infinite;opacity:0;}
+  .embers i.cold{background:#e8f7ff;box-shadow:0 0 8px 2px rgba(120,200,255,.8);width:3px;height:3px;}
+  @keyframes rise{0%{transform:translate(0,0);opacity:0;}10%{opacity:1;}100%{transform:translate(var(--dx,40px),-105vh);opacity:0;}}
+  .hero-inner{position:relative;z-index:3;height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:32px;}
+  .hero-copy{max-width:620px;}
+  .hero h1 img{width:min(600px,100%);height:auto;filter:drop-shadow(0 6px 24px rgba(0,0,0,.7)) drop-shadow(0 0 30px rgba(255,110,20,.35));}
+  .subtitle{display:flex;align-items:center;gap:14px;margin:4px 0 14px;white-space:nowrap;font-family:'Alegreya SC';font-weight:700;letter-spacing:.32em;font-size:18px;color:var(--gold);text-shadow:0 2px 10px rgba(0,0,0,.8);}
+  .subtitle::before,.subtitle::after{content:"";height:1px;flex:0 1 52px;background:linear-gradient(90deg,transparent,var(--flame));}
+  .subtitle::after{background:linear-gradient(90deg,var(--flame),transparent);}
+  .whisper{font-family:'Alegreya';font-style:italic;font-weight:500;font-size:clamp(19px,1.7vw,23px);color:var(--frost);margin-bottom:12px;text-shadow:0 2px 10px #000;}
+  .tagline{font-size:clamp(18px,1.5vw,21px);line-height:1.55;margin-bottom:28px;color:#f3e6d6;text-shadow:0 2px 12px rgba(0,0,0,.9);max-width:560px;}
+  .tagline b{color:var(--flame);}
+  .cta-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;}
+  .hero .chips{margin-top:24px;}
+  .flight{--mx:89%;--my:62%;position:relative;justify-self:center;width:min(600px,100%);}
+  .shot{--w:121px;--h2:76px;position:absolute;left:calc(var(--mx) - 20px);top:calc(var(--my) - var(--h2) / 2);width:var(--w);height:var(--h2);z-index:1;pointer-events:none;
+    background:url(../assets/rubys-flame/ruby_fireball.webp) 0 0 / calc(var(--w) * 47) var(--h2) no-repeat;filter:drop-shadow(0 0 10px rgba(255,130,30,.55));transform-origin:left center;opacity:0;animation:fire 1.6s linear infinite,burn 3.92s steps(47) infinite;}
   @keyframes burn{to{background-position:calc(var(--w) * -47) 0;}}
-  .shot:nth-child(2){animation-delay:.4s;}
-  .shot:nth-child(3){animation-delay:.8s;}
-  .shot:nth-child(4){animation-delay:1.2s;}
-  @keyframes fire{
-    0%{transform:translateX(0) scale(.4);opacity:0;}
-    8%{opacity:1;transform:translateX(30px) scale(1);}
-    85%{opacity:1;}
-    100%{transform:translateX(min(46vw,620px)) scale(.9);opacity:0;}
-  }
-  .scroll-cue{
-    position:absolute;left:50%;bottom:20px;z-index:4;transform:translateX(-50%);
-    font-family:'Alegreya SC';font-size:13px;letter-spacing:.2em;color:var(--gold);opacity:.8;text-decoration:none;
-    display:flex;flex-direction:column;align-items:center;gap:4px;
-  }
+  .shot:nth-child(2){animation-delay:.4s;} .shot:nth-child(3){animation-delay:.8s;} .shot:nth-child(4){animation-delay:1.2s;}
+  @keyframes fire{0%{transform:translateX(0) scale(.4);opacity:0;}8%{opacity:1;transform:translateX(30px) scale(1);}85%{opacity:1;}100%{transform:translateX(min(40vw,640px)) scale(.9);opacity:0;}}
+  .scroll-cue{position:absolute;left:50%;bottom:18px;z-index:4;transform:translateX(-50%);font-family:'Alegreya SC';font-size:13px;letter-spacing:.2em;color:var(--gold);opacity:.85;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:4px;}
   .scroll-cue span{display:block;width:14px;height:14px;border-right:2px solid var(--flame);border-bottom:2px solid var(--flame);transform:rotate(45deg);animation:cue 1.8s ease-in-out infinite;}
   @keyframes cue{0%,100%{transform:translateY(0) rotate(45deg);opacity:.5;}50%{transform:translateY(6px) rotate(45deg);opacity:1;}}
 
-  /* ---------- section shells ---------- */
-  section{position:relative;padding:96px 0;}
-  .head{text-align:center;max-width:700px;margin:0 auto 48px;}
-  .kicker{
-    display:inline-flex;align-items:center;gap:10px;margin-bottom:14px;
-    font-family:'Alegreya SC';font-weight:700;font-size:14px;letter-spacing:.24em;color:var(--flame);
-  }
-  .kicker::before,.kicker::after{content:"";width:8px;height:8px;transform:rotate(45deg);background:var(--flame);box-shadow:0 0 10px var(--ember);}
-  .head h2{font-size:clamp(30px,4.6vw,48px);font-weight:800;color:#fff3e0;text-shadow:0 2px 0 #000,0 0 32px rgba(255,122,26,.25);margin-bottom:14px;}
-  .head h2 em{font-style:normal;background:var(--fire-grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
-  .head h2 .cold{background:linear-gradient(180deg,#fff,#9fdcff 60%,#3d7fc4);-webkit-background-clip:text;background-clip:text;color:transparent;}
-  .head h2 em,.head h2 .cold{text-shadow:none;filter:drop-shadow(0 2px 0 rgba(0,0,0,.9));}
-  .head p{margin:0;color:var(--muted);font-size:18px;}
-  .divider{height:1px;max-width:1140px;margin:0 auto;background:linear-gradient(90deg,transparent,rgba(255,179,71,.35),transparent);}
+  /* ---------- the legend (prologue + cast + chapters) ---------- */
+  .legend{position:relative;padding:clamp(40px,5vw,72px) 0 clamp(40px,4vw,64px);overflow:hidden;isolation:isolate;}
+  .legend > .bg{position:absolute;inset:0;z-index:-1;}
+  .legend > .bg img{width:100%;height:100%;object-fit:cover;opacity:.55;}
+  .legend > .bg::after{content:"";position:absolute;inset:0;background:
+    linear-gradient(180deg,var(--abyss) 0%,rgba(7,6,13,.35) 22%,rgba(7,6,13,.5) 60%,var(--abyss) 100%),
+    linear-gradient(90deg,rgba(7,6,13,.85) 0%,rgba(7,6,13,.25) 55%,rgba(7,6,13,.6) 100%);}
+  .legend-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,4vw,72px);align-items:center;}
+  .prologue .h2{margin-bottom:22px;}
+  .verse{font-family:'Alegreya',serif;font-style:italic;font-weight:500;color:#f7ead8;text-shadow:0 2px 14px #000;}
+  .prologue .verse{font-size:clamp(22px,2.1vw,30px);line-height:1.6;}
+  .prologue .verse span:nth-child(n+5){color:var(--gold);}
+  .stone{display:flex;align-items:center;gap:14px;margin-top:26px;max-width:540px;}
+  .stone svg{width:52px;height:52px;flex:none;filter:drop-shadow(0 0 12px rgba(190,150,255,.6));}
+  .stone p{font-size:16px;color:var(--muted);line-height:1.45;}
+  .stone b{display:block;font-family:'Alegreya SC';letter-spacing:.16em;font-size:14px;color:#cdb8ff;}
+  /* cast tableau: fire on the left, the Spark in the middle, cold on the right */
+  .cast{position:relative;display:grid;grid-template-columns:1.15fr .8fr 1.05fr;align-items:end;gap:10px;padding:28px 24px 26px;border-radius:24px;
+    background:linear-gradient(90deg,rgba(255,110,30,.16),rgba(20,16,30,.6) 42%,rgba(20,16,30,.6) 58%,rgba(90,170,255,.16)),rgba(10,9,18,.55);
+    border:1px solid rgba(255,255,255,.08);box-shadow:0 30px 80px rgba(0,0,0,.45);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);}
+  .who{text-align:center;display:flex;flex-direction:column;align-items:center;}
+  .who .art{position:relative;width:100%;height:230px;display:flex;align-items:center;justify-content:center;}
+  .who .art::before{content:"";position:absolute;inset:8% 4%;border-radius:50%;filter:blur(28px);}
+  .who.warm .art::before{background:radial-gradient(circle,rgba(255,110,30,.55),transparent 70%);}
+  .who.egg .art::before{background:radial-gradient(circle,rgba(255,210,120,.8),transparent 65%);animation:pulse 3s ease-in-out infinite;}
+  .who.cold .art::before{background:radial-gradient(circle,rgba(120,200,255,.55),transparent 70%);}
+  .who .ruby{width:min(300px,118%);flex:none;}
+  .who .nix{width:min(270px,112%);flex:none;}
+  .who.egg .art img{position:relative;height:170px;width:auto;animation:egg 3s ease-in-out infinite;}
+  .who .role{display:block;margin-top:6px;font-family:'Alegreya SC';font-weight:700;font-size:12px;letter-spacing:.2em;}
+  .who h3{font-size:24px;margin:2px 0 4px;}
+  .who p{font-size:15.5px;line-height:1.45;color:var(--muted);max-width:230px;}
+  .who.warm .role,.who.warm h3{color:var(--flame);}
+  .who.egg .role,.who.egg h3{color:var(--gold);}
+  .who.cold .role,.who.cold h3{color:var(--ice);}
+  .chapters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.6vw,44px);margin-top:clamp(48px,5vw,76px);padding-top:clamp(32px,3vw,44px);border-top:1px solid rgba(255,179,71,.22);}
+  .chapter .num{display:block;font-family:'Alegreya SC';font-weight:700;font-size:13px;letter-spacing:.24em;color:var(--flame);margin-bottom:6px;}
+  .chapter h3{font-size:clamp(21px,1.8vw,26px);color:#fff3e0;margin-bottom:12px;}
+  .chapter p{font-size:clamp(17px,1.25vw,19px);line-height:1.7;color:#eddcc6;}
+  .chapter p + p{margin-top:12px;}
+  .chapter p:first-of-type::first-letter{float:left;font-family:'Cinzel';font-weight:800;font-size:3.3em;line-height:.8;padding:6px 10px 0 0;color:var(--flame);text-shadow:0 0 24px rgba(255,122,26,.6);}
+  .chapter.cold .num{color:var(--ice);}
+  .chapter.cold p:first-of-type::first-letter{color:var(--ice);text-shadow:0 0 24px rgba(120,200,255,.6);}
+  .chapter em{color:var(--gold);font-style:italic;}
+  .chapter.cold em{color:var(--frost);}
+  .mother{margin-left:0;margin-right:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px 30px;align-items:center;margin-top:clamp(44px,5vw,72px);padding:clamp(24px,3vw,40px) clamp(22px,3vw,48px);border-radius:22px;
+    background:radial-gradient(ellipse 60% 140% at 0% 50%,rgba(255,122,26,.2),transparent 70%),linear-gradient(180deg,rgba(31,29,51,.7),rgba(16,14,28,.8));border:1px solid rgba(255,216,138,.22);}
+  .mother .q{font-family:'Cinzel';font-weight:800;font-size:110px;line-height:.6;color:var(--flame);text-shadow:0 0 30px rgba(255,122,26,.6);}
+  .mother blockquote{margin:0;font-family:'Alegreya',serif;font-style:italic;font-weight:500;font-size:clamp(22px,2.3vw,34px);line-height:1.4;color:var(--gold);text-wrap:balance;}
+  .mother figcaption{margin-top:10px;font-family:'Alegreya SC';letter-spacing:.18em;font-size:13px;color:var(--muted);}
 
-  /* ---------- video ---------- */
-  .watch{padding-top:40px;background:radial-gradient(ellipse 70% 60% at 50% 40%,rgba(61,127,196,.14),transparent 70%);}
-  .screen{
-    position:relative;max-width:1040px;margin:0 auto;padding:10px;border-radius:22px;
-    background:linear-gradient(135deg,#5c2a12,#2a1420 40%,#173150 70%,#3d7fc4);
-    box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 60px rgba(255,110,30,.16);
-  }
-  .screen::before{
-    content:"";position:absolute;inset:-2px;border-radius:24px;z-index:-1;
-    background:conic-gradient(from 0deg,rgba(255,122,26,.0),rgba(255,122,26,.55),rgba(159,220,255,.5),rgba(255,122,26,0));
-    filter:blur(18px);opacity:.6;
-  }
-  .screen video{width:100%;height:auto;border-radius:14px;background:#000;aspect-ratio:1280/592;}
-  .screen-meta{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 28px;margin-top:22px;color:var(--muted);font-size:15px;}
+  /* ---------- gameplay ---------- */
+  .play{padding:clamp(40px,5vw,72px) 0 clamp(30px,3vw,48px);background:radial-gradient(ellipse 60% 70% at 30% 40%,rgba(61,127,196,.16),transparent 70%),linear-gradient(180deg,var(--abyss),var(--night));}
+  .play-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(26px,3.4vw,60px);align-items:center;}
+  .screen{position:relative;padding:10px;border-radius:22px;background:linear-gradient(135deg,#5c2a12,#2a1420 40%,#173150 70%,#3d7fc4);box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 60px rgba(255,110,30,.16);}
+  .screen video{width:100%;border-radius:14px;background:#000;aspect-ratio:1280/592;}
+  .screen-meta{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:16px;color:var(--muted);font-size:15px;}
   .screen-meta span{display:inline-flex;align-items:center;gap:8px;}
   .screen-meta span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ember);box-shadow:0 0 8px var(--ember);}
-
-  /* ---------- story ---------- */
-  .story{
-    background:
-      linear-gradient(180deg,var(--abyss) 0%,rgba(7,6,13,.55) 18%,rgba(7,6,13,.55) 82%,var(--abyss) 100%),
-      url(../assets/rubys-flame/hero_far.webp) center/cover no-repeat;
-  }
-  .legend{
-    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:20px;
-    max-width:1000px;margin:0 auto 44px;
-  }
-  .figure{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;}
-  .figure .art{position:relative;width:100%;height:220px;display:flex;align-items:center;justify-content:center;}
-  .figure .art::before{content:"";position:absolute;inset:10% 0;border-radius:50%;filter:blur(30px);z-index:0;}
-  .figure .art > img{position:relative;z-index:1;max-height:100%;width:auto;}
-  .figure.warm .art::before{background:radial-gradient(circle,rgba(255,110,30,.55),transparent 70%);}
-  .figure.cold .art::before{background:radial-gradient(circle,rgba(120,200,255,.55),transparent 70%);}
-  .figure.egg .art::before{background:radial-gradient(circle,rgba(255,210,120,.75),transparent 65%);animation:pulse 3s ease-in-out infinite;}
-  .figure.egg .art > img{height:170px;animation:egg 3s ease-in-out infinite;}
-  .figure.warm .ruby{width:300px;max-width:100%;}
-  .nix{position:relative;z-index:1;width:270px;max-width:100%;aspect-ratio:320/240;overflow:hidden;animation:bob 3.4s ease-in-out -1.1s infinite;}
-  .nix img{position:absolute;top:0;left:0;width:3400%;max-width:none;height:100%;animation:flap 3.40s steps(34) infinite;}
-  @keyframes pulse{0%,100%{opacity:.6;transform:scale(.92);}50%{opacity:1;transform:scale(1.08);}}
-  @keyframes egg{0%,100%{transform:rotate(-3deg);}50%{transform:rotate(3deg);}}
-  .figure h3{font-size:22px;margin-top:8px;}
-  .figure.warm h3{color:var(--flame);}
-  .figure.cold h3{color:var(--ice);}
-  .figure.egg h3{color:var(--gold);}
-  .figure p{margin:6px 0 0;color:var(--muted);font-size:15px;max-width:260px;}
-  .versus{
-    position:absolute;top:96px;font-family:'Cinzel';font-weight:800;font-size:15px;letter-spacing:.2em;opacity:.55;
-  }
-  .verse{
-    position:relative;max-width:680px;margin:0 auto;padding:34px 34px 28px;text-align:center;
-    background:linear-gradient(180deg,rgba(31,29,51,.88),rgba(16,14,28,.92));
-    border:1px solid rgba(255,216,138,.25);border-radius:6px;
-    box-shadow:0 24px 60px rgba(0,0,0,.5),inset 0 0 40px rgba(0,0,0,.45);
-  }
-  .verse::before,.verse::after{
-    content:"";position:absolute;top:-7px;width:12px;height:12px;transform:rotate(45deg);
-    background:var(--flame);box-shadow:0 0 12px var(--ember);
-  }
-  .verse::before{left:-7px;} .verse::after{right:-7px;}
-  .verse blockquote{margin:0;font-family:'Alegreya';font-style:italic;font-weight:500;font-size:clamp(18px,2.4vw,22px);line-height:1.65;color:#f7ead8;}
-  .verse figcaption{margin-top:14px;font-family:'Alegreya SC';letter-spacing:.18em;font-size:13px;color:var(--flame);}
-
-  /* ---------- controls ---------- */
-  .controls{background:linear-gradient(180deg,var(--abyss),var(--night));}
-  .pad{
-    position:relative;max-width:1040px;margin:0 auto;border-radius:20px;overflow:hidden;
-    aspect-ratio:1200/555;background:#0b1424 url(../assets/rubys-flame/action_prism.webp) center/cover no-repeat;
-    box-shadow:0 30px 70px rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.08);
-  }
-  .pad .half{
-    position:absolute;top:0;bottom:0;width:50%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
-    padding:0 16px 7%;text-align:center;
-  }
-  .pad .left{left:0;background:linear-gradient(90deg,rgba(255,90,20,.32),rgba(255,90,20,.06));}
-  .pad .right{right:0;background:linear-gradient(270deg,rgba(90,170,255,.30),rgba(90,170,255,.05));border-left:2px dashed rgba(255,255,255,.35);}
-  .tap{
-    position:absolute;top:42%;left:50%;width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:50%;
-    border:3px solid rgba(255,255,255,.85);opacity:0;
-  }
-  .left .tap{animation:tap 2.4s ease-out infinite;}
-  .right .tap{animation:tap 2.4s ease-out 1.2s infinite;}
-  .tap::after{content:"";position:absolute;inset:22px;border-radius:50%;background:#fff;opacity:.85;}
+  .how .h2{margin-bottom:14px;font-size:clamp(30px,3.4vw,48px);}
+  .how .lede{margin-bottom:22px;}
+  .pad{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:1200/555;background:#0b1424 url(../assets/rubys-flame/action_prism.webp) center/cover no-repeat;box-shadow:0 20px 50px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.1);}
+  .pad .half{position:absolute;top:0;bottom:0;width:50%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 10px 6%;text-align:center;}
+  .pad .left{left:0;background:linear-gradient(90deg,rgba(255,90,20,.34),rgba(255,90,20,.06));}
+  .pad .right{right:0;background:linear-gradient(270deg,rgba(90,170,255,.32),rgba(90,170,255,.05));border-left:2px dashed rgba(255,255,255,.4);}
+  .tap{position:absolute;top:38%;left:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;border:3px solid rgba(255,255,255,.85);opacity:0;}
+  .left .tap{animation:tap 2.4s ease-out infinite;} .right .tap{animation:tap 2.4s ease-out 1.2s infinite;}
+  .tap::after{content:"";position:absolute;inset:17px;border-radius:50%;background:#fff;opacity:.85;}
   @keyframes tap{0%{transform:scale(.4);opacity:0;}12%{opacity:1;}60%{transform:scale(1.5);opacity:0;}100%{opacity:0;}}
-  .pad .label{
-    display:inline-flex;flex-direction:column;align-items:center;gap:2px;
-    padding:12px 20px;border-radius:14px;background:rgba(7,6,13,.72);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
-  }
-  .pad .label .sc{font-size:13px;opacity:.8;}
-  .pad .label strong{font-family:'Cinzel';font-size:clamp(16px,2.6vw,26px);font-weight:800;}
-  .pad .left strong{color:var(--flame);}
-  .pad .right strong{color:var(--ice);}
-  .controls-notes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1040px;margin:26px auto 0;}
-  .note{display:flex;gap:14px;align-items:flex-start;padding:18px;border-radius:14px;background:var(--stone);border:1px solid rgba(255,255,255,.06);}
-  .note svg{flex:none;width:30px;height:30px;}
-  .note h3{font-size:16px;color:#fff3e0;margin-bottom:4px;}
-  .note p{margin:0;font-size:15px;color:var(--muted);line-height:1.5;}
+  .pad .label{display:inline-flex;flex-direction:column;align-items:center;gap:0;padding:8px 14px;border-radius:12px;background:rgba(7,6,13,.75);}
+  .pad .label .sc{font-size:12px;opacity:.85;}
+  .pad .label strong{font-family:'Cinzel';font-size:clamp(15px,1.6vw,21px);font-weight:800;}
+  .pad .left strong{color:var(--flame);} .pad .right strong{color:var(--ice);}
+  .notes{display:grid;gap:10px;margin:20px 0 0;padding:0;list-style:none;}
+  .notes li{display:flex;gap:12px;align-items:center;font-size:16.5px;color:var(--muted);}
+  .notes li b{color:#fff3e0;}
+  .notes svg{flex:none;width:26px;height:26px;}
+  .shots{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:clamp(32px,3.4vw,48px);padding:4px max(var(--pad),calc((100vw - 1560px) / 2 + var(--pad))) 14px;scroll-padding:0 max(var(--pad),calc((100vw - 1560px) / 2 + var(--pad)));scrollbar-width:thin;scrollbar-color:rgba(255,179,71,.4) transparent;}
+  .shots figure{position:relative;flex:0 0 clamp(300px,31vw,560px);margin:0;border-radius:14px;overflow:hidden;background:#000;border:1px solid rgba(255,255,255,.08);box-shadow:0 14px 34px rgba(0,0,0,.45);scroll-snap-align:start;}
+  .shots img{width:100%;aspect-ratio:1200/555;object-fit:cover;transition:transform .5s ease;}
+  .shots figure:hover img{transform:scale(1.04);}
+  .shots figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;font-family:'Alegreya SC';font-weight:700;font-size:15px;letter-spacing:.04em;background:linear-gradient(180deg,transparent,rgba(0,0,0,.85));}
 
-  /* ---------- guardians ---------- */
-  .guardians{background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(61,127,196,.16),transparent 70%),var(--night);}
-  .g-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
-  .g-card{
-    --glow:255,122,26;
-    position:relative;border-radius:16px;padding:18px 14px 16px;text-align:center;overflow:hidden;
-    background:linear-gradient(180deg,rgba(var(--glow),.10),rgba(13,12,24,.9) 70%),var(--stone);
-    border:1px solid rgba(var(--glow),.28);
-    transition:transform .25s ease,border-color .25s,box-shadow .25s;
-  }
-  .g-card:hover{transform:translateY(-6px);border-color:rgba(var(--glow),.7);box-shadow:0 18px 40px rgba(0,0,0,.5),0 0 30px rgba(var(--glow),.25);}
-  .g-card .art{height:170px;display:flex;align-items:center;justify-content:center;position:relative;}
-  .g-card .art::before{content:"";position:absolute;width:70%;height:70%;border-radius:50%;background:radial-gradient(circle,rgba(var(--glow),.45),transparent 70%);filter:blur(12px);}
-  .g-card img{position:relative;max-height:160px;max-width:100%;width:auto;height:auto;transition:transform .35s ease;}
-  .g-card:hover img{transform:scale(1.06) translateY(-4px);}
-  .g-card .tag{display:block;font-family:'Alegreya SC';font-size:12px;letter-spacing:.2em;color:rgba(var(--glow),1);margin-top:10px;}
-  .g-card h3{font-size:20px;color:#fff3e0;margin-top:2px;}
-  .g-foot{text-align:center;margin:34px auto 0;color:var(--muted);max-width:640px;}
-  .g-foot strong{color:var(--gold);}
+  /* ---------- act headers ---------- */
+  .act-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px clamp(28px,4vw,72px);align-items:end;padding:clamp(48px,5vw,80px) 0 clamp(26px,2.4vw,36px);}
+  .act-head .lede{max-width:560px;}
+  .roman{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;padding:0;list-style:none;}
+  .roman a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:40px;padding:0 10px;border-radius:10px;text-decoration:none;font-family:'Cinzel';font-weight:800;font-size:14px;color:var(--gold);background:rgba(255,179,71,.08);border:1px solid rgba(255,179,71,.28);transition:background .2s,transform .2s;}
+  .roman a:hover{background:rgba(255,179,71,.22);transform:translateY(-2px);}
+  .roman a.c{color:var(--ice);background:rgba(159,220,255,.08);border-color:rgba(159,220,255,.3);}
 
-  /* ---------- worlds marquee ---------- */
-  .worlds{padding-bottom:80px;background:var(--abyss);}
-  .marquee{position:relative;overflow:hidden;padding:6px 0;
-    -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
-    mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);}
-  .track{display:flex;gap:16px;width:max-content;animation:marquee 90s linear infinite;}
-  .marquee:hover .track{animation-play-state:paused;}
-  .marquee + .marquee .track{animation-direction:reverse;animation-duration:100s;}
-  .marquee + .marquee{margin-top:16px;}
-  @keyframes marquee{to{transform:translateX(calc(-50% - 8px));}}
-  .world{position:relative;flex:none;width:256px;aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.1);box-shadow:0 10px 24px rgba(0,0,0,.45);}
-  .world img{width:100%;height:100%;object-fit:cover;}
-  .world span{
-    position:absolute;left:0;right:0;bottom:0;padding:22px 12px 8px;font-family:'Alegreya SC';font-weight:700;font-size:15px;letter-spacing:.05em;
-    background:linear-gradient(180deg,transparent,rgba(0,0,0,.85));
-  }
+  /* ---------- Canto scenes ---------- */
+  .scene{--g:255,179,71;position:relative;overflow:hidden;isolation:isolate;min-height:min(78vh,720px);display:flex;align-items:center;padding:clamp(56px,6vw,90px) 0;}
+  .scene .bg,.panel .bg,.band .bg,.dc .bg,.sealed .bg{position:absolute;inset:0;z-index:-2;overflow:hidden;background:#0b0a14;}
+  .scene .bg img{position:absolute;left:0;top:-9%;width:100%;height:118%;object-fit:cover;transform:translate3d(0,var(--py,0px),0);will-change:transform;}
+  .scene::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:
+    linear-gradient(180deg,var(--abyss) 0%,rgba(7,6,13,0) 18%,rgba(7,6,13,0) 80%,var(--abyss) 100%),
+    linear-gradient(90deg,rgba(7,6,13,.9) 0%,rgba(7,6,13,.55) 40%,rgba(7,6,13,.05) 75%);}
+  .scene.flip::before{background:linear-gradient(180deg,var(--abyss) 0%,rgba(7,6,13,0) 18%,rgba(7,6,13,0) 80%,var(--abyss) 100%),linear-gradient(270deg,rgba(7,6,13,.9) 0%,rgba(7,6,13,.55) 40%,rgba(7,6,13,.05) 75%);}
+  .scene-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,72px);align-items:center;width:100%;}
+  .scene.flip .scene-inner > .txt{order:2;}
+  .scene .art{position:relative;display:flex;justify-content:center;align-items:center;}
+  .scene .gd{--gh:clamp(220px,24vw,380px);}
+  .numeral{position:relative;display:block;font-family:'Cinzel';font-weight:800;font-size:clamp(84px,10vw,170px);line-height:.8;color:rgba(var(--g),.95);background:linear-gradient(180deg,#fff 0%,rgb(var(--g)) 55%,rgba(var(--g),.35) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 22px rgba(var(--g),.45));margin-bottom:10px;}
+  .where{display:block;font-family:'Alegreya SC';font-weight:700;font-size:14px;letter-spacing:.18em;color:rgb(var(--g));margin-bottom:6px;}
+  .scene h3{font-size:clamp(32px,3.6vw,54px);color:#fff3e0;text-shadow:0 2px 0 #000,0 0 30px rgba(var(--g),.3);margin-bottom:18px;}
+  .scene .verse{font-size:clamp(22px,2.1vw,31px);line-height:1.5;margin-bottom:22px;}
+  .guard{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;font-size:17px;color:var(--muted);padding:8px 14px;border-radius:14px;background:rgba(7,6,13,.6);border:1px solid rgba(var(--g),.3);}
+  .guard b{font-family:'Alegreya SC';letter-spacing:.06em;color:#fff3e0;font-size:18px;}
+  .scene .txt{max-width:640px;}
+  .ribbon{display:inline-block;margin-bottom:16px;padding:5px 14px;border-radius:999px;font-family:'Alegreya SC';font-weight:700;font-size:13px;letter-spacing:.16em;color:#2a0d02;background:var(--fire-grad);box-shadow:0 4px 14px rgba(0,0,0,.5);}
+  .ribbon.ice{color:#06203a;background:linear-gradient(180deg,#fff,#9fdcff 60%,#6fb6ee);}
+  /* Canto V: the false dawn, warm and bright */
+  .scene.dawn::before{background:linear-gradient(180deg,var(--abyss) 0%,rgba(7,6,13,0) 18%,rgba(7,6,13,0) 80%,var(--abyss) 100%),linear-gradient(270deg,rgba(30,14,4,.88) 0%,rgba(30,14,4,.5) 42%,rgba(30,14,4,0) 78%);}
+  .scene.dawn .verse{color:#fff1d6;}
+  /* Canto X: the throne, centred, cold */
+  .scene.throne{min-height:min(86vh,800px);text-align:center;}
+  .scene.throne::before{background:linear-gradient(180deg,var(--abyss) 0%,rgba(6,12,28,.25) 20%,rgba(6,12,28,.45) 60%,var(--abyss) 100%),radial-gradient(ellipse 50% 50% at 50% 55%,transparent,rgba(4,8,20,.6));}
+  .throne .scene-inner{grid-template-columns:1fr;justify-items:center;gap:6px;}
+  .throne .numeral{position:absolute;left:50%;top:50%;transform:translate(-50%,-62%);font-size:clamp(220px,34vw,520px);background:linear-gradient(180deg,rgba(220,240,255,.22),rgba(159,220,255,.02));-webkit-background-clip:text;background-clip:text;filter:none;margin:0;z-index:-1;pointer-events:none;}
+  .throne .gd{--gh:clamp(220px,26vw,340px);}
+  .throne .txt{max-width:900px;}
+  .throne .verse{font-size:clamp(24px,2.5vw,36px);}
+  .throne .embers{z-index:-1;}
+
+  /* Cantos II-IV: triptych */
+  .tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;}
+  .panel{--g:255,179,71;position:relative;isolation:isolate;overflow:hidden;min-height:min(80vh,700px);display:flex;flex-direction:column;justify-content:flex-end;padding:0 clamp(20px,2.4vw,40px) clamp(30px,3vw,48px);border-left:1px solid rgba(255,255,255,.06);}
+  .panel .bg img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s ease;}
+  .panel:hover .bg img{transform:scale(1.05);}
+  .panel::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--abyss) 0%,rgba(7,6,13,.05) 24%,rgba(7,6,13,.25) 48%,rgba(7,6,13,.92) 78%,var(--abyss) 100%);}
+  .panel .art{flex:1;display:flex;align-items:center;justify-content:center;padding-top:clamp(70px,7vw,110px);min-height:300px;}
+  .panel .gd{--gh:clamp(170px,15vw,240px);}
+  .panel .numeral{font-size:clamp(64px,6vw,104px);margin-bottom:6px;}
+  .panel h3{font-size:clamp(24px,2.2vw,34px);color:#fff3e0;margin-bottom:10px;}
+  .panel .verse{font-size:clamp(19px,1.55vw,23px);line-height:1.5;margin-bottom:16px;}
+  .panel .guard{font-size:15.5px;} .panel .guard b{font-size:16.5px;}
+
+  /* Cantos VI-IX: bento of wide bands */
+  .bento{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.4vw,20px);padding:clamp(18px,2vw,28px) var(--pad);max-width:1560px;margin:0 auto;}
+  .band{--g:159,220,255;position:relative;isolation:isolate;overflow:hidden;border-radius:22px;min-height:clamp(320px,26vw,400px);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);align-items:center;gap:10px;padding:clamp(22px,2.4vw,38px);border:1px solid rgba(var(--g),.28);box-shadow:0 24px 60px rgba(0,0,0,.45);transition:border-color .3s,box-shadow .3s,transform .3s;}
+  .band:hover{border-color:rgba(var(--g),.65);box-shadow:0 28px 70px rgba(0,0,0,.55),0 0 40px rgba(var(--g),.18);transform:translateY(-3px);}
+  .band .bg img{width:100%;height:100%;object-fit:cover;}
+  .band::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(7,6,13,.92) 0%,rgba(7,6,13,.7) 45%,rgba(7,6,13,.1) 100%);}
+  .band .numeral{font-size:clamp(52px,4.6vw,80px);margin-bottom:4px;}
+  .band h3{font-size:clamp(22px,1.9vw,30px);color:#fff3e0;margin-bottom:10px;}
+  .band .verse{font-size:clamp(18px,1.4vw,21px);line-height:1.5;margin-bottom:14px;}
+  .band .guard{font-size:15px;padding:6px 12px;} .band .guard b{font-size:16px;}
+  .band .art{display:flex;justify-content:center;align-items:center;}
+  .band .gd{--gh:clamp(140px,11vw,200px);}
+
+  /* ---------- interlude ---------- */
+  .turn{position:relative;overflow:hidden;padding:clamp(56px,6vw,96px) 0;background:radial-gradient(ellipse 50% 70% at 25% 50%,rgba(159,220,255,.12),transparent 70%),linear-gradient(180deg,var(--abyss) 0%,#05060f 30%,#05060f 70%,#08040a 100%);}
+  .turn-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px clamp(28px,5vw,90px);align-items:center;}
+  .turn h2{font-size:clamp(38px,5.4vw,82px);font-weight:800;color:#fff;text-shadow:0 0 40px rgba(159,220,255,.45),0 3px 0 #000;}
+  .turn p{font-size:clamp(19px,1.6vw,23px);color:#cfd9e6;}
+  .turn p + p{margin-top:16px;color:var(--gold);font-family:'Alegreya',serif;font-style:italic;font-size:clamp(22px,2vw,28px);line-height:1.4;}
+  .turn .embers{z-index:0;}
+
+  /* ---------- act II: the deep ---------- */
+  .deep{position:relative;background:linear-gradient(180deg,#08040a 0%,#0b0610 60%,#0a0405 100%);padding-bottom:clamp(40px,5vw,70px);}
+  .deep .act-head h2 em{text-shadow:none;font-style:normal;background:linear-gradient(180deg,#ffb7a0,#ff5a3a 55%,#a3140e);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 rgba(0,0,0,.9));}
+  .strip-wrap{position:relative;}
+  .strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px max(var(--pad),calc((100vw - 1560px) / 2 + var(--pad))) 18px;scroll-padding:0 max(var(--pad),calc((100vw - 1560px) / 2 + var(--pad)));scrollbar-width:thin;scrollbar-color:rgba(255,120,90,.45) transparent;}
+  .dc{--g:255,140,110;position:relative;isolation:isolate;flex:0 0 clamp(270px,22vw,340px);min-height:clamp(440px,36vw,500px);border-radius:18px;overflow:hidden;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:flex-end;padding:22px 22px 24px;border:1px solid rgba(var(--g),.25);background:#100a12;transition:border-color .3s,transform .3s;}
+  .dc:hover{border-color:rgba(var(--g),.6);transform:translateY(-4px);}
+  .dc .bg img{width:100%;height:100%;object-fit:cover;filter:saturate(.8) brightness(.92);transition:transform 1.2s ease,filter .5s;}
+  .dc:hover .bg img{transform:scale(1.06);filter:saturate(1) brightness(1);}
+  .dc::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,6,12,.15) 0%,rgba(10,6,12,.2) 38%,rgba(10,6,12,.9) 72%,rgba(10,6,12,.97) 100%);}
+  .dc .num{font-family:'Cinzel';font-weight:800;font-size:48px;line-height:1;background:linear-gradient(180deg,#fff,rgb(var(--g)) 60%,rgba(var(--g),.4));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:6px;}
+  .dc h3{font-size:21px;color:#fff3e0;margin-bottom:8px;}
+  .dc .verse{font-size:18px;line-height:1.45;color:#f1e2d6;}
+  .dc .shadow{position:absolute;left:50%;top:22%;transform:translateX(-50%);opacity:.9;}
+  .dc .shadow .gd{--gh:150px;}
+  .dc .shadow .gd::before{display:none;}
+  .dc .shadow .fr{filter:brightness(0) drop-shadow(0 0 10px rgba(var(--g),.85));}
+  .dc .shadow::after{content:"?";position:absolute;right:-8px;top:-14px;font-family:'Cinzel';font-weight:800;font-size:24px;color:rgba(var(--g),.9);}
+  .strip-nav{display:none;gap:10px;justify-content:flex-end;margin-top:6px;}
+  .js .strip-nav{display:flex;}
+  .strip-nav button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,140,110,.45);background:rgba(20,10,14,.7);color:#ffd2c2;font-size:20px;cursor:pointer;transition:background .2s,transform .2s;}
+  .strip-nav button:hover{background:rgba(255,120,90,.25);transform:translateY(-2px);}
+  .sealed{position:relative;isolation:isolate;overflow:hidden;margin-top:clamp(28px,3vw,44px);border-radius:26px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px clamp(24px,4vw,64px);align-items:center;padding:clamp(34px,4vw,60px) clamp(24px,4vw,64px);border:1px solid rgba(255,200,120,.4);
+    box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 60px rgba(255,90,30,.15);}
+  .sealed .bg img{width:100%;height:100%;object-fit:cover;filter:blur(14px) brightness(.55) saturate(1.1);transform:scale(1.15);}
+  .sealed::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 50% 90% at 15% 50%,rgba(255,122,26,.3),transparent 70%),linear-gradient(90deg,rgba(14,8,9,.4),rgba(14,8,9,.85));}
+  .sealed .seal{white-space:nowrap;font-family:'Cinzel';font-weight:800;font-size:clamp(70px,9vw,150px);line-height:1;letter-spacing:.1em;color:#fff3e0;text-shadow:0 0 40px rgba(255,122,26,.75),0 4px 0 #000;}
+  .sealed .where{color:var(--flame);}
+  .sealed .verse{font-size:clamp(22px,2.2vw,32px);line-height:1.45;max-width:820px;}
+  .sealed .ask{display:block;margin-top:16px;font-family:'Alegreya SC';letter-spacing:.2em;font-size:15px;color:var(--flame);}
+  .deep-note{margin-top:22px;color:var(--muted);font-size:18px;}
+  .deep-note strong{color:var(--gold);}
 
   /* ---------- features ---------- */
-  .features{background:linear-gradient(180deg,var(--abyss),var(--night));}
-  .f-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
-  .f-card{
-    position:relative;padding:26px 24px 24px;border-radius:16px;background:var(--stone);
-    border:1px solid rgba(255,255,255,.07);overflow:hidden;
-  }
-  .f-card::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:var(--fire-grad);opacity:.85;}
-  .f-card.ice::before{background:linear-gradient(90deg,#d9f1ff,#3d7fc4);}
-  .f-card .ic{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;
-    background:radial-gradient(circle at 30% 30%,rgba(255,179,71,.35),rgba(255,122,26,.08));border:1px solid rgba(255,179,71,.35);}
-  .f-card.ice .ic{background:radial-gradient(circle at 30% 30%,rgba(159,220,255,.35),rgba(61,127,196,.08));border-color:rgba(159,220,255,.35);}
-  .f-card .ic svg{width:28px;height:28px;}
-  .f-card h3{font-size:19px;color:#fff3e0;margin-bottom:8px;}
-  .f-card p{margin:0;color:var(--muted);font-size:16px;line-height:1.55;}
+  .features{padding:clamp(48px,5vw,80px) 0;background:linear-gradient(180deg,#0a0405,var(--night));}
+  .features .act-head{padding-top:0;}
+  .fx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.4vw,20px);}
+  .f{position:relative;overflow:hidden;padding:clamp(22px,2.2vw,32px);border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,0)),var(--stone);border:1px solid rgba(255,255,255,.08);transition:border-color .3s,transform .3s;}
+  .f:hover{border-color:rgba(255,179,71,.4);transform:translateY(-3px);}
+  .f::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:var(--fire-grad);opacity:.85;}
+  .f.ice::before{background:linear-gradient(90deg,#d9f1ff,#3d7fc4);}
+  .f .big{display:block;font-family:'Cinzel';font-weight:800;font-size:clamp(46px,4.4vw,72px);line-height:1;margin-bottom:8px;}
+  .f h3{font-size:clamp(19px,1.5vw,23px);color:#fff3e0;margin-bottom:8px;}
+  .f p{color:var(--muted);font-size:17px;line-height:1.55;}
+  .f.hero-f{grid-column:span 2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 34px;align-items:center;background:radial-gradient(ellipse 60% 100% at 0% 0%,rgba(255,122,26,.2),transparent 70%),var(--stone);}
+  .f.hero-f .split{display:grid;gap:14px;}
+  .f.hero-f .opt{padding:14px 16px;border-radius:14px;background:rgba(7,6,13,.55);border:1px solid rgba(255,255,255,.08);}
+  .f.hero-f .opt b{display:block;font-family:'Alegreya SC';letter-spacing:.08em;color:var(--gold);font-size:17px;}
+  .f.hero-f .opt.ice b{color:var(--ice);}
+  .f.hero-f .opt span{font-size:16px;color:var(--muted);}
   .langs{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;padding:0;list-style:none;}
-  .langs li{font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--stone-2);color:var(--frost);}
-
-  /* ---------- gallery ---------- */
-  .gallery{background:var(--night);}
-  .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
-  .shots figure{margin:0;border-radius:14px;overflow:hidden;background:#000;border:1px solid rgba(255,255,255,.08);box-shadow:0 14px 34px rgba(0,0,0,.45);position:relative;}
-  .shots img{width:100%;aspect-ratio:2/1;object-fit:cover;transition:transform .5s ease;}
-  .shots figure:hover img{transform:scale(1.04);}
-  .shots figcaption{
-    position:absolute;left:0;right:0;bottom:0;padding:24px 14px 10px;font-family:'Alegreya SC';font-weight:700;font-size:15px;letter-spacing:.04em;
-    background:linear-gradient(180deg,transparent,rgba(0,0,0,.85));
-  }
+  .langs li{font-size:14px;font-weight:700;padding:4px 11px;border-radius:999px;background:var(--stone-2);color:var(--frost);}
 
   /* ---------- finale ---------- */
-  .finale{
-    text-align:center;padding:120px 0;overflow:hidden;
-    background:
-      linear-gradient(180deg,var(--night) 0%,rgba(20,6,4,.35) 30%,rgba(20,6,4,.45) 75%,#0a0405 100%),
-      url(../assets/rubys-flame/lava_far.webp) center/cover no-repeat;
-  }
-  .finale .mini{width:220px;margin:0 auto 10px;aspect-ratio:400/289;}
-  .finale h2{font-size:clamp(32px,5.4vw,58px);font-weight:800;color:#fff3e0;text-shadow:0 3px 0 #000,0 0 40px rgba(255,110,20,.6);margin-bottom:14px;}
-  .finale p{font-size:19px;margin:0 auto 32px;max-width:560px;color:#f3e2cf;text-shadow:0 2px 10px #000;}
-  .finale .chips{justify-content:center;}
+  .finale{position:relative;overflow:hidden;padding:clamp(80px,9vw,130px) 0;background:linear-gradient(180deg,var(--night) 0%,rgba(20,6,4,.3) 30%,rgba(20,6,4,.45) 75%,#0a0405 100%),url(../assets/rubys-flame/lava_far.webp) center/cover no-repeat;}
+  .finale-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:20px clamp(28px,4vw,72px);align-items:center;}
+  .finale .ruby{width:min(520px,100%);justify-self:center;}
+  .finale h2{font-size:clamp(36px,4.8vw,70px);font-weight:800;color:#fff3e0;text-shadow:0 3px 0 #000,0 0 40px rgba(255,110,20,.6);margin-bottom:14px;}
+  .finale p{font-size:clamp(19px,1.6vw,22px);margin-bottom:28px;max-width:560px;color:#f3e2cf;text-shadow:0 2px 10px #000;}
+  .finale .chips{margin-top:22px;}
 
-  footer{background:#050409;border-top:1px solid rgba(255,179,71,.15);padding:34px 0;font-size:15px;color:var(--muted);}
-  footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between;}
-  footer .flinks{display:flex;flex-wrap:wrap;gap:20px;}
-  footer a{text-decoration:none;color:var(--parch);}
+  footer{background:#050409;border-top:1px solid rgba(255,179,71,.15);padding:30px 0;font-size:15px;color:var(--muted);}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between;}
+  footer .fb{display:flex;align-items:center;gap:12px;}
+  footer .fb img{width:32px;height:32px;border-radius:8px;}
+  footer .flinks{display:flex;flex-wrap:wrap;gap:6px 24px;}
+  footer a{text-decoration:none;color:var(--parch);transition:color .2s;}
   footer a:hover{color:var(--flame);}
 
   /* ---------- responsive ---------- */
+  @media (min-width:1700px){
+    body{font-size:19px;}
+  }
+  @media (max-width:1100px){
+    nav .links{gap:20px;font-size:15px;}
+    .play-grid{grid-template-columns:1fr;}
+    .how{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 32px;align-items:start;}
+    .how > header{grid-column:1 / -1;}
+    .notes{margin-top:0;}
+    .fx{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .bento{grid-template-columns:1fr;}
+  }
   @media (max-width:980px){
     nav .links{display:none;}
-    .g-grid{grid-template-columns:repeat(2,1fr);}
-    .f-grid{grid-template-columns:repeat(2,1fr);}
-    .shots{grid-template-columns:repeat(2,1fr);}
-    .controls-notes{grid-template-columns:1fr;}
+    .legend-top{grid-template-columns:1fr;}
+    .chapters{grid-template-columns:1fr;gap:28px;}
+    .act-head,.turn-grid,.finale-grid{grid-template-columns:1fr;}
+    .tri{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;}
+    .tri .panel{flex:0 0 min(78vw,440px);scroll-snap-align:start;}
+    .finale .ruby{width:min(340px,80%);}
   }
   @media (max-width:860px){
-    .hero{--h:860px;}
-    .hero-inner{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:center;text-align:center;gap:6px;padding-top:12px;padding-bottom:40px;}
-    .hero-copy{max-width:560px;margin:0 auto;display:flex;flex-direction:column;align-items:center;}
-    .hero h1 img{margin:0 auto;width:min(380px,92%);}
+    .hero{--h:auto;height:auto;min-height:0;}
+    .hero-inner{grid-template-columns:1fr;text-align:center;gap:0;padding-top:10px;padding-bottom:64px;}
+    .hero-copy{max-width:600px;margin:0 auto;display:flex;flex-direction:column;align-items:center;}
+    .hero h1 img{margin:0 auto;width:min(420px,92%);}
     .subtitle{justify-content:center;}
-    .tagline{margin-left:auto;margin-right:auto;}
-    .cta-row,.chips{justify-content:center;}
-    .flight{order:-1;width:min(330px,78%);margin-top:4px;}
-    .hero .shade{background:
-      radial-gradient(ellipse 80% 40% at 50% 22%,rgba(255,122,26,.22),transparent 70%),
-      linear-gradient(180deg,rgba(5,6,14,.35) 0%,rgba(5,6,14,.55) 30%,rgba(5,6,14,.86) 55%,rgba(5,6,14,.9) 85%,var(--abyss) 100%);}
-    .shot{--w:86px;--h2:54px;animation-name:fireM,burn;}
-    @keyframes fireM{0%{transform:translateX(0) scale(.4);opacity:0;}8%{opacity:1;transform:translateX(20px) scale(.9);}80%{opacity:1;}100%{transform:translateX(42vw) scale(.8);opacity:0;}}
-    .legend{grid-template-columns:repeat(2,minmax(0,1fr));}
-    .figure.egg{grid-column:1 / -1;order:-1;}
-    .versus{display:none;}
+    .cta-row,.hero .chips{justify-content:center;}
+    .flight{order:-1;width:min(340px,76%);}
+    .hero .shade{background:radial-gradient(ellipse 80% 40% at 50% 20%,rgba(255,122,26,.22),transparent 70%),linear-gradient(180deg,rgba(5,6,14,.3) 0%,rgba(5,6,14,.55) 30%,rgba(5,6,14,.86) 55%,rgba(5,6,14,.9) 85%,var(--abyss) 100%);}
+    .shot{--w:86px;--h2:54px;}
+    @keyframes fire{0%{transform:translateX(0) scale(.4);opacity:0;}8%{opacity:1;transform:translateX(20px) scale(.9);}80%{opacity:1;}100%{transform:translateX(42vw) scale(.8);opacity:0;}}
     .scroll-cue{display:none;}
+    .scene{min-height:0;}
+    .scene-inner{grid-template-columns:1fr;gap:10px;}
+    .scene.flip .scene-inner > .txt{order:0;}
+    .scene .art{order:-1;}
+    .scene::before,.scene.flip::before,.scene.dawn::before{background:linear-gradient(180deg,var(--abyss) 0%,rgba(7,6,13,.15) 14%,rgba(7,6,13,.35) 40%,rgba(7,6,13,.88) 70%,var(--abyss) 100%);}
+    .scene .bg img{top:0;height:100%;transform:none;}
+    .gauge{right:5px;height:40vh;}
+    .gauge b,.gauge span{display:none;}
+    .band{grid-template-columns:1fr;}
+    .band .art{order:-1;justify-content:flex-start;}
+    .band::before{background:linear-gradient(180deg,rgba(7,6,13,.2) 0%,rgba(7,6,13,.8) 45%,rgba(7,6,13,.95) 100%);}
+    .sealed{grid-template-columns:1fr;text-align:center;}
+    .mother{grid-template-columns:1fr;gap:4px;}
+    .mother .q{font-size:80px;line-height:.5;margin-top:20px;}
+    .how{display:block;}
+    .notes{margin-top:18px;}
+  }
+  @media (max-width:640px){
+    .cast{grid-template-columns:1fr 1fr;row-gap:22px;padding:22px 12px;}
+    .who.egg{grid-column:1 / -1;order:-1;}
+    .who .art{height:150px;}
+    .who.egg .art img{height:120px;}
+    .who p{font-size:14.5px;}
+    .f.hero-f{grid-template-columns:1fr;}
+    .f{padding:18px 16px;}
+    .f p{font-size:15.5px;}
+    .scene.throne{padding-bottom:30px;}
   }
   @media (max-width:560px){
-    body{font-size:16px;}
-    .wrap{padding:0 16px;}
-    section{padding:72px 0;}
-    .hero{--h:700px;}
-    .hero-inner{padding-top:8px;}
-    .flight{width:240px;margin-top:0;}
-    .hero h1 img{width:min(290px,84%);}
-    .fable{font-size:18px;margin-bottom:10px;}
-    .btn-ghost{padding:10px 22px;}
-    .chips{margin-top:14px;}
-    .nav-cta{display:inline-flex;align-items:center;min-height:40px;}
-    .brand{min-height:44px;}
-    .verse blockquote{font-size:17px;}
-    .finale{padding:80px 0;}
-    footer .flinks{gap:4px 22px;}
-    footer .flinks a{display:inline-block;padding:10px 0;}
-    .brand span{font-size:14px;}
-    .nav-cta{padding:7px 12px;font-size:13px;}
-    .tagline{font-size:16px;line-height:1.5;margin-bottom:16px;}
-    .btn-play,.btn-ghost{width:100%;justify-content:center;}
-    .g-grid{gap:12px;}
-    .g-card .art{height:120px;}
-    .g-card img{max-height:115px;}
-    .g-card h3{font-size:17px;}
-    .f-grid{grid-template-columns:1fr;}
-    .shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -16px;padding:4px 16px 14px;scrollbar-width:thin;}
-    .shots figure{flex:0 0 86%;scroll-snap-align:center;}
-    .figure.egg .art > img{height:130px;}
-    .figure h3{font-size:19px;}
-    .verse{padding:28px 20px 22px;}
-    .pad{aspect-ratio:auto;height:250px;background-size:auto 116%;background-position:0 0;}
-    .pad .half{padding-bottom:22px;}
-    .pad .label{padding:10px 10px;}
-    .world{width:200px;}
+    body{font-size:17px;}
+    .nav-cta{min-height:40px;padding:7px 13px;font-size:14px;}
+    .brand{min-height:44px;} .brand span{font-size:14px;}
+    .flight{width:250px;}
+    .hero h1 img{width:min(300px,86%);}
     .subtitle{letter-spacing:.24em;font-size:15px;}
-    .subtitle::before,.subtitle::after{flex-basis:32px;}
-    .legend{gap:12px 8px;}
-    .figure .art{height:140px;}
-    .figure p{font-size:14px;}
-    .f-grid{gap:12px;}
-    .f-card{display:grid;grid-template-columns:44px 1fr;column-gap:14px;padding:18px 16px;}
-    .f-card .ic{width:44px;height:44px;margin:0;grid-row:span 3;}
-    .f-card .ic svg{width:24px;height:24px;}
-    .f-card h3{font-size:17px;margin-bottom:4px;}
-    .f-card p{font-size:15px;}
+    .subtitle::before,.subtitle::after{flex-basis:30px;}
+    .tagline{font-size:17px;margin-bottom:20px;}
+    .btn-play,.btn-ghost{width:100%;justify-content:center;}
+    .hero .chips{margin-top:16px;}
+    .chips li{font-size:13px;}
+    .pad .label{padding:6px 8px;}
+    .tap{width:44px;height:44px;margin:-22px 0 0 -22px;} .tap::after{inset:13px;}
+    .shots figure{flex-basis:84%;}
+    .tri .panel{flex-basis:84vw;min-height:560px;}
+    .dc{flex-basis:78vw;}
+    .js .strip-nav{display:none;}
+    footer .flinks a{display:inline-block;padding:8px 0;}
+    .guard{border-radius:14px;}
   }
-  @media (max-width:340px){
-    .brand span{display:none;}
-  }
+  @media (max-width:340px){.brand span{display:none;}}
 
   /* phone held sideways */
   @media (orientation:landscape) and (max-height:500px) and (max-width:1000px){
     nav .wrap{height:52px;}
-    section{padding:56px 0;}
-    .hero{--h:360px;}
-    .hero-inner{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);grid-template-rows:auto;gap:16px;padding-top:0;padding-bottom:0;}
-    .hero h1 img{width:230px;}
-    .subtitle{font-size:13px;margin:2px 0;}
-    .fable,.hero .chips,.scroll-cue{display:none;}
-    .tagline{font-size:15px;line-height:1.45;margin-bottom:14px;max-width:440px;}
-    .cta-row{flex-wrap:nowrap;gap:12px;}
-    .btn-play,.btn-ghost{width:auto;padding-top:9px;padding-bottom:9px;}
-    .flight{order:0;width:min(260px,100%);margin-top:0;}
-    .shot{--w:86px;--h2:54px;}
-    .hero .shade{background:linear-gradient(90deg,rgba(5,6,14,.9),rgba(5,6,14,.65) 55%,rgba(5,6,14,.15)),linear-gradient(180deg,transparent 75%,var(--abyss));}
-    .screen{max-width:600px;}
+    .hero{--h:calc(100svh - 52px);height:var(--h);min-height:340px;}
+    .hero-inner{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);text-align:left;padding:0 var(--pad);}
+    .hero-copy{align-items:flex-start;}
+    .hero h1 img{width:240px;margin:0;}
+    .subtitle{font-size:13px;margin:0 0 4px;justify-content:flex-start;}
+    .whisper,.hero .chips,.scroll-cue{display:none;}
+    .tagline{font-size:15px;line-height:1.45;margin-bottom:12px;}
+    .cta-row{flex-wrap:nowrap;justify-content:flex-start;}
+    .btn-play,.btn-ghost{width:auto;}
+    .btn-play{padding:8px 18px 8px 14px;} .btn-ghost{min-height:46px;}
+    .flight{order:0;width:min(260px,100%);}
+    .hero .shade{background:linear-gradient(90deg,rgba(5,6,14,.9),rgba(5,6,14,.6) 55%,rgba(5,6,14,.15)),linear-gradient(180deg,transparent 75%,var(--abyss));}
+    .scene-inner{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);}
+    .scene .art{order:2;}
+    .scene .gd{--gh:170px;}
+    .play-grid{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);}
+    .how{display:block;}
+    .tri .panel{flex-basis:60vw;min-height:420px;}
   }
 
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto;}
     *,*::before,*::after{animation:none !important;transition:none !important;}
-    .embers,.shot,.tap,.scroll-cue span{display:none;}
-    .marquee{overflow-x:auto;-webkit-mask-image:none;mask-image:none;}
-    .marquee .dup{display:none;}
+    .embers,.shot,.tap,.scroll-cue span,.gauge i::before{display:none;}
+    .js .reveal,.js .lines > span{opacity:1;transform:none;filter:none;}
+    .scene .bg img{transform:none !important;}
   }
 </style>
 </head>
 <body>
+<script>document.documentElement.classList.add('js');</script>
 
 <nav aria-label="Main">
   <div class="wrap">
     <a class="brand" href="#top"><img src="../assets/rubys-flame/icon_512.jpg" alt="" width="36" height="36"><span>RUBY'S FLAME</span></a>
     <div class="links">
-      <a href="#watch">Gameplay</a>
-      <a href="#story">Story</a>
-      <a href="lore/">Lore</a>
-      <a href="#guardians">Guardians</a>
-      <a href="#worlds">Worlds</a>
+      <a href="#legend">The Legend</a>
+      <a href="#play">Gameplay</a>
+      <a href="#descent">The Descent</a>
+      <a href="#deep">The Deep</a>
+      <a href="#features">Features</a>
     </div>
-    <a class="nav-cta" href="https://play.google.com/store/apps/details?id=com.rodrigox.rubysflame" target="_blank" rel="noopener">Play free</a>
+    <a class="nav-cta" href="https://play.google.com/store/apps/details?id=com.rodrigox.rubysflame" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>Play free</a>
   </div>
 </nav>
 
-<header class="hero" id="top">
+<div class="gauge" aria-hidden="true"><span class="top">SURFACE</span><i></i><b>SURFACE</b><span class="bot">? ? ?</span></div>
+
+<header class="hero" id="top" data-depth="SURFACE">
   <div class="layer far" aria-hidden="true"></div>
   <div class="layer mid" aria-hidden="true"></div>
   <div class="shade" aria-hidden="true"></div>
@@ -519,25 +543,19 @@
 
   <div class="wrap hero-inner">
     <div class="hero-copy">
-      <h1><img src="../assets/rubys-flame/rf_logo.webp" alt="Ruby's Flame" width="760" height="301"></h1>
-      
-      <p class="fable">A fable of fire and cold</p>
+      <h1><img src="../assets/rubys-flame/rf_logo.webp" alt="Ruby's Flame" width="760" height="301" fetchpriority="high"></h1>
+      <p class="subtitle">A FABLE OF FIRE AND COLD</p>
+      <p class="whisper">“They say, those who remember: there was a time of fire.”</p>
       <p class="tagline">The cold villain Nix stole the last dragon egg. Fly deep underground as <b>Ruby</b>, a small and stubborn dragon, breathe fire through <b>20 Cantos</b> and bring the Spark home.</p>
       <div class="cta-row">
         <a class="btn btn-play" href="https://play.google.com/store/apps/details?id=com.rodrigox.rubysflame" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3.5v17c0 .4.2.7.5.9l9.6-9.4L3.5 2.6c-.3.2-.5.5-.5.9zM16.8 12l2.7-1.6c.7-.4.7-1.4 0-1.8L16.5 7 13.7 9.8 16.8 12zM4.3 21.4l9-8.8 2.4 2.4-9.9 6.9c-.5.3-1.1.1-1.5-.5zM4.3 2.6l9.9 6.9-2.4 2.4-9-8.8c.4-.6 1-.8 1.5-.5z"/></svg>
           <span class="t"><small>Get it on</small><b>Google Play</b></span>
         </a>
-        <a class="btn btn-ghost" href="#watch">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
-          Watch gameplay
-        </a>
+        <a class="btn btn-ghost" href="#play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>Watch gameplay</a>
       </div>
-      <ul class="chips" aria-label="Highlights">
-        <li>Free</li><li>Offline with Remove ads</li><li>No login to play</li>
-      </ul>
+      <ul class="chips" aria-label="Highlights"><li>Free</li><li>Offline with Remove ads</li><li>No login</li><li>5 languages</li></ul>
     </div>
-
     <div class="flight">
       <div class="ruby" role="img" aria-label="Ruby, a small red dragon, flapping her wings and breathing fireballs">
         <span class="shot" aria-hidden="true"></span><span class="shot" aria-hidden="true"></span><span class="shot" aria-hidden="true"></span><span class="shot" aria-hidden="true"></span>
@@ -545,261 +563,463 @@
       </div>
     </div>
   </div>
-  <a class="scroll-cue" href="#watch" aria-label="Scroll to gameplay video">DESCEND<span></span></a>
+  <a class="scroll-cue" href="#legend" aria-label="Scroll to the legend">DESCEND<span></span></a>
 </header>
 
-<section class="watch" id="watch">
+<!-- ======================= THE LEGEND ======================= -->
+<section class="legend" id="legend" data-depth="PROLOGUE">
+  <div class="bg" aria-hidden="true"><img src="../assets/rubys-flame/prologue_cave.webp" alt="" width="1408" height="768" loading="lazy"></div>
   <div class="wrap">
-    <div class="head">
-      <span class="kicker">SEE HER FLY</span>
-      <h2>Fire against <span class="cold">the cold</span></h2>
-      <p>Real gameplay, straight from the game: flap through the caverns, breathe fire at what stands in the way and face the Guardian at the end of each Canto.</p>
-    </div>
-    <div class="screen">
-      <video controls playsinline preload="metadata" width="1280" height="592" poster="../assets/rubys-flame/gameplay_poster.jpg" aria-label="Ruby's Flame gameplay video">
-        <source src="../assets/rubys-flame/gameplay.mp4" type="video/mp4">
-        <a href="../assets/rubys-flame/gameplay.mp4">Watch the gameplay video</a>
-      </video>
-    </div>
-    <div class="screen-meta"><span>50 seconds of real gameplay</span><span>Turn the sound on</span><span>Played in landscape</span></div>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<section class="story" id="story">
-  <div class="wrap">
-    <div class="head">
-      <span class="kicker">THE LEGEND</span>
-      <h2>The last egg was <em>stolen</em></h2>
-      <p>Deep underground, the cold villain Nix took the last dragon egg, the Spark. Only Ruby, a small and stubborn dragon, is brave enough to fly down and bring it home.</p>
-    </div>
-
-    <div class="legend">
-      <div class="figure warm">
-        <div class="art">
-          <div class="ruby" role="img" aria-label="Ruby flying">
-            <div class="frames"><img src="../assets/rubys-flame/ruby_fly.webp" alt="" width="7600" height="289"></div>
-          </div>
+    <div class="legend-top">
+      <div class="prologue reveal">
+        <span class="kicker">THE PROLOGUE</span>
+        <h2 class="h2">The last egg was <em class="fire">stolen</em></h2>
+        <p class="verse lines">
+          <span>They say, those who remember: there was a time of fire.</span>
+          <span>The last flame laid an egg in the nest —</span>
+          <span>and the icy Nix, lord of the hungry cold,</span>
+          <span>stole the egg to put out all warmth.</span>
+          <span>Descend, little Ruby. Canto by Canto.</span>
+          <span>Bring your hatchling back to the sun.</span>
+        </p>
+        <div class="stone">
+          <svg viewBox="0 0 120 120" fill="none" aria-hidden="true"><path d="M34 108 24 46c-1-8 4-18 14-24l16-10c4-2 9-2 13 0l16 10c10 6 15 16 14 24l-10 62z" fill="#221a35" stroke="#b99cff" stroke-width="3" stroke-linejoin="round"/><path d="M60 36v44M44 52l16 12 16-12M48 88h24" stroke="#d7c6ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <p><b>TOLD BY THE STONE THAT REMEMBERS</b>A voice with no body. It recites the legend in short verses, one at the gate of every Canto.</p>
         </div>
-        <h3>Ruby</h3>
-        <p>Small, stubborn and full of fire.</p>
       </div>
-      <div class="figure egg">
-        <div class="art"><img src="../assets/rubys-flame/spark_egg.webp" alt="The Spark, the last dragon egg, glowing from within" width="202" height="256" loading="lazy"></div>
-        <h3>The Spark</h3>
-        <p>The last dragon egg.</p>
-      </div>
-      <div class="figure cold">
-        <div class="art"><div class="nix" role="img" aria-label="Nix, an icy winged creature, flying"><img src="../assets/rubys-flame/nix_fly.webp" alt="" width="10880" height="240" loading="lazy"></div></div>
-        <h3>Nix</h3>
-        <p>The cold villain who stole it.</p>
+
+      <div class="cast reveal" aria-label="The cast">
+        <div class="who warm">
+          <div class="art"><div class="ruby" role="img" aria-label="Ruby, a small red dragon, flying"><div class="frames"><img src="../assets/rubys-flame/ruby_fly.webp" alt="" width="7600" height="289" loading="lazy"></div></div></div>
+          <span class="role">THE LAST DRAGON</span>
+          <h3>Ruby</h3>
+          <p>Small, red and not done yet. She breathes fire, and she does not turn back.</p>
+        </div>
+        <div class="who egg">
+          <div class="art"><img src="../assets/rubys-flame/spark_egg.webp" alt="The Spark, the last dragon egg, glowing from within" width="202" height="256" loading="lazy"></div>
+          <span class="role">THE LAST FLAME</span>
+          <h3>The Spark</h3>
+          <p>Her egg. Somewhere below, it is still warm.</p>
+        </div>
+        <div class="who cold">
+          <div class="art"><div class="nix" role="img" aria-label="Nix, an icy winged creature, flying"><img src="../assets/rubys-flame/nix_fly.webp" alt="" width="10880" height="240" loading="lazy"></div></div>
+          <span class="role">LORD OF THE HUNGRY COLD</span>
+          <h3>Nix</h3>
+          <p>Cruel, patient, frozen to the core. He fears one thing: a flame that gets close.</p>
+        </div>
       </div>
     </div>
 
-    <figure class="verse">
-      <blockquote>They say, those who remember: there was a time of fire.<br>The last flame laid an egg in the nest,<br>and the icy Nix, lord of the hungry cold,<br>stole the egg to put out all warmth.<br>Descend, little Ruby. Canto by Canto.</blockquote>
-      <figcaption>FROM THE PROLOGUE · THE STORY IS TOLD IN SHORT VERSES</figcaption>
+    <div class="chapters">
+      <article class="chapter reveal">
+        <span class="num">I · A TIME OF FIRE</span>
+        <h3>The flame that kept the deep awake</h3>
+        <p>Long ago the world below was warm. Dragons carried the <em>First Flame</em>, passing it from one to the next, the way a hearth keeps a whole house awake.</p>
+        <p>It reached the very last of them, a little red dragon named <em>Ruby</em>. She laid a single egg: the <em>Spark</em>, the last flame of all.</p>
+      </article>
+      <article class="chapter cold reveal">
+        <span class="num">II · THE COLD BELOW</span>
+        <h3>Something at the bottom hated the warmth</h3>
+        <p>Where no sun has ever reached, <em>Nix</em> was awake. Born frozen, he hated everything that glowed, and his plan was cruel: put out the last flame and let winter keep the world.</p>
+        <p>So he stole the egg, carried it down, and set a Guardian to watch every cavern on the way.</p>
+      </article>
+      <article class="chapter reveal">
+        <span class="num">III · A VERY SMALL DRAGON</span>
+        <h3>Not the strongest. The one who went.</h3>
+        <p>Ruby is not the biggest dragon the legend has known, nor the strongest. She is simply the one who did not stay behind.</p>
+        <p>Not for glory, not for treasure: for her child. Cave by cave, verse by verse, with nothing but her wings and a breath of flame.</p>
+      </article>
+    </div>
+
+    <figure class="mother reveal">
+      <span class="q" aria-hidden="true">“</span>
+      <div>
+        <blockquote>The small flame is the one that lasts longest — learn to protect yours before anything else.</blockquote>
+        <figcaption>THE LAST THING HER MOTHER TOLD HER · ONE OF RUBY'S MEMORIES</figcaption>
+      </div>
     </figure>
-    <p style="text-align:center;margin:34px 0 0"><a class="btn btn-ghost" href="lore/">Read the full legend</a></p>
   </div>
 </section>
 
-<section class="controls" id="play">
+<!-- ======================= GAMEPLAY ======================= -->
+<section class="play" id="play" data-depth="LEARN TO FLY">
   <div class="wrap">
-    <div class="head">
-      <span class="kicker">HOW TO PLAY</span>
-      <h2>Two thumbs. <em>One dragon.</em></h2>
-      <p>Tap the right side of the screen to flap. Tap the left side to breathe fire. That is all you need to start.</p>
-    </div>
-    <div class="pad" role="img" aria-label="Gameplay screen split in two: tap the left half to breathe fire, tap the right half to flap">
-      <div class="half left"><span class="tap"></span><span class="label"><span class="sc">Tap left</span><strong>Breathe fire</strong></span></div>
-      <div class="half right"><span class="tap"></span><span class="label"><span class="sc">Tap right</span><strong>Flap</strong></span></div>
-    </div>
-    <div class="controls-notes">
-      <div class="note">
-        <svg viewBox="0 0 32 32" fill="none" stroke="#9fdcff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 5 11l6 6"/><path d="M5 11h15a7 7 0 0 1 0 14h-6"/></svg>
-        <div><h3>Left-handed mode</h3><p>Prefer it the other way around? Swap the sides.</p></div>
+    <div class="play-grid">
+      <div class="reveal">
+        <div class="screen">
+          <video controls playsinline preload="metadata" width="1280" height="592" poster="../assets/rubys-flame/gameplay_poster.jpg" aria-label="Ruby's Flame gameplay video">
+            <source src="../assets/rubys-flame/gameplay.mp4" type="video/mp4">
+            <a href="../assets/rubys-flame/gameplay.mp4">Watch the gameplay video</a>
+          </video>
+        </div>
+        <div class="screen-meta"><span>50 seconds of real gameplay</span><span>Turn the sound on</span><span>Played in landscape</span></div>
       </div>
-      <div class="note">
-        <svg viewBox="0 0 32 32" fill="none" stroke="#ffb347" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3l3.5 8.5L28 13l-6.5 6 2 9L16 23.5 8.5 28l2-9L4 13l8.5-1.5z"/></svg>
-        <div><h3>Earn your powers</h3><p>Powers drop from the creatures you defeat.</p></div>
-      </div>
-      <div class="note">
-        <svg viewBox="0 0 32 32" fill="#ff7a1a" aria-hidden="true"><path d="M7 27c-2-5 2-8 2-12 2 2 2 4 2 4 0-5 3-8 3-12 4 4 4 8 4 8s1-2 1-4c3 4 6 9 3 16z" opacity=".95"/></svg>
-        <div><h3>Three difficulty levels</h3><p>Pick the challenge that suits you.</p></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="guardians" id="guardians">
-  <div class="wrap">
-    <div class="head">
-      <span class="kicker">THE GUARDIANS</span>
-      <h2>Every Canto has its <em>Guardian</em></h2>
-      <p>20 Cantos, each a different world, each one ending with its own Guardian boss. Here are a few of them.</p>
-    </div>
-    <div class="g-grid">
-      <div class="g-card" style="--glow:159,220,255"><div class="art"><img src="../assets/rubys-flame/guardian_prisma.webp" alt="Prism, a crystal owl Guardian" width="319" height="276" loading="lazy"></div><span class="tag">GUARDIAN</span><h3>Prism</h3></div>
-      <div class="g-card" style="--glow:168,110,255"><div class="art"><img src="../assets/rubys-flame/guardian_umbriel.webp" alt="Umbriel, a shadow bat Guardian" width="241" height="300" loading="lazy"></div><span class="tag">GUARDIAN</span><h3>Umbriel</h3></div>
-      <div class="g-card" style="--glow:255,122,26"><div class="art"><img src="../assets/rubys-flame/guardian_escoria.webp" alt="Slag, a molten wasp Guardian" width="328" height="210" loading="lazy"></div><span class="tag">GUARDIAN</span><h3>Slag</h3></div>
-      <div class="g-card" style="--glow:90,220,210"><div class="art"><img src="../assets/rubys-flame/guardian_abissal.webp" alt="Abyssal, a jellyfish Guardian" width="340" height="277" loading="lazy"></div><span class="tag">GUARDIAN</span><h3>Abyssal</h3></div>
-      <div class="g-card" style="--glow:150,240,170"><div class="art"><img src="../assets/rubys-flame/guardian_tracamae.webp" alt="Mother Moth, a pale green moth Guardian" width="340" height="258" loading="lazy"></div><span class="tag">GUARDIAN</span><h3>Mother Moth</h3></div>
-      <div class="g-card" style="--glow:255,96,40"><div class="art"><img src="../assets/rubys-flame/guardian_cerne.webp" alt="Core, a winged stone golem Guardian with lava cracks" width="340" height="198" loading="lazy"></div><span class="tag">GUARDIAN</span><h3>Core</h3></div>
-      <div class="g-card" style="--glow:190,130,255"><div class="art"><img src="../assets/rubys-flame/guardian_vigilia.webp" alt="Vigil, a violet butterfly Guardian" width="283" height="300" loading="lazy"></div><span class="tag">GUARDIAN</span><h3>Vigil</h3></div>
-      <div class="g-card" style="--glow:255,200,80"><div class="art"><img src="../assets/rubys-flame/guardian_rainha_quitina.webp" alt="Chitin Queen, a golden hornet Guardian" width="340" height="275" loading="lazy"></div><span class="tag">GUARDIAN</span><h3>Chitin Queen</h3></div>
-    </div>
-    <p class="g-foot">A Canto only ends when its Guardian falls. <strong>How deep can Ruby go?</strong></p>
-  </div>
-</section>
-
-<section class="worlds" id="worlds">
-  <div class="wrap">
-    <div class="head">
-      <span class="kicker">20 CANTOS</span>
-      <h2>Twenty worlds <em>below</em></h2>
-      <p>Crystal caves, lava chambers, frozen citadels, glowing swamps. Every Canto is a different world with its own look and creatures.</p>
-    </div>
-  </div>
-  <div class="marquee" aria-label="The worlds of the 20 Cantos">
-    <div class="track">
-      <div class="world"><img src="../assets/rubys-flame/world_gruta_profunda.webp" alt="" width="320" height="180" loading="lazy"><span>Deep Grotto</span></div>
-      <div class="world"><img src="../assets/rubys-flame/world_caverna_de_cristal.webp" alt="" width="320" height="180" loading="lazy"><span>Crystal Cavern</span></div>
-      <div class="world"><img src="../assets/rubys-flame/world_camara_de_lava.webp" alt="" width="320" height="180" loading="lazy"><span>Lava Chamber</span></div>
-      <div class="world"><img src="../assets/rubys-flame/world_floresta_subterranea.webp" alt="" width="320" height="180" loading="lazy"><span>Underground Forest</span></div>
-      <div class="world"><img src="../assets/rubys-flame/world_saida_ao_amanhecer.webp" alt="" width="320" height="180" loading="lazy"><span>Exit at Dawn</span></div>
-      <div class="world"><img src="../assets/rubys-flame/world_gelo_eterno.webp" alt="" width="320" height="180" loading="lazy"><span>Eternal Ice</span></div>
-      <div class="world"><img src="../assets/rubys-flame/world_pantano_fosforescente.webp" alt="" width="320" height="180" loading="lazy"><span>Phosphorescent Swamp</span></div>
-      <div class="world"><img src="../assets/rubys-flame/world_minas_abandonadas.webp" alt="" width="320" height="180" loading="lazy"><span>Abandoned Mines</span></div>
-      <div class="world"><img src="../assets/rubys-flame/world_caverna_inundada.webp" alt="" width="320" height="180" loading="lazy"><span>Flooded Cavern</span></div>
-      <div class="world"><img src="../assets/rubys-flame/world_cidadela_congelada.webp" alt="" width="320" height="180" loading="lazy"><span>Frozen Citadel</span></div>
-      <div class="world dup" aria-hidden="true"><img src="../assets/rubys-flame/world_gruta_profunda.webp" alt="" width="320" height="180" loading="lazy"><span>Deep Grotto</span></div>
-      <div class="world dup" aria-hidden="true"><img src="../assets/rubys-flame/world_caverna_de_cristal.webp" alt="" width="320" height="180" loading="lazy"><span>Crystal Cavern</span></div>
-      <div class="world dup" aria-hidden="true"><img src="../assets/rubys-flame/world_camara_de_lava.webp" alt="" width="320" height="180" loading="lazy"><span>Lava Chamber</span></div>
-      <div class="world dup" aria-hidden="true"><img src="../assets/rubys-flame/world_floresta_subterranea.webp" alt="" width="320" height="180" loading="lazy"><span>Underground Forest</span></div>
-      <div class="world dup" aria-hidden="true"><img src="../assets/rubys-flame/world_saida_ao_amanhecer.webp" alt="" width="320" height="180" loading="lazy"><span>Exit at Dawn</span></div>
-      <div class="world dup" aria-hidden="true"><img src="../assets/rubys-flame/world_gelo_eterno.webp" alt="" width="320" height="180" loading="lazy"><span>Eternal Ice</span></div>
-      <div class="world dup" aria-hidden="true"><img src="../assets/rubys-flame/world_pantano_fosforescente.webp" alt="" width="320" height="180" loading="lazy"><span>Phosphorescent Swamp</span></div>
-      <div class="world dup" aria-hidden="true"><img src="../assets/rubys-flame/world_minas_abandonadas.webp" alt="" width="320" height="180" loading="lazy"><span>Abandoned Mines</span></div>
-      <div class="world dup" aria-hidden="true"><img src="../assets/rubys-flame/world_caverna_inundada.webp" alt="" width="320" height="180" loading="lazy"><span>Flooded Cavern</span></div>
-      <div class="world dup" aria-hidden="true"><img src="../assets/rubys-flame/world_cidadela_congelada.webp" alt="" width="320" height="180" loading="lazy"><span>Frozen Citadel</span></div>
-    </div>
-  </div>
-  <div class="marquee" aria-label="More worlds">
-    <div class="track">
-      <div class="world"><img src="../assets/rubys-flame/world_deserto_de_sal.webp" alt="" width="320" height="180" loading="lazy"><span>Salt Desert</span></div>
-      <div class="world"><img src="../assets/rubys-flame/world_fenda_serpentina.webp" alt="" width="320" height="180" loading="lazy"><span>Serpentine Rift</span></div>
-      <div class="world"><img src="../assets/rubys-flame/world_coracao_de_pedra.webp" alt="" width="320" height="180" loading="lazy"><span>Heart of Stone</span></div>
-      <div class="world"><img src="../assets/rubys-flame/world_bosque_de_esporos.webp" alt="" width="320" height="180" loading="lazy"><span>Spore Grove</span></div>
-      <div class="world"><img src="../assets/rubys-flame/world_jardim_de_musgo_lilas.webp" alt="" width="320" height="180" loading="lazy"><span>Lilac Moss Garden</span></div>
-      <div class="world"><img src="../assets/rubys-flame/world_veu_das_nuvens.webp" alt="" width="320" height="180" loading="lazy"><span>Veil of Clouds</span></div>
-      <div class="world"><img src="../assets/rubys-flame/world_rio_subterraneo.webp" alt="" width="320" height="180" loading="lazy"><span>Underground River</span></div>
-      <div class="world"><img src="../assets/rubys-flame/world_colmeia_de_quitina.webp" alt="" width="320" height="180" loading="lazy"><span>Chitin Hive</span></div>
-      <div class="world"><img src="../assets/rubys-flame/world_penhascos_uivantes.webp" alt="" width="320" height="180" loading="lazy"><span>Howling Cliffs</span></div>
-      <div class="world"><img src="../assets/rubys-flame/world_nucleo_do_mundo.webp" alt="" width="320" height="180" loading="lazy"><span>World's Core</span></div>
-      <div class="world dup" aria-hidden="true"><img src="../assets/rubys-flame/world_deserto_de_sal.webp" alt="" width="320" height="180" loading="lazy"><span>Salt Desert</span></div>
-      <div class="world dup" aria-hidden="true"><img src="../assets/rubys-flame/world_fenda_serpentina.webp" alt="" width="320" height="180" loading="lazy"><span>Serpentine Rift</span></div>
-      <div class="world dup" aria-hidden="true"><img src="../assets/rubys-flame/world_coracao_de_pedra.webp" alt="" width="320" height="180" loading="lazy"><span>Heart of Stone</span></div>
-      <div class="world dup" aria-hidden="true"><img src="../assets/rubys-flame/world_bosque_de_esporos.webp" alt="" width="320" height="180" loading="lazy"><span>Spore Grove</span></div>
-      <div class="world dup" aria-hidden="true"><img src="../assets/rubys-flame/world_jardim_de_musgo_lilas.webp" alt="" width="320" height="180" loading="lazy"><span>Lilac Moss Garden</span></div>
-      <div class="world dup" aria-hidden="true"><img src="../assets/rubys-flame/world_veu_das_nuvens.webp" alt="" width="320" height="180" loading="lazy"><span>Veil of Clouds</span></div>
-      <div class="world dup" aria-hidden="true"><img src="../assets/rubys-flame/world_rio_subterraneo.webp" alt="" width="320" height="180" loading="lazy"><span>Underground River</span></div>
-      <div class="world dup" aria-hidden="true"><img src="../assets/rubys-flame/world_colmeia_de_quitina.webp" alt="" width="320" height="180" loading="lazy"><span>Chitin Hive</span></div>
-      <div class="world dup" aria-hidden="true"><img src="../assets/rubys-flame/world_penhascos_uivantes.webp" alt="" width="320" height="180" loading="lazy"><span>Howling Cliffs</span></div>
-      <div class="world dup" aria-hidden="true"><img src="../assets/rubys-flame/world_nucleo_do_mundo.webp" alt="" width="320" height="180" loading="lazy"><span>World's Core</span></div>
-    </div>
-  </div>
-</section>
-
-<section class="features" id="features">
-  <div class="wrap">
-    <div class="head">
-      <span class="kicker">WHAT AWAITS</span>
-      <h2>A small dragon, <em>a long way down</em></h2>
-    </div>
-    <div class="f-grid">
-      <div class="f-card">
-        <div class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="#ffb347" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 26V9l10-5 10 5v17"/><path d="M11 26v-8h10v8"/><path d="M4 26h24"/></svg></div>
-        <h3>20 Cantos, 20 Guardians</h3>
-        <p>Each Canto is a different world with its own creatures and its own Guardian boss waiting at the end.</p>
-      </div>
-      <div class="f-card ice">
-        <div class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="#9fdcff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h12a3 3 0 0 1 3 3v17H12a3 3 0 0 1-3-3z"/><path d="M9 23a3 3 0 0 1 3-3h12"/><path d="M13 11h7M13 15h5"/></svg></div>
-        <h3>A tale in verses</h3>
-        <p>The story of Ruby, Nix and the Spark is told in short verses between the flights.</p>
-      </div>
-      <div class="f-card">
-        <div class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="#ffb347" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M16 3l3.5 8.5L28 13l-6.5 6 2 9L16 23.5 8.5 28l2-9L4 13l8.5-1.5z"/></svg></div>
-        <h3>Powers you earn</h3>
-        <p>Powers drop from the creatures you defeat. Nothing comes for free down here.</p>
-      </div>
-      <div class="f-card ice">
-        <div class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="#9fdcff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12a16 16 0 0 1 22 0"/><path d="M9 16.5a10 10 0 0 1 14 0"/><circle cx="16" cy="22" r="2" fill="#9fdcff"/><path d="M4 4l24 24"/></svg></div>
-        <h3>Offline with Remove ads</h3>
-        <p>The free version has ads and needs a connection to start a run. Remove ads once and fly offline. No login required.</p>
-      </div>
-      <div class="f-card">
-        <div class="ic"><svg viewBox="0 0 32 32" fill="#ff7a1a" aria-hidden="true"><path d="M6 27c-1.5-4 1.5-6 1.5-9 1.5 1.5 1.5 3 1.5 3 0-4 2.2-6 2.2-9 3 3 3 6 3 6s.8-1.5.8-3c2.2 3 4.5 7 2.2 12z"/><path d="M16 27c-1.5-4 1.5-6 1.5-9 1.5 1.5 1.5 3 1.5 3 0-4 2.2-6 2.2-9 3 3 3 6 3 6s.8-1.5.8-3c2.2 3 4.5 7 2.2 12z" opacity=".55"/></svg></div>
-        <h3>Three difficulty levels</h3>
-        <p>Choose how hard the descent should be. Left-handed mode is included too.</p>
-      </div>
-      <div class="f-card ice">
-        <div class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="#9fdcff" stroke-width="2" aria-hidden="true"><circle cx="16" cy="16" r="12"/><path d="M4 16h24M16 4c4 4 4 20 0 24M16 4c-4 4-4 20 0 24"/></svg></div>
-        <h3>Five languages</h3>
-        <p>Play it in your language.</p>
-        <ul class="langs" aria-label="Languages"><li>English</li><li>Português</li><li>Español</li><li lang="ja">日本語</li><li lang="ko">한국어</li></ul>
+      <div class="how reveal">
+        <header>
+          <span class="kicker ice">HOW TO PLAY</span>
+          <h2 class="h2">Two thumbs. <em class="fire">One dragon.</em></h2>
+          <p class="lede">Tap the right side of the screen to flap. Tap the left side to breathe fire. That is all you need to start.</p>
+        </header>
+        <div class="pad" role="img" aria-label="Gameplay screen split in two: tap the left half to breathe fire, tap the right half to flap">
+          <div class="half left"><span class="tap"></span><span class="label"><span class="sc">Tap left</span><strong>Breathe fire</strong></span></div>
+          <div class="half right"><span class="tap"></span><span class="label"><span class="sc">Tap right</span><strong>Flap</strong></span></div>
+        </div>
+        <ul class="notes">
+          <li><svg viewBox="0 0 32 32" fill="none" stroke="#9fdcff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 5 11l6 6"/><path d="M5 11h15a7 7 0 0 1 0 14h-6"/></svg><span><b>Left-handed mode</b> swaps the sides.</span></li>
+          <li><svg viewBox="0 0 32 32" fill="none" stroke="#ffb347" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3l3.5 8.5L28 13l-6.5 6 2 9L16 23.5 8.5 28l2-9L4 13l8.5-1.5z"/></svg><span><b>Powers</b> drop from the creatures you defeat.</span></li>
+          <li><svg viewBox="0 0 32 32" fill="#ff7a1a" aria-hidden="true"><path d="M7 27c-2-5 2-8 2-12 2 2 2 4 2 4 0-5 3-8 3-12 4 4 4 8 4 8s1-2 1-4c3 4 6 9 3 16z"/></svg><span><b>Three difficulty levels</b>: pick your challenge.</span></li>
+        </ul>
       </div>
     </div>
   </div>
-</section>
-
-<section class="gallery" id="screens">
-  <div class="wrap">
-    <div class="head">
-      <span class="kicker">INSIDE THE GAME</span>
-      <h2>Screenshots</h2>
-      <p>From the first Canto to the Guardian fights.</p>
-    </div>
-    <div class="shots">
+  <div class="shots" aria-label="Screenshots" tabindex="0">
       <figure><img src="../assets/rubys-flame/action_prism.webp" alt="Ruby breathes fireballs at Prism, the crystal Guardian, in the Crystal Cavern" width="1200" height="555" loading="lazy"><figcaption>Guardian fight · Crystal Cavern</figcaption></figure>
       <figure><img src="../assets/rubys-flame/action_lava.webp" alt="Ruby flies through the red glow of the Lava Chamber" width="1200" height="555" loading="lazy"><figcaption>Lava Chamber</figcaption></figure>
       <figure><img src="../assets/rubys-flame/action_umbriel.webp" alt="Ruby faces Umbriel among violet crystals in the Deep Grotto" width="1200" height="555" loading="lazy"><figcaption>Guardian fight · Deep Grotto</figcaption></figure>
       <figure><img src="../assets/rubys-flame/action_crystal.webp" alt="Ruby flies between giant blue crystals" width="1200" height="555" loading="lazy"><figcaption>Crystal Cavern</figcaption></figure>
       <figure><img src="../assets/rubys-flame/action_slag.webp" alt="Ruby fires at Slag, the molten wasp Guardian" width="1200" height="555" loading="lazy"><figcaption>Guardian fight · Lava Chamber</figcaption></figure>
       <figure><img src="../assets/rubys-flame/06_map_of_cantos.jpg" alt="The map of the 20 Cantos" width="960" height="480" loading="lazy"><figcaption>Map of the Cantos</figcaption></figure>
+  </div>
+</section>
+
+<!-- ======================= ACT I: THE DESCENT ======================= -->
+<section id="descent" aria-labelledby="act1">
+  <div class="wrap">
+    <div class="act-head reveal" data-depth="ACT I">
+      <div>
+        <span class="kicker">ACT I · THE DESCENT</span>
+        <h2 class="h2" id="act1">Ten Cantos to the <span class="cold-t">Frozen Throne</span></h2>
+      </div>
+      <div>
+        <p class="lede">Every Canto is a world, and every world has a Guardian of the Nix. This is how the Stone tells it: one verse at the gate of each.</p>
+        <ul class="roman" aria-label="Jump to a Canto">
+          <li><a href="#canto-1">I</a></li><li><a href="#canto-2">II</a></li><li><a href="#canto-3">III</a></li><li><a href="#canto-4">IV</a></li><li><a href="#canto-5">V</a></li>
+          <li><a class="c" href="#canto-6">VI</a></li><li><a class="c" href="#canto-7">VII</a></li><li><a class="c" href="#canto-8">VIII</a></li><li><a class="c" href="#canto-9">IX</a></li><li><a class="c" href="#canto-10">X</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Canto I -->
+  <article class="scene" id="canto-1" data-depth="CANTO I" style="--g:190,140,255">
+    <div class="bg" aria-hidden="true"><img srcset="../assets/rubys-flame/scene_i_m.webp 800w, ../assets/rubys-flame/scene_i.webp 1600w" sizes="100vw" src="../assets/rubys-flame/scene_i.webp" alt="" width="1600" height="900" loading="lazy"></div>
+    <div class="wrap scene-inner">
+      <div class="txt reveal">
+        <span class="numeral" aria-hidden="true">I</span>
+        <span class="where">CANTO I · DEEP GROTTO</span>
+        <h3>Where the Stone Listens</h3>
+        <p class="verse lines"><span>Ruby descends into the first darkness,</span><span>where even the echo is afraid to fly.</span></p>
+        <p class="guard">Guardian <b>Umbriel</b> the First Silence</p>
+      </div>
+      <div class="art"><div class="gd" style="--k:24;--d:4.4s;--ar:238/240;--g:190,140,255" tabindex="0" role="button" aria-pressed="false" aria-label="Animate Umbriel"><div class="fr"><img src="../assets/rubys-flame/guardian_umbriel_anim.webp" alt="Umbriel, a shadow bat Guardian with glowing violet veins" width="5712" height="240" loading="lazy"></div><span class="hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg><span class="t-mouse">HOVER TO WAKE</span><span class="t-touch">TAP TO WAKE</span></span></div></div>
+    </div>
+  </article>
+
+  <!-- Cantos II-IV -->
+  <div class="tri">
+    <article class="panel" id="canto-2" data-depth="CANTO II" style="--g:159,220,255">
+      <div class="bg" aria-hidden="true"><img srcset="../assets/rubys-flame/scene_ii_m.webp 800w, ../assets/rubys-flame/scene_ii.webp 1181w" sizes="(max-width:980px) 84vw, 34vw" src="../assets/rubys-flame/scene_ii.webp" alt="" width="1181" height="940" loading="lazy"></div>
+      <div class="art"><div class="gd" style="--k:24;--d:4.4s;--ar:302/240;--g:159,220,255" tabindex="0" role="button" aria-pressed="false" aria-label="Animate Prism"><div class="fr"><img src="../assets/rubys-flame/guardian_prisma_anim.webp" alt="Prism, a crystal owl Guardian" width="7248" height="240" loading="lazy"></div><span class="hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg><span class="t-mouse">HOVER TO WAKE</span><span class="t-touch">TAP TO WAKE</span></span></div></div>
+      <div class="txt reveal">
+        <span class="numeral" aria-hidden="true">II</span>
+        <span class="where">CANTO II · CRYSTAL CAVERN</span>
+        <h3>The Hungry Mirror</h3>
+        <p class="verse lines"><span>In the hall of a thousand cold mirrors,</span><span>every glint wants to steal yours.</span></p>
+        <p class="guard">Guardian <b>Prism</b> the Hungry Mirror</p>
+      </div>
+    </article>
+    <article class="panel" id="canto-3" data-depth="CANTO III" style="--g:255,122,26">
+      <div class="bg" aria-hidden="true"><img srcset="../assets/rubys-flame/scene_iii_m.webp 800w, ../assets/rubys-flame/scene_iii.webp 1589w" sizes="(max-width:980px) 84vw, 34vw" src="../assets/rubys-flame/scene_iii.webp" alt="" width="1589" height="941" loading="lazy"></div>
+      <div class="art"><div class="gd" style="--k:24;--d:4.4s;--ar:348/190;--g:255,122,26" tabindex="0" role="button" aria-pressed="false" aria-label="Animate Slag"><div class="fr"><img src="../assets/rubys-flame/guardian_escoria_anim.webp" alt="Slag, a molten wasp Guardian with lava stripes" width="8352" height="190" loading="lazy"></div></div></div>
+      <div class="txt reveal">
+        <span class="numeral" aria-hidden="true">III</span>
+        <span class="where">CANTO III · LAVA CHAMBER</span>
+        <h3>The Forge of Bones</h3>
+        <p class="verse lines"><span>Here Ash forges its chains</span><span>in a fire that was once a brother to its own.</span></p>
+        <p class="guard">Guardian <b>Slag</b> the Bone Smith</p>
+      </div>
+    </article>
+    <article class="panel" id="canto-4" data-depth="CANTO IV" style="--g:150,240,170">
+      <div class="bg" aria-hidden="true"><img srcset="../assets/rubys-flame/scene_iv_m.webp 800w, ../assets/rubys-flame/scene_iv.webp 1600w" sizes="(max-width:980px) 84vw, 34vw" src="../assets/rubys-flame/scene_iv.webp" alt="" width="1600" height="919" loading="lazy"></div>
+      <div class="art"><div class="gd" style="--k:24;--d:4.4s;--ar:305/240;--g:150,240,170" tabindex="0" role="button" aria-pressed="false" aria-label="Animate Mother Moth"><div class="fr"><img src="../assets/rubys-flame/guardian_tracamae_anim.webp" alt="Mother Moth, a pale green moth Guardian" width="7320" height="240" loading="lazy"></div></div></div>
+      <div class="txt reveal">
+        <span class="numeral" aria-hidden="true">IV</span>
+        <span class="where">CANTO IV · UNDERGROUND FOREST</span>
+        <h3>The Moth-Mother</h3>
+        <p class="verse lines"><span>Where the root glows in place of the sun,</span><span>something devours the light, leaf by leaf.</span></p>
+        <p class="guard">Guardian <b>Mother Moth</b> she who eats the light</p>
+      </div>
+    </article>
+  </div>
+
+  <!-- Canto V -->
+  <article class="scene flip dawn" id="canto-5" data-depth="CANTO V" style="--g:255,205,110">
+    <div class="bg" aria-hidden="true"><img srcset="../assets/rubys-flame/scene_v_m.webp 800w, ../assets/rubys-flame/scene_v.webp 1238w" sizes="100vw" src="../assets/rubys-flame/scene_v.webp" alt="" width="1238" height="941" loading="lazy"></div>
+    <div class="wrap scene-inner">
+      <div class="txt reveal">
+        <span class="ribbon">THE TURNING POINT · A TRAP DRESSED AS HOPE</span>
+        <span class="numeral" aria-hidden="true">V</span>
+        <span class="where">CANTO V · EXIT AT DAWN</span>
+        <h3>The False Dawn</h3>
+        <p class="verse lines"><span>A tear of sky! Is this finally the end?</span><span>No. It's bait. The egg still cries deep below.</span></p>
+        <p class="guard">Guardian <b>the False Herald</b> who sells the sun for the egg</p>
+      </div>
+      <div class="art"><div class="gd" style="--k:24;--d:3.55s;--ar:240/240;--g:255,205,110" tabindex="0" role="button" aria-pressed="false" aria-label="Animate the False Herald"><div class="fr"><img src="../assets/rubys-flame/guardian_arautofalso_anim.webp" alt="The False Herald, a golden eagle Guardian" width="5760" height="240" loading="lazy"></div></div></div>
+    </div>
+  </article>
+
+  <!-- Cantos VI-IX -->
+  <div class="bento">
+    <article class="band reveal" id="canto-6" data-depth="CANTO VI" style="--g:170,220,255">
+      <div class="bg" aria-hidden="true"><img srcset="../assets/rubys-flame/scene_vi_m.webp 800w, ../assets/rubys-flame/scene_vi.webp 1600w" sizes="(max-width:1100px) 100vw, 50vw" src="../assets/rubys-flame/scene_vi.webp" alt="" width="1600" height="900" loading="lazy"></div>
+      <div class="txt">
+        <span class="numeral" aria-hidden="true">VI</span>
+        <span class="where">CANTO VI · ETERNAL ICE</span>
+        <h3>The Stopped Heart</h3>
+        <p class="verse lines"><span>Beneath the false morning, the cold —</span><span>where even time forgets to beat.</span></p>
+        <p class="guard">Guardian <b>Frosty</b> the Stopped Heart</p>
+      </div>
+      <div class="art"><div class="gd" style="--k:24;--d:4.4s;--ar:333/240;--g:170,220,255" tabindex="0" role="button" aria-pressed="false" aria-label="Animate Frosty"><div class="fr"><img src="../assets/rubys-flame/guardian_gelido_anim.webp" alt="Frosty, a slender ice dragon Guardian" width="7992" height="240" loading="lazy"></div></div></div>
+    </article>
+    <article class="band reveal" id="canto-7" data-depth="CANTO VII" style="--g:150,235,170">
+      <div class="bg" aria-hidden="true"><img srcset="../assets/rubys-flame/scene_vii_m.webp 800w, ../assets/rubys-flame/scene_vii.webp 1600w" sizes="(max-width:1100px) 100vw, 50vw" src="../assets/rubys-flame/scene_vii.webp" alt="" width="1600" height="900" loading="lazy"></div>
+      <div class="txt">
+        <span class="numeral" aria-hidden="true">VII</span>
+        <span class="where">CANTO VII · PHOSPHORESCENT SWAMP</span>
+        <h3>The Light That Deceives</h3>
+        <p class="verse lines"><span>Little lights call from the sweet mud:</span><span>“come, rest” — and you never leave again.</span></p>
+        <p class="guard">Guardian <b>Wisp</b> the Light That Deceives</p>
+      </div>
+      <div class="art"><div class="gd" style="--k:24;--d:4.4s;--ar:348/204;--g:190,150,255" tabindex="0" role="button" aria-pressed="false" aria-label="Animate Wisp"><div class="fr"><img src="../assets/rubys-flame/guardian_fatua_anim.webp" alt="Wisp, a grinning violet will-o'-the-wisp Guardian" width="8352" height="204" loading="lazy"></div></div></div>
+    </article>
+    <article class="band reveal" id="canto-8" data-depth="CANTO VIII" style="--g:255,180,90">
+      <div class="bg" aria-hidden="true"><img srcset="../assets/rubys-flame/scene_viii_m.webp 800w, ../assets/rubys-flame/scene_viii.webp 1600w" sizes="(max-width:1100px) 100vw, 50vw" src="../assets/rubys-flame/scene_viii.webp" alt="" width="1600" height="919" loading="lazy"></div>
+      <div class="txt">
+        <span class="numeral" aria-hidden="true">VIII</span>
+        <span class="where">CANTO VIII · ABANDONED MINES</span>
+        <h3>She Who Spins the Dark</h3>
+        <p class="verse lines"><span>In the tunnels where others got lost,</span><span>a web stitches together the darkness of those who fall.</span></p>
+        <p class="guard">Guardian <b>the Weaver</b> keeper of the lost</p>
+      </div>
+      <div class="art"><div class="gd" style="--k:24;--d:4.4s;--ar:348/209;--g:255,180,90" tabindex="0" role="button" aria-pressed="false" aria-label="Animate the Weaver"><div class="fr"><img src="../assets/rubys-flame/guardian_tecela_anim.webp" alt="The Weaver, a bronze spider Guardian carrying a fire-spitting tank" width="8352" height="209" loading="lazy"></div></div></div>
+    </article>
+    <article class="band reveal" id="canto-9" data-depth="CANTO IX" style="--g:90,220,210">
+      <div class="bg" aria-hidden="true"><img srcset="../assets/rubys-flame/scene_ix_m.webp 800w, ../assets/rubys-flame/scene_ix.webp 1558w" sizes="(max-width:1100px) 100vw, 50vw" src="../assets/rubys-flame/scene_ix.webp" alt="" width="1558" height="941" loading="lazy"></div>
+      <div class="txt">
+        <span class="numeral" aria-hidden="true">IX</span>
+        <span class="where">CANTO IX · FLOODED CAVERN</span>
+        <h3>The Drowner</h3>
+        <p class="verse lines"><span>The black water rises to put out</span><span>the last ember before the end.</span></p>
+        <p class="guard">Guardian <b>Abyssal</b> the dead tide</p>
+      </div>
+      <div class="art"><div class="gd" style="--k:20;--d:3.65s;--ar:348/230;--g:90,220,210" tabindex="0" role="button" aria-pressed="false" aria-label="Animate Abyssal"><div class="fr"><img src="../assets/rubys-flame/guardian_abissal_anim.webp" alt="Abyssal, a teal jellyfish Guardian" width="6960" height="230" loading="lazy"></div></div></div>
+    </article>
+  </div>
+
+  <!-- Canto X -->
+  <article class="scene throne" id="canto-10" data-depth="CANTO X" style="--g:159,220,255">
+    <div class="bg" aria-hidden="true"><img srcset="../assets/rubys-flame/scene_x_m.webp 800w, ../assets/rubys-flame/scene_x.webp 1476w" sizes="100vw" src="../assets/rubys-flame/scene_x.webp" alt="" width="1476" height="941" loading="lazy"></div>
+    <div class="embers" aria-hidden="true">
+      <i class="cold" style="left:10%;animation-duration:12s;animation-delay:0s;--dx:30px"></i>
+      <i class="cold" style="left:22%;animation-duration:14s;animation-delay:3s;--dx:-20px"></i>
+      <i class="cold" style="left:35%;animation-duration:11s;animation-delay:6s;--dx:40px"></i>
+      <i class="cold" style="left:63%;animation-duration:13s;animation-delay:1.5s;--dx:-30px"></i>
+      <i class="cold" style="left:76%;animation-duration:12s;animation-delay:4.5s;--dx:20px"></i>
+      <i class="cold" style="left:90%;animation-duration:15s;animation-delay:7s;--dx:-40px"></i>
+    </div>
+    <div class="wrap scene-inner">
+      <span class="numeral" aria-hidden="true">X</span>
+      <div class="art"><div class="gd" style="--k:24;--d:3.4s;--ar:328/240;--g:140,200,255" tabindex="0" role="button" aria-pressed="false" aria-label="Animate Nix"><div class="fr"><img src="../assets/rubys-flame/guardian_nix_anim.webp" alt="Nix, an icy winged creature with crystal feathers" width="7872" height="240" loading="lazy"></div></div></div>
+      <div class="txt reveal">
+        <span class="ribbon ice">THE THRONE</span>
+        <span class="where">CANTO X · FROZEN CITADEL</span>
+        <h3>The Frozen Throne</h3>
+        <p class="verse lines"><span>In the depths of everything, on a throne of ice,</span><span>Nix laughs with your egg in his lap.</span></p>
+        <p class="guard">Waiting <b>Nix</b> lord of the hungry cold</p>
+      </div>
+    </div>
+  </article>
+</section>
+
+<!-- ======================= INTERLUDE ======================= -->
+<section class="turn" data-depth="HALFWAY">
+  <div class="embers" aria-hidden="true">
+    <i class="cold" style="left:12%;animation-duration:12s;animation-delay:1s;--dx:20px"></i>
+    <i class="cold" style="left:48%;animation-duration:14s;animation-delay:4s;--dx:-30px"></i>
+    <i class="cold" style="left:82%;animation-duration:11s;animation-delay:2s;--dx:30px"></i>
+  </div>
+  <div class="wrap turn-grid reveal">
+    <h2>That is only <span class="cold-t">halfway down</span>.</h2>
+    <div>
+      <p>There are ten more Cantos below the throne. And the deeper Ruby goes, the less the cold seems to be the thing worth fearing.</p>
+      <p>Not every Guardian down here is a villain. Some are just afraid.</p>
     </div>
   </div>
 </section>
 
-<section class="finale">
+<!-- ======================= ACT II: THE DEEP ======================= -->
+<section class="deep" id="deep" aria-labelledby="act2">
   <div class="wrap">
-    <div class="ruby mini" role="img" aria-label="Ruby flying">
-      <div class="frames"><img src="../assets/rubys-flame/ruby_fly.webp" alt="" width="7600" height="289"></div>
+    <div class="act-head reveal" data-depth="ACT II">
+      <div>
+        <span class="kicker" style="color:#ff9c80">ACT II · THE DEEP</span>
+        <h2 class="h2" id="act2">Ten Cantos <em>no one</em> has told</h2>
+      </div>
+      <p class="lede">The Stone speaks more quietly here. It will not name what waits in the dark, only give one verse at each gate. Swipe deeper.</p>
     </div>
-    <h2>Light the way, little dragon</h2>
-    <p>The Spark is waiting somewhere in the deep. Bring it home.</p>
-    <a class="btn btn-play" href="https://play.google.com/store/apps/details?id=com.rodrigox.rubysflame" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3.5v17c0 .4.2.7.5.9l9.6-9.4L3.5 2.6c-.3.2-.5.5-.5.9zM16.8 12l2.7-1.6c.7-.4.7-1.4 0-1.8L16.5 7 13.7 9.8 16.8 12zM4.3 21.4l9-8.8 2.4 2.4-9.9 6.9c-.5.3-1.1.1-1.5-.5zM4.3 2.6l9.9 6.9-2.4 2.4-9-8.8c.4-.6 1-.8 1.5-.5z"/></svg>
-      <span class="t"><small>Get it on</small><b>Google Play</b></span>
-    </a>
-    <ul class="chips"><li>Free with ads</li><li>Offline with Remove ads</li><li>No login to play</li><li>5 languages</li></ul>
+  </div>
+  <div class="strip-wrap">
+    <div class="strip" id="strip" tabindex="0" aria-label="Cantos XI to XIX">
+      <article class="dc" data-depth="CANTO XI"><div class="bg" aria-hidden="true"><img src="../assets/rubys-flame/scene_xi.webp" alt="" width="1505" height="941" loading="lazy"></div><span class="num" aria-hidden="true">XI</span><h3>Salt Desert</h3><p class="verse">The ice cracked, but the ground didn't stop — something deeper calls from beneath the salt.</p></article>
+      <article class="dc" data-depth="CANTO XII"><div class="bg" aria-hidden="true"><img src="../assets/rubys-flame/scene_xii.webp" alt="" width="1600" height="919" loading="lazy"></div><span class="num" aria-hidden="true">XII</span><h3>Serpentine Rift</h3><p class="verse">A single rift, coiled in fear — it isn't hatred that holds her there.</p></article>
+      <article class="dc" data-depth="CANTO XIII" style="--g:255,120,60"><div class="bg" aria-hidden="true"><img src="../assets/rubys-flame/scene_xiii.webp" alt="" width="1600" height="919" loading="lazy"></div><div class="shadow" aria-hidden="true"><div class="gd" style="--k:24;--d:4.4s;--ar:348/188"><div class="fr"><img src="../assets/rubys-flame/guardian_cerne_anim.webp" alt="" width="8352" height="188" loading="lazy"></div></div></div><span class="num" aria-hidden="true">XIII</span><h3>Heart of Stone</h3><p class="verse">Here the stone pulses as if it had bones — and the world now seems a body.</p></article>
+      <article class="dc" data-depth="CANTO XIV" style="--g:230,120,255"><div class="bg" aria-hidden="true"><img src="../assets/rubys-flame/scene_xiv.webp" alt="" width="1600" height="919" loading="lazy"></div><span class="num" aria-hidden="true">XIV</span><h3>Spore Grove</h3><p class="verse">A thousand voices in a single breath whisper: “she wakes. she feels. she comes.”</p></article>
+      <article class="dc" data-depth="CANTO XV" style="--g:200,150,255"><div class="bg" aria-hidden="true"><img src="../assets/rubys-flame/scene_xv.webp" alt="" width="1600" height="919" loading="lazy"></div><div class="shadow" aria-hidden="true"><div class="gd" style="--k:24;--d:4.4s;--ar:327/240"><div class="fr"><img src="../assets/rubys-flame/guardian_vigilia_anim.webp" alt="" width="7848" height="240" loading="lazy"></div></div></div><span class="num" aria-hidden="true">XV</span><h3>Lilac Moss Garden</h3><p class="verse">It is the prettiest place so far. And something here already knows her name.</p></article>
+      <article class="dc" data-depth="CANTO XVI" style="--g:160,210,220"><div class="bg" aria-hidden="true"><img src="../assets/rubys-flame/scene_xvi.webp" alt="" width="1505" height="941" loading="lazy"></div><span class="num" aria-hidden="true">XVI</span><h3>Veil of Clouds</h3><p class="verse">Those who descended before her float here — none came back to tell the tale.</p></article>
+      <article class="dc" data-depth="CANTO XVII" style="--g:120,160,255"><div class="bg" aria-hidden="true"><img src="../assets/rubys-flame/scene_xvii.webp" alt="" width="1589" height="941" loading="lazy"></div><span class="num" aria-hidden="true">XVII</span><h3>Underground River</h3><p class="verse">Even the water here wants to swallow — something hungry has already reached the river.</p></article>
+      <article class="dc" data-depth="CANTO XVIII" style="--g:255,190,70"><div class="bg" aria-hidden="true"><img src="../assets/rubys-flame/scene_xviii.webp" alt="" width="1555" height="941" loading="lazy"></div><div class="shadow" aria-hidden="true"><div class="gd" style="--k:24;--d:2.3s;--ar:287/240"><div class="fr"><img src="../assets/rubys-flame/guardian_rainha_quitina_anim.webp" alt="" width="6888" height="240" loading="lazy"></div></div></div><span class="num" aria-hidden="true">XVIII</span><h3>Chitin Hive</h3><p class="verse">An entire colony turned into shells, trying to hide from what is coming.</p></article>
+      <article class="dc" data-depth="CANTO XIX" style="--g:190,215,240"><div class="bg" aria-hidden="true"><img src="../assets/rubys-flame/scene_xix.webp" alt="" width="1555" height="941" loading="lazy"></div><span class="num" aria-hidden="true">XIX</span><h3>Howling Cliffs</h3><p class="verse">The wind here howls too deep to be just wind — it is the breath of something waking.</p></article>
+    </div>
+    <div class="wrap strip-nav"><button type="button" data-dir="-1" aria-label="Scroll the Cantos back">&#8592;</button><button type="button" data-dir="1" aria-label="Scroll the Cantos forward">&#8594;</button></div>
+  </div>
+
+  <div class="wrap">
+    <article class="sealed reveal" data-depth="CANTO XX">
+      <div class="bg" aria-hidden="true"><img src="../assets/rubys-flame/scene_xx.webp" alt="" width="1555" height="941" loading="lazy"></div>
+      <div class="seal" aria-hidden="true">? ? ?</div>
+      <div>
+        <span class="where">CANTO XX · WORLD'S CORE · SEALED</span>
+        <p class="verse lines"><span>At the center of everything, neither cold nor fire —</span><span>only hunger, waiting since before the sun.</span></p>
+        <span class="ask">WHAT DOES IT WANT? WHERE IS THE SPARK?</span>
+      </div>
+    </article>
+    <p class="deep-note">The Stone will not say more. <strong>Some verses only make sense when you fly them yourself.</strong></p>
+  </div>
+</section>
+
+<!-- ======================= FEATURES ======================= -->
+<section class="features" id="features" data-depth="THE NEST">
+  <div class="wrap">
+    <div class="act-head reveal">
+      <div>
+        <span class="kicker">BEFORE YOU DESCEND</span>
+        <h2 class="h2">A small dragon, <em class="fire">a long way down</em></h2>
+      </div>
+      <p class="lede">Everything you need to know before the first flap.</p>
+    </div>
+    <div class="fx">
+      <div class="f hero-f reveal">
+        <div>
+          <span class="big fire-t">Free</span>
+          <h3>Free to play, your way</h3>
+          <p>Download it free on Google Play. No account, no login: just open it and fly.</p>
+        </div>
+        <div class="split">
+          <div class="opt"><b>Free version</b><span>With ads. Needs an internet connection to start a run.</span></div>
+          <div class="opt ice"><b>Remove ads · one-time purchase</b><span>No ads, and you can play fully offline.</span></div>
+        </div>
+      </div>
+      <div class="f reveal">
+        <span class="big fire-t">20</span>
+        <h3>Cantos and Guardians</h3>
+        <p>Twenty worlds, each with its own creatures, its own verse and its own Guardian waiting at the end.</p>
+      </div>
+      <div class="f ice reveal">
+        <span class="big cold-t">3</span>
+        <h3>Difficulty levels</h3>
+        <p>Choose how hard the descent should be. Left-handed mode is included too.</p>
+      </div>
+      <div class="f ice reveal">
+        <span class="big cold-t">5</span>
+        <h3>Languages</h3>
+        <ul class="langs" aria-label="Languages"><li>English</li><li>Português</li><li>Español</li><li lang="ja">日本語</li><li lang="ko">한국어</li></ul>
+      </div>
+      <div class="f reveal">
+        <span class="big fire-t">2</span>
+        <h3>Thumbs, one dragon</h3>
+        <p>Flap on the right, fire on the left. Easy to learn, hard to master, with powers dropped by the creatures you defeat.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= FINALE ======================= -->
+<section class="finale" data-depth="DESCEND">
+  <div class="wrap finale-grid">
+    <div class="ruby" role="img" aria-label="Ruby flying"><div class="frames"><img src="../assets/rubys-flame/ruby_fly.webp" alt="" width="7600" height="289" loading="lazy"></div></div>
+    <div class="reveal">
+      <h2>Descend, little Ruby</h2>
+      <p>The legend is waiting to be flown, one Canto at a time. The Spark is somewhere in the deep. Bring it home.</p>
+      <a class="btn btn-play" href="https://play.google.com/store/apps/details?id=com.rodrigox.rubysflame" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3.5v17c0 .4.2.7.5.9l9.6-9.4L3.5 2.6c-.3.2-.5.5-.5.9zM16.8 12l2.7-1.6c.7-.4.7-1.4 0-1.8L16.5 7 13.7 9.8 16.8 12zM4.3 21.4l9-8.8 2.4 2.4-9.9 6.9c-.5.3-1.1.1-1.5-.5zM4.3 2.6l9.9 6.9-2.4 2.4-9-8.8c.4-.6 1-.8 1.5-.5z"/></svg>
+        <span class="t"><small>Get it on</small><b>Google Play</b></span>
+      </a>
+      <ul class="chips"><li>Free with ads</li><li>Offline with Remove ads</li><li>No login</li><li>5 languages</li></ul>
+    </div>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <div>© <span id="yr">2026</span> rodrigox · Ruby's Flame</div>
+    <div class="fb"><img src="../assets/rubys-flame/icon_512.jpg" alt="" width="32" height="32" loading="lazy"><span>© <span id="yr">2026</span> rodrigox · Ruby's Flame</span></div>
     <div class="flinks">
       <a href="../">All games</a>
       <a href="https://play.google.com/store/apps/details?id=com.rodrigox.rubysflame" target="_blank" rel="noopener">Google Play</a>
-      <a href="lore/">Lore</a>
       <a href="support/">Support</a>
       <a href="privacy/">Privacy Policy</a>
     </div>
   </div>
 </footer>
 
-<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+<script>
+(function(){
+  var d=document,root=d.documentElement;
+  d.getElementById('yr').textContent=new Date().getFullYear();
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // number the verse lines so they appear one by one
+  d.querySelectorAll('.lines').forEach(function(p){p.querySelectorAll(':scope > span').forEach(function(s,i){s.style.setProperty('--i',i);});});
+  var gauge=d.querySelector('.gauge'),label=gauge.querySelector('b');
+  if(!('IntersectionObserver' in window)){
+    d.querySelectorAll('.reveal,.lines').forEach(function(e){e.classList.add('in');});
+  }else{
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px',threshold:.08});
+    d.querySelectorAll('.reveal').forEach(function(e){io.observe(e);});
+    // verse lines that are not inside a .reveal block (bands, panels' own reveal covers them)
+    d.querySelectorAll('.lines').forEach(function(e){if(!e.closest('.reveal'))io.observe(e);});
+    // depth gauge label
+    var dio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)label.textContent=e.target.getAttribute('data-depth');});},{rootMargin:'-45% 0px -45% 0px'});
+    d.querySelectorAll('[data-depth]').forEach(function(e){dio.observe(e);});
+  }
+  // Guardians: hover (mouse) or tap/Enter/Space (touch, keyboard) toggles the animation
+  function toggle(g){var on=!g.classList.contains('playing');g.classList.toggle('playing',on);g.classList.add('woke');if(g.hasAttribute('aria-pressed'))g.setAttribute('aria-pressed',on);}
+  d.querySelectorAll('.gd[tabindex]').forEach(function(g){
+    g.addEventListener('click',function(){toggle(g);});
+    g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle(g);}});
+    g.addEventListener('mouseenter',function(){g.classList.add('woke');});
+  });
+  d.querySelectorAll('.dc').forEach(function(c){var g=c.querySelector('.gd');if(g)c.addEventListener('click',function(){toggle(g);});});
+  var scenes=[].slice.call(d.querySelectorAll('.scene .bg img')),ticking=false;
+  function upd(){
+    var max=root.scrollHeight-innerHeight,y=scrollY;
+    root.style.setProperty('--p',max>0?Math.min(1,Math.max(0,y/max)).toFixed(4):0);
+    gauge.classList.toggle('on',y>innerHeight*.5);
+    if(!reduce&&innerWidth>860){
+      scenes.forEach(function(img){
+        var r=img.parentNode.getBoundingClientRect();
+        if(r.bottom<0||r.top>innerHeight)return;
+        var off=(r.top+r.height/2-innerHeight/2)*-.12;
+        img.style.setProperty('--py',off.toFixed(1)+'px');
+      });
+    }
+    ticking=false;
+  }
+  addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(upd);}},{passive:true});
+  addEventListener('resize',upd);upd();
+  var strip=d.getElementById('strip');
+  d.querySelectorAll('.strip-nav button').forEach(function(b){b.addEventListener('click',function(){
+    strip.scrollBy({left:(+b.getAttribute('data-dir'))*Math.max(300,strip.clientWidth*.7),behavior:reduce?'auto':'smooth'});
+  });});
+})();
+</script>
 </body>
 </html>
