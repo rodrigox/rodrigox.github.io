@@ -431,6 +431,30 @@
     .play-grid.single .how .pad{grid-area:pad;}
     .play-grid.single .how .notes{grid-area:notes;margin-top:6px;align-self:start;}
   }
+  /* ---------- language switcher ---------- */
+  .nav-r{display:flex;align-items:center;gap:10px;}
+  .lang{position:relative;}
+  .lang-btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;cursor:pointer;font-family:'Alegreya SC',serif;font-weight:700;font-size:15px;letter-spacing:.06em;color:var(--parch);background:rgba(255,255,255,.05);border:1px solid rgba(255,179,71,.35);transition:background .2s,border-color .2s;-webkit-tap-highlight-color:transparent;}
+  .lang-btn:hover,.lang-btn[aria-expanded="true"]{background:rgba(255,179,71,.14);border-color:rgba(255,179,71,.7);}
+  .lang-btn svg{width:18px;height:18px;flex:none;}
+  .lang-menu{position:absolute;right:0;top:calc(100% + 8px);z-index:70;min-width:170px;margin:0;padding:6px;list-style:none;border-radius:14px;background:rgba(13,12,24,.97);border:1px solid rgba(255,179,71,.3);box-shadow:0 18px 44px rgba(0,0,0,.6);}
+  .lang-menu[hidden]{display:none;}
+  .lang-menu button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:44px;padding:0 14px;border:0;border-radius:10px;cursor:pointer;font:inherit;font-size:17px;font-weight:500;text-align:left;color:var(--parch);background:none;}
+  .lang-menu button:hover{background:rgba(255,179,71,.14);}
+  .lang-menu button[aria-current="true"]{color:var(--flame);font-weight:700;}
+  .lang-menu button[aria-current="true"]::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--flame);box-shadow:0 0 8px var(--ember);}
+
+  /* ---------- Japanese / Korean: CJK fallbacks per font role ---------- */
+  html[lang=ja]{--cjk-serif:'Noto Serif JP','Hiragino Mincho ProN','Yu Mincho',serif;--cjk-sans:'Noto Sans JP','Hiragino Sans','Yu Gothic',Meiryo,sans-serif;}
+  html[lang=ko]{--cjk-serif:'Noto Serif KR','Noto Serif CJK KR','Batang',serif;--cjk-sans:'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif;}
+  html:is([lang=ja],[lang=ko]) body{font-family:'Alegreya Sans',var(--cjk-sans);}
+  html:is([lang=ja],[lang=ko]) :is(h1,h2,h3,.brand,.btn-play .t b,.roman a,.numeral,.pad .label strong,.mother .q,.f .big,.dc .num,.sealed .seal){font-family:'Cinzel',var(--cjk-serif);}
+  html:is([lang=ja],[lang=ko]) :is(.sc,nav .links,.nav-cta,.btn-ghost,.kicker,.gauge b,.gauge span,.hint,.subtitle,.scroll-cue,.who .role,.chapter .num,.where,.mother figcaption,.shots figcaption,.ribbon,.sealed .ask,.snd,.f.hero-f .opt b,.guard b,.lang-btn){font-family:'Alegreya SC',var(--cjk-sans);}
+  html:is([lang=ja],[lang=ko]) :is(.verse,.mother blockquote,.turn p + p){font-family:'Alegreya',var(--cjk-serif);font-style:normal;}
+  html:is([lang=ja],[lang=ko]) .chapter p:first-of-type::first-letter{float:none;font:inherit;padding:0;color:inherit;text-shadow:none;}
+  html[lang=ko] body{word-break:keep-all;}
+  html[lang=ja] body{line-break:strict;}
+
   /* ---------- responsive ---------- */
   @media (min-width:1700px){
     body{font-size:19px;}
@@ -502,6 +526,7 @@
   @media (max-width:560px){
     body{font-size:17px;}
     .nav-cta{min-height:44px;padding:7px 14px;font-size:14px;}
+    .nav-r{gap:8px;} .lang-btn{padding:0 10px;font-size:14px;}
     .brand{min-height:44px;} .brand span{font-size:14px;}
     .hero-inner{padding-top:4px;padding-bottom:44px;}
     .flight{width:200px;margin-bottom:-6px;}
@@ -526,7 +551,7 @@
     .roman a{min-width:50px;}
     .guard{border-radius:14px;}
   }
-  @media (max-width:340px){.brand span{display:none;}}
+  @media (max-width:480px){.brand span{display:none;} .nav-cta svg{display:none;} nav .wrap{gap:10px;}}
 
   /* phone held sideways */
   @media (orientation:landscape) and (max-height:500px) and (max-width:1000px){
@@ -566,21 +591,33 @@
 <body>
 <script>document.documentElement.classList.add('js');</script>
 
-<nav aria-label="Main">
+<nav aria-label="Main" data-i18n-aria="a-main">
   <div class="wrap">
     <a class="brand" href="#top"><img src="../assets/rubys-flame/icon_512.jpg" alt="" width="36" height="36"><span>RUBY'S FLAME</span></a>
     <div class="links">
-      <a href="#legend">The Legend</a>
-      <a href="#watch" data-sound>Gameplay</a>
-      <a href="#descent">The Descent</a>
-      <a href="#deep">The Deep</a>
-      <a href="#features">Features</a>
+      <a href="#legend" data-i18n="the-legend">The Legend</a>
+      <a href="#watch" data-sound data-i18n="gameplay">Gameplay</a>
+      <a href="#descent" data-i18n="the-descent">The Descent</a>
+      <a href="#deep" data-i18n="the-deep">The Deep</a>
+      <a href="#features" data-i18n="features">Features</a>
     </div>
-    <a class="nav-cta" href="#get"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>Get it free</a>
+    <div class="nav-r">
+      <div class="lang" id="lang">
+        <button type="button" class="lang-btn" aria-haspopup="true" aria-expanded="false" aria-controls="lang-menu" aria-label="Language" data-i18n-aria="a-language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/></svg><span class="cur">EN</span></button>
+        <ul class="lang-menu" id="lang-menu" hidden>
+          <li><button type="button" data-lang="en" lang="en">English</button></li>
+          <li><button type="button" data-lang="pt" lang="pt">Português</button></li>
+          <li><button type="button" data-lang="es" lang="es">Español</button></li>
+          <li><button type="button" data-lang="ja" lang="ja">日本語</button></li>
+          <li><button type="button" data-lang="ko" lang="ko">한국어</button></li>
+        </ul>
+      </div>
+      <a class="nav-cta" href="#get"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><span data-i18n="get-it-free">Get it free</span></a>
+    </div>
   </div>
 </nav>
 
-<div class="gauge" aria-hidden="true"><span class="top">SURFACE</span><i></i><b>SURFACE</b><span class="bot">? ? ?</span></div>
+<div class="gauge" aria-hidden="true"><span class="top" data-i18n="surface">SURFACE</span><i></i><b>SURFACE</b><span class="bot">? ? ?</span></div>
 
 <header class="hero" id="top" data-depth="SURFACE">
   <div class="layer far" aria-hidden="true"></div>
@@ -604,47 +641,47 @@
   <div class="wrap hero-inner">
     <div class="hero-copy">
       <h1><img src="../assets/rubys-flame/rf_logo.webp" alt="Ruby's Flame" width="760" height="301" fetchpriority="high"></h1>
-      <p class="subtitle">A FABLE OF FIRE AND COLD</p>
-      <p class="tagline">Nix stole the last dragon egg. Fly down as <b>Ruby</b>, breathe fire through <b class="nw">20 Cantos</b> and bring the Spark home.</p>
+      <p class="subtitle" data-i18n="a-fable-of-fire">A FABLE OF FIRE AND COLD</p>
+      <p class="tagline" data-i18n-html="nix-stole-the-last">Nix stole the last dragon egg. Fly down as <b>Ruby</b>, breathe fire through <b class="nw">20 Cantos</b> and bring the Spark home.</p>
       <div class="cta-row">
         <a class="btn btn-play" href="https://play.google.com/store/apps/details?id=com.rodrigox.rubysflame" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3.5v17c0 .4.2.7.5.9l9.6-9.4L3.5 2.6c-.3.2-.5.5-.5.9zM16.8 12l2.7-1.6c.7-.4.7-1.4 0-1.8L16.5 7 13.7 9.8 16.8 12zM4.3 21.4l9-8.8 2.4 2.4-9.9 6.9c-.5.3-1.1.1-1.5-.5zM4.3 2.6l9.9 6.9-2.4 2.4-9-8.8c.4-.6 1-.8 1.5-.5z"/></svg>
-          <span class="t"><small>Get it on</small><b>Google Play</b></span>
+          <span class="t"><small data-i18n="get-it-on">Get it on</small><b>Google Play</b></span>
         </a>
-        <a class="btn btn-play btn-store" href="https://apps.apple.com/app/id6841659814" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.03-2.4 1.96-3.55 2.05-3.6-1.12-1.63-2.86-1.86-3.48-1.88-1.48-.15-2.9.87-3.65.87-.75 0-1.92-.85-3.15-.83-1.62.02-3.12.94-3.95 2.39-1.69 2.93-.43 7.26 1.21 9.64.8 1.16 1.76 2.47 3.01 2.42 1.21-.05 1.67-.78 3.13-.78 1.46 0 1.87.78 3.15.75 1.3-.02 2.12-1.18 2.92-2.35.92-1.35 1.3-2.65 1.32-2.72-.03-.01-2.53-.97-2.56-3.86zM14 5.5c.66-.8 1.11-1.92.99-3.03-.96.04-2.12.64-2.8 1.44-.61.71-1.15 1.85-1.01 2.94 1.07.08 2.16-.54 2.82-1.35z"/></svg><span class="t"><small>Download on the</small><b>App Store</b></span></a>
-        <a class="btn btn-ghost" href="#watch" data-sound><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>Watch gameplay</a>
+        <a class="btn btn-play btn-store" href="https://apps.apple.com/app/id6841659814" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.03-2.4 1.96-3.55 2.05-3.6-1.12-1.63-2.86-1.86-3.48-1.88-1.48-.15-2.9.87-3.65.87-.75 0-1.92-.85-3.15-.83-1.62.02-3.12.94-3.95 2.39-1.69 2.93-.43 7.26 1.21 9.64.8 1.16 1.76 2.47 3.01 2.42 1.21-.05 1.67-.78 3.13-.78 1.46 0 1.87.78 3.15.75 1.3-.02 2.12-1.18 2.92-2.35.92-1.35 1.3-2.65 1.32-2.72-.03-.01-2.53-.97-2.56-3.86zM14 5.5c.66-.8 1.11-1.92.99-3.03-.96.04-2.12.64-2.8 1.44-.61.71-1.15 1.85-1.01 2.94 1.07.08 2.16-.54 2.82-1.35z"/></svg><span class="t"><small data-i18n="download-on-the">Download on the</small><b>App Store</b></span></a>
+        <a class="btn btn-ghost" href="#watch" data-sound><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><span data-i18n="watch-gameplay">Watch gameplay</span></a>
       </div>
-      <ul class="chips" aria-label="Highlights"><li>Free</li><li>Offline with Remove ads</li><li>No login</li><li>5 languages</li></ul>
+      <ul class="chips" aria-label="Highlights" data-i18n-aria="a-highlights"><li data-i18n="free">Free</li><li data-i18n="offline-with-remove-ads">Offline with Remove ads</li><li data-i18n="no-login">No login</li><li data-i18n="5-languages">5 languages</li></ul>
     </div>
     <div class="flight">
-      <div class="ruby" role="img" aria-label="Ruby, a small red dragon, flapping her wings and breathing fireballs">
+      <div class="ruby" role="img" aria-label="Ruby, a small red dragon, flapping her wings and breathing fireballs" data-i18n-aria="a-ruby-a-small-red">
         <span class="shot" aria-hidden="true"></span><span class="shot" aria-hidden="true"></span><span class="shot" aria-hidden="true"></span><span class="shot" aria-hidden="true"></span>
         <div class="frames"><img src="../assets/rubys-flame/ruby_fly.webp" alt="" width="7600" height="289" fetchpriority="high"></div>
       </div>
     </div>
   </div>
-  <a class="scroll-cue" href="#legend" aria-label="Scroll to the legend">DESCEND<span></span></a>
+  <a class="scroll-cue" href="#legend" aria-label="Scroll to the legend" data-i18n-html="descend" data-i18n-aria="a-scroll-to-the-legend">DESCEND<span></span></a>
 </header>
 
 <!-- ======================= GAMEPLAY SHOWCASE ======================= -->
 <section class="watch" id="watch" data-depth="IN ACTION" aria-labelledby="watch-h">
   <div class="wrap">
     <div class="watch-head reveal">
-      <span class="kicker">SEE IT IN ACTION</span>
-      <h2 class="h2" id="watch-h">Fire against <span class="cold-t">the cold</span></h2>
-      <p class="lede">Real gameplay: flap through the caverns, breathe fire and face a Guardian at the end of each Canto.</p>
+      <span class="kicker" data-i18n="see-it-in-action">SEE IT IN ACTION</span>
+      <h2 class="h2" id="watch-h" data-i18n-html="fire-against-the-cold">Fire against <span class="cold-t">the cold</span></h2>
+      <p class="lede" data-i18n="real-gameplay-flap-through">Real gameplay: flap through the caverns, breathe fire and face a Guardian at the end of each Canto.</p>
     </div>
     <div class="reveal">
       <div class="screen big">
         <div class="vbox">
-          <video controls muted loop playsinline preload="metadata" width="1280" height="592" poster="../assets/rubys-flame/gameplay_poster.jpg" aria-label="Ruby's Flame gameplay video">
+          <video controls muted loop playsinline preload="metadata" width="1280" height="592" poster="../assets/rubys-flame/gameplay_poster.jpg" aria-label="Ruby's Flame gameplay video" data-i18n-aria="a-ruby-s-flame-gameplay">
             <source src="../assets/rubys-flame/gameplay.mp4" type="video/mp4">
             <a href="../assets/rubys-flame/gameplay.mp4">Watch the gameplay video</a>
           </video>
-          <button type="button" class="snd" aria-label="Turn sound on" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg><span class="lbl">TAP FOR SOUND</span></button>
+          <button type="button" class="snd" aria-label="Turn sound on" hidden data-i18n-aria="a-turn-sound-on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg><span class="lbl" data-i18n="tap-for-sound">TAP FOR SOUND</span></button>
         </div>
       </div>
-      <div class="screen-meta"><span>50 seconds of real gameplay</span><span>Best with sound</span></div>
+      <div class="screen-meta"><span data-i18n="50-seconds-of-real">50 seconds of real gameplay</span><span data-i18n="best-with-sound">Best with sound</span></div>
     </div>
   </div>
 </section>
@@ -655,9 +692,9 @@
   <div class="wrap">
     <div class="legend-top">
       <div class="prologue reveal">
-        <span class="kicker">THE PROLOGUE</span>
-        <h2 class="h2">The last egg was <em class="fire">stolen</em></h2>
-        <p class="verse lines">
+        <span class="kicker" data-i18n="the-prologue">THE PROLOGUE</span>
+        <h2 class="h2" data-i18n-html="the-last-egg-was">The last egg was <em class="fire">stolen</em></h2>
+        <p class="verse lines" data-i18n-lines="v-they-say-those-who">
           <span>They say, those who remember: there was a time of fire.</span>
           <span>The last flame laid an egg in the nest —</span>
           <span>and the icy Nix, lord of the hungry cold,</span>
@@ -667,51 +704,51 @@
         </p>
       </div>
 
-      <div class="cast reveal" role="group" aria-label="The cast">
+      <div class="cast reveal" role="group" aria-label="The cast" data-i18n-aria="a-the-cast">
         <div class="who warm">
-          <div class="art"><div class="ruby" role="img" aria-label="Ruby, a small red dragon, flying"><div class="frames"><img src="../assets/rubys-flame/ruby_fly.webp" alt="" width="7600" height="289" loading="lazy"></div></div></div>
-          <span class="role">THE LAST DRAGON</span>
-          <h3>Ruby</h3>
-          <p>Small, red and not done yet.</p>
+          <div class="art"><div class="ruby" role="img" aria-label="Ruby, a small red dragon, flying" data-i18n-aria="a-ruby-a-small-red-2"><div class="frames"><img src="../assets/rubys-flame/ruby_fly.webp" alt="" width="7600" height="289" loading="lazy"></div></div></div>
+          <span class="role" data-i18n="the-last-dragon">THE LAST DRAGON</span>
+          <h3 data-i18n="ruby">Ruby</h3>
+          <p data-i18n="small-red-and-not">Small, red and not done yet.</p>
         </div>
         <div class="who egg">
-          <div class="art"><img src="../assets/rubys-flame/spark_egg.webp" alt="The Spark, the last dragon egg, glowing from within" width="202" height="256" loading="lazy"></div>
-          <span class="role">THE LAST FLAME</span>
-          <h3>The Spark</h3>
-          <p>Her egg. Still warm, somewhere below.</p>
+          <div class="art"><img src="../assets/rubys-flame/spark_egg.webp" alt="The Spark, the last dragon egg, glowing from within" width="202" height="256" loading="lazy" data-i18n-alt="a-the-spark-the-last"></div>
+          <span class="role" data-i18n="the-last-flame">THE LAST FLAME</span>
+          <h3 data-i18n="the-spark">The Spark</h3>
+          <p data-i18n="her-egg-still-warm">Her egg. Still warm, somewhere below.</p>
         </div>
         <div class="who cold">
-          <div class="art"><div class="nix" role="img" aria-label="Nix, an icy winged creature, flying"><img src="../assets/rubys-flame/nix_fly.webp" alt="" width="10880" height="240" loading="lazy"></div></div>
-          <span class="role">LORD OF THE COLD</span>
-          <h3>Nix</h3>
-          <p>Cruel, patient, and afraid of a flame that gets close.</p>
+          <div class="art"><div class="nix" role="img" aria-label="Nix, an icy winged creature, flying" data-i18n-aria="a-nix-an-icy-winged"><img src="../assets/rubys-flame/nix_fly.webp" alt="" width="10880" height="240" loading="lazy"></div></div>
+          <span class="role" data-i18n="lord-of-the-cold">LORD OF THE COLD</span>
+          <h3 data-i18n="nix">Nix</h3>
+          <p data-i18n="cruel-patient-and-afraid">Cruel, patient, and afraid of a flame that gets close.</p>
         </div>
       </div>
     </div>
 
     <div class="chapters">
       <article class="chapter reveal">
-        <span class="num">I · A TIME OF FIRE</span>
-        <h3>The flame that kept the deep awake</h3>
-        <p>Long ago the world below was warm, kept awake by the <em>First Flame</em>. It reached the last dragon, <em>Ruby</em>, who laid a single egg: the <em>Spark</em>.</p>
+        <span class="num" data-i18n="i-a-time-of">I · A TIME OF FIRE</span>
+        <h3 data-i18n="the-flame-that-kept">The flame that kept the deep awake</h3>
+        <p data-i18n-html="long-ago-the-world">Long ago the world below was warm, kept awake by the <em>First Flame</em>. It reached the last dragon, <em>Ruby</em>, who laid a single egg: the <em>Spark</em>.</p>
       </article>
       <article class="chapter cold reveal">
-        <span class="num">II · THE COLD BELOW</span>
-        <h3>Something at the bottom hated the warmth</h3>
-        <p>At the bottom of the world, <em>Nix</em> hated everything that glowed. He stole the egg and set a Guardian to watch every cavern.</p>
+        <span class="num" data-i18n="ii-the-cold-below">II · THE COLD BELOW</span>
+        <h3 data-i18n="something-at-the-bottom">Something at the bottom hated the warmth</h3>
+        <p data-i18n-html="at-the-bottom-of">At the bottom of the world, <em>Nix</em> hated everything that glowed. He stole the egg and set a Guardian to watch every cavern.</p>
       </article>
       <article class="chapter reveal">
-        <span class="num">III · A VERY SMALL DRAGON</span>
-        <h3>Not the strongest. The one who went.</h3>
-        <p>Ruby is not the biggest or the strongest. She goes for her child, with nothing but her wings and a breath of flame.</p>
+        <span class="num" data-i18n="iii-a-very-small">III · A VERY SMALL DRAGON</span>
+        <h3 data-i18n="not-the-strongest-the">Not the strongest. The one who went.</h3>
+        <p data-i18n="ruby-is-not-the">Ruby is not the biggest or the strongest. She goes for her child, with nothing but her wings and a breath of flame.</p>
       </article>
     </div>
 
     <figure class="mother reveal">
       <span class="q" aria-hidden="true">“</span>
       <div>
-        <blockquote>The small flame is the one that lasts longest — learn to protect yours before anything else.</blockquote>
-        <figcaption>WHAT HER MOTHER TOLD HER</figcaption>
+        <blockquote data-i18n="the-small-flame-is">The small flame is the one that lasts longest — learn to protect yours before anything else.</blockquote>
+        <figcaption data-i18n="what-her-mother-told">WHAT HER MOTHER TOLD HER</figcaption>
       </div>
     </figure>
   </div>
@@ -723,29 +760,29 @@
     <div class="play-grid single">
       <div class="how reveal">
         <header>
-          <span class="kicker ice">HOW TO PLAY</span>
-          <h2 class="h2">Two thumbs. <em class="fire">One dragon.</em></h2>
-          <p class="lede">Tap right to flap. Tap left to breathe fire.</p>
+          <span class="kicker ice" data-i18n="how-to-play">HOW TO PLAY</span>
+          <h2 class="h2" data-i18n-html="two-thumbs-one-dragon">Two thumbs. <em class="fire">One dragon.</em></h2>
+          <p class="lede" data-i18n="tap-right-to-flap">Tap right to flap. Tap left to breathe fire.</p>
         </header>
-        <div class="pad" role="img" aria-label="Gameplay screen split in two: tap the left half to breathe fire, tap the right half to flap">
-          <div class="half left"><span class="tap"></span><span class="label"><span class="sc">Tap left</span><strong>Breathe fire</strong></span></div>
-          <div class="half right"><span class="tap"></span><span class="label"><span class="sc">Tap right</span><strong>Flap</strong></span></div>
+        <div class="pad" role="img" aria-label="Gameplay screen split in two: tap the left half to breathe fire, tap the right half to flap" data-i18n-aria="a-gameplay-screen-split-in">
+          <div class="half left"><span class="tap"></span><span class="label"><span class="sc" data-i18n="tap-left">Tap left</span><strong data-i18n="breathe-fire">Breathe fire</strong></span></div>
+          <div class="half right"><span class="tap"></span><span class="label"><span class="sc" data-i18n="tap-right">Tap right</span><strong data-i18n="flap">Flap</strong></span></div>
         </div>
         <ul class="notes">
-          <li><svg viewBox="0 0 32 32" fill="none" stroke="#9fdcff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 5 11l6 6"/><path d="M5 11h15a7 7 0 0 1 0 14h-6"/></svg><span><b>Left-handed mode</b> swaps the sides.</span></li>
-          <li><svg viewBox="0 0 32 32" fill="none" stroke="#ffb347" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3l3.5 8.5L28 13l-6.5 6 2 9L16 23.5 8.5 28l2-9L4 13l8.5-1.5z"/></svg><span><b>Powers</b> drop from defeated creatures.</span></li>
-          <li><svg viewBox="0 0 32 32" fill="#ff7a1a" aria-hidden="true"><path d="M7 27c-2-5 2-8 2-12 2 2 2 4 2 4 0-5 3-8 3-12 4 4 4 8 4 8s1-2 1-4c3 4 6 9 3 16z"/></svg><span><b>Three difficulty levels.</b></span></li>
+          <li><svg viewBox="0 0 32 32" fill="none" stroke="#9fdcff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 5 11l6 6"/><path d="M5 11h15a7 7 0 0 1 0 14h-6"/></svg><span data-i18n-html="left-handed-mode-swaps"><b>Left-handed mode</b> swaps the sides.</span></li>
+          <li><svg viewBox="0 0 32 32" fill="none" stroke="#ffb347" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3l3.5 8.5L28 13l-6.5 6 2 9L16 23.5 8.5 28l2-9L4 13l8.5-1.5z"/></svg><span data-i18n-html="powers-drop-from-defeated"><b>Powers</b> drop from defeated creatures.</span></li>
+          <li><svg viewBox="0 0 32 32" fill="#ff7a1a" aria-hidden="true"><path d="M7 27c-2-5 2-8 2-12 2 2 2 4 2 4 0-5 3-8 3-12 4 4 4 8 4 8s1-2 1-4c3 4 6 9 3 16z"/></svg><span><b data-i18n="three-difficulty-levels">Three difficulty levels.</b></span></li>
         </ul>
       </div>
     </div>
   </div>
-  <div class="shots" role="region" aria-label="Screenshots" tabindex="0">
-      <figure><img src="../assets/rubys-flame/action_prism.webp" alt="Ruby breathes fireballs at Prism, the crystal Guardian, in the Crystal Cavern" width="1200" height="555" loading="lazy"><figcaption>Guardian fight · Crystal Cavern</figcaption></figure>
-      <figure><img src="../assets/rubys-flame/action_lava.webp" alt="Ruby flies through the red glow of the Lava Chamber" width="1200" height="555" loading="lazy"><figcaption>Lava Chamber</figcaption></figure>
-      <figure><img src="../assets/rubys-flame/action_umbriel.webp" alt="Ruby faces Umbriel among violet crystals in the Deep Grotto" width="1200" height="555" loading="lazy"><figcaption>Guardian fight · Deep Grotto</figcaption></figure>
-      <figure><img src="../assets/rubys-flame/action_crystal.webp" alt="Ruby flies between giant blue crystals" width="1200" height="555" loading="lazy"><figcaption>Crystal Cavern</figcaption></figure>
-      <figure><img src="../assets/rubys-flame/action_slag.webp" alt="Ruby fires at Slag, the molten wasp Guardian" width="1200" height="555" loading="lazy"><figcaption>Guardian fight · Lava Chamber</figcaption></figure>
-      <figure><img src="../assets/rubys-flame/06_map_of_cantos.jpg" alt="The map of the 20 Cantos" width="960" height="480" loading="lazy"><figcaption>Map of the Cantos</figcaption></figure>
+  <div class="shots" role="region" aria-label="Screenshots" tabindex="0" data-i18n-aria="a-screenshots">
+      <figure><img src="../assets/rubys-flame/action_prism.webp" alt="Ruby breathes fireballs at Prism, the crystal Guardian, in the Crystal Cavern" width="1200" height="555" loading="lazy" data-i18n-alt="a-ruby-breathes-fireballs-at"><figcaption data-i18n="guardian-fight-crystal-cavern">Guardian fight · Crystal Cavern</figcaption></figure>
+      <figure><img src="../assets/rubys-flame/action_lava.webp" alt="Ruby flies through the red glow of the Lava Chamber" width="1200" height="555" loading="lazy" data-i18n-alt="a-ruby-flies-through-the"><figcaption data-i18n="lava-chamber">Lava Chamber</figcaption></figure>
+      <figure><img src="../assets/rubys-flame/action_umbriel.webp" alt="Ruby faces Umbriel among violet crystals in the Deep Grotto" width="1200" height="555" loading="lazy" data-i18n-alt="a-ruby-faces-umbriel-among"><figcaption data-i18n="guardian-fight-deep-grotto">Guardian fight · Deep Grotto</figcaption></figure>
+      <figure><img src="../assets/rubys-flame/action_crystal.webp" alt="Ruby flies between giant blue crystals" width="1200" height="555" loading="lazy" data-i18n-alt="a-ruby-flies-between-giant"><figcaption data-i18n="crystal-cavern">Crystal Cavern</figcaption></figure>
+      <figure><img src="../assets/rubys-flame/action_slag.webp" alt="Ruby fires at Slag, the molten wasp Guardian" width="1200" height="555" loading="lazy" data-i18n-alt="a-ruby-fires-at-slag"><figcaption data-i18n="guardian-fight-lava-chamber">Guardian fight · Lava Chamber</figcaption></figure>
+      <figure><img src="../assets/rubys-flame/06_map_of_cantos.jpg" alt="The map of the 20 Cantos" width="960" height="480" loading="lazy" data-i18n-alt="a-the-map-of-the"><figcaption data-i18n="map-of-the-cantos">Map of the Cantos</figcaption></figure>
   </div>
 </section>
 
@@ -754,12 +791,12 @@
   <div class="wrap">
     <div class="act-head reveal" data-depth="ACT I">
       <div>
-        <span class="kicker">ACT I · THE DESCENT</span>
-        <h2 class="h2" id="act1">Ten Cantos to the <span class="cold-t">Frozen Throne</span></h2>
+        <span class="kicker" data-i18n="act-i-the-descent">ACT I · THE DESCENT</span>
+        <h2 class="h2" id="act1" data-i18n-html="ten-cantos-to-the">Ten Cantos to the <span class="cold-t">Frozen Throne</span></h2>
       </div>
       <div>
-        <p class="lede">Every Canto is a world with its own Guardian. One verse at each gate.</p>
-        <ul class="roman" aria-label="Jump to a Canto">
+        <p class="lede" data-i18n="every-canto-is-a">Every Canto is a world with its own Guardian. One verse at each gate.</p>
+        <ul class="roman" aria-label="Jump to a Canto" data-i18n-aria="a-jump-to-a-canto">
           <li><a href="#canto-1">I</a></li><li><a href="#canto-2">II</a></li><li><a href="#canto-3">III</a></li><li><a href="#canto-4">IV</a></li><li><a href="#canto-5">V</a></li>
           <li><a class="c" href="#canto-6">VI</a></li><li><a class="c" href="#canto-7">VII</a></li><li><a class="c" href="#canto-8">VIII</a></li><li><a class="c" href="#canto-9">IX</a></li><li><a class="c" href="#canto-10">X</a></li>
         </ul>
@@ -773,12 +810,12 @@
     <div class="wrap scene-inner">
       <div class="txt reveal">
         <span class="numeral" aria-hidden="true">I</span>
-        <span class="where">CANTO I · DEEP GROTTO</span>
-        <h3>Where the Stone Listens</h3>
-        <p class="verse lines"><span>Ruby descends into the first darkness,</span><span>where even the echo is afraid to fly.</span></p>
-        <p class="guard">Guardian <b>Umbriel</b> the First Silence</p>
+        <span class="where" data-i18n="canto-i-deep-grotto">CANTO I · DEEP GROTTO</span>
+        <h3 data-i18n="where-the-stone-listens">Where the Stone Listens</h3>
+        <p class="verse lines" data-i18n-lines="v-ruby-descends-into-the"><span>Ruby descends into the first darkness,</span><span>where even the echo is afraid to fly.</span></p>
+        <p class="guard" data-i18n-html="guardian-umbriel-the-first">Guardian <b>Umbriel</b> the First Silence</p>
       </div>
-      <div class="art"><div class="gd" style="--k:24;--d:4.4s;--ar:238/240;--g:190,140,255" tabindex="0" role="button" aria-pressed="false" aria-label="Animate Umbriel"><div class="fr"><img src="../assets/rubys-flame/guardian_umbriel_anim.webp" alt="Umbriel, a shadow bat Guardian with glowing violet veins" width="5712" height="240" loading="lazy"></div><span class="hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg><span class="t-mouse">HOVER TO WAKE</span><span class="t-touch">TAP TO WAKE</span></span></div></div>
+      <div class="art"><div class="gd" style="--k:24;--d:4.4s;--ar:238/240;--g:190,140,255" tabindex="0" role="button" aria-pressed="false" aria-label="Animate Umbriel" data-i18n-aria="a-animate-umbriel"><div class="fr"><img src="../assets/rubys-flame/guardian_umbriel_anim.webp" alt="Umbriel, a shadow bat Guardian with glowing violet veins" width="5712" height="240" loading="lazy" data-i18n-alt="a-umbriel-a-shadow-bat"></div><span class="hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg><span class="t-mouse" data-i18n="hover-to-wake">HOVER TO WAKE</span><span class="t-touch" data-i18n="tap-to-wake">TAP TO WAKE</span></span></div></div>
     </div>
   </article>
 
@@ -786,35 +823,35 @@
   <div class="tri">
     <article class="panel" id="canto-2" data-depth="CANTO II" style="--g:159,220,255">
       <div class="bg" aria-hidden="true"><img srcset="../assets/rubys-flame/scene_ii_m.webp 800w, ../assets/rubys-flame/scene_ii.webp 1181w" sizes="(max-width:980px) 84vw, 34vw" src="../assets/rubys-flame/scene_ii.webp" alt="" width="1181" height="940" loading="lazy"></div>
-      <div class="art"><div class="gd" style="--k:24;--d:4.4s;--ar:302/240;--g:159,220,255" tabindex="0" role="button" aria-pressed="false" aria-label="Animate Prism"><div class="fr"><img src="../assets/rubys-flame/guardian_prisma_anim.webp" alt="Prism, a crystal owl Guardian" width="7248" height="240" loading="lazy"></div></div></div>
+      <div class="art"><div class="gd" style="--k:24;--d:4.4s;--ar:302/240;--g:159,220,255" tabindex="0" role="button" aria-pressed="false" aria-label="Animate Prism" data-i18n-aria="a-animate-prism"><div class="fr"><img src="../assets/rubys-flame/guardian_prisma_anim.webp" alt="Prism, a crystal owl Guardian" width="7248" height="240" loading="lazy" data-i18n-alt="a-prism-a-crystal-owl"></div></div></div>
       <div class="txt reveal">
         <span class="numeral" aria-hidden="true">II</span>
-        <span class="where">CANTO II · CRYSTAL CAVERN</span>
-        <h3>The Hungry Mirror</h3>
-        <p class="verse lines"><span>In the hall of a thousand cold mirrors,</span><span>every glint wants to steal yours.</span></p>
-        <p class="guard">Guardian <b>Prism</b> the Hungry Mirror</p>
+        <span class="where" data-i18n="canto-ii-crystal-cavern">CANTO II · CRYSTAL CAVERN</span>
+        <h3 data-i18n="the-hungry-mirror">The Hungry Mirror</h3>
+        <p class="verse lines" data-i18n-lines="v-in-the-hall-of"><span>In the hall of a thousand cold mirrors,</span><span>every glint wants to steal yours.</span></p>
+        <p class="guard" data-i18n-html="guardian-prism-the-hungry">Guardian <b>Prism</b> the Hungry Mirror</p>
       </div>
     </article>
     <article class="panel" id="canto-3" data-depth="CANTO III" style="--g:255,122,26">
       <div class="bg" aria-hidden="true"><img srcset="../assets/rubys-flame/scene_iii_m.webp 800w, ../assets/rubys-flame/scene_iii.webp 1589w" sizes="(max-width:980px) 84vw, 34vw" src="../assets/rubys-flame/scene_iii.webp" alt="" width="1589" height="941" loading="lazy"></div>
-      <div class="art"><div class="gd" style="--k:24;--d:4.4s;--ar:348/190;--g:255,122,26" tabindex="0" role="button" aria-pressed="false" aria-label="Animate Slag"><div class="fr"><img src="../assets/rubys-flame/guardian_escoria_anim.webp" alt="Slag, a molten wasp Guardian with lava stripes" width="8352" height="190" loading="lazy"></div></div></div>
+      <div class="art"><div class="gd" style="--k:24;--d:4.4s;--ar:348/190;--g:255,122,26" tabindex="0" role="button" aria-pressed="false" aria-label="Animate Slag" data-i18n-aria="a-animate-slag"><div class="fr"><img src="../assets/rubys-flame/guardian_escoria_anim.webp" alt="Slag, a molten wasp Guardian with lava stripes" width="8352" height="190" loading="lazy" data-i18n-alt="a-slag-a-molten-wasp"></div></div></div>
       <div class="txt reveal">
         <span class="numeral" aria-hidden="true">III</span>
-        <span class="where">CANTO III · LAVA CHAMBER</span>
-        <h3>The Forge of Bones</h3>
-        <p class="verse lines"><span>Here Ash forges its chains</span><span>in a fire that was once a brother to its own.</span></p>
-        <p class="guard">Guardian <b>Slag</b> the Bone Smith</p>
+        <span class="where" data-i18n="canto-iii-lava-chamber">CANTO III · LAVA CHAMBER</span>
+        <h3 data-i18n="the-forge-of-bones">The Forge of Bones</h3>
+        <p class="verse lines" data-i18n-lines="v-here-ash-forges-its"><span>Here Ash forges its chains</span><span>in a fire that was once a brother to its own.</span></p>
+        <p class="guard" data-i18n-html="guardian-slag-the-bone">Guardian <b>Slag</b> the Bone Smith</p>
       </div>
     </article>
     <article class="panel" id="canto-4" data-depth="CANTO IV" style="--g:150,240,170">
       <div class="bg" aria-hidden="true"><img srcset="../assets/rubys-flame/scene_iv_m.webp 800w, ../assets/rubys-flame/scene_iv.webp 1600w" sizes="(max-width:980px) 84vw, 34vw" src="../assets/rubys-flame/scene_iv.webp" alt="" width="1600" height="919" loading="lazy"></div>
-      <div class="art"><div class="gd" style="--k:24;--d:4.4s;--ar:305/240;--g:150,240,170" tabindex="0" role="button" aria-pressed="false" aria-label="Animate Mother Moth"><div class="fr"><img src="../assets/rubys-flame/guardian_tracamae_anim.webp" alt="Mother Moth, a pale green moth Guardian" width="7320" height="240" loading="lazy"></div></div></div>
+      <div class="art"><div class="gd" style="--k:24;--d:4.4s;--ar:305/240;--g:150,240,170" tabindex="0" role="button" aria-pressed="false" aria-label="Animate Mother Moth" data-i18n-aria="a-animate-mother-moth"><div class="fr"><img src="../assets/rubys-flame/guardian_tracamae_anim.webp" alt="Mother Moth, a pale green moth Guardian" width="7320" height="240" loading="lazy" data-i18n-alt="a-mother-moth-a-pale"></div></div></div>
       <div class="txt reveal">
         <span class="numeral" aria-hidden="true">IV</span>
-        <span class="where">CANTO IV · UNDERGROUND FOREST</span>
-        <h3>The Moth-Mother</h3>
-        <p class="verse lines"><span>Where the root glows in place of the sun,</span><span>something devours the light, leaf by leaf.</span></p>
-        <p class="guard">Guardian <b>Mother Moth</b> she who eats the light</p>
+        <span class="where" data-i18n="canto-iv-underground-forest">CANTO IV · UNDERGROUND FOREST</span>
+        <h3 data-i18n="the-moth-mother">The Moth-Mother</h3>
+        <p class="verse lines" data-i18n-lines="v-where-the-root-glows"><span>Where the root glows in place of the sun,</span><span>something devours the light, leaf by leaf.</span></p>
+        <p class="guard" data-i18n-html="guardian-mother-moth-she">Guardian <b>Mother Moth</b> she who eats the light</p>
       </div>
     </article>
   </div>
@@ -824,14 +861,14 @@
     <div class="bg" aria-hidden="true"><img srcset="../assets/rubys-flame/scene_v_m.webp 800w, ../assets/rubys-flame/scene_v.webp 1238w" sizes="100vw" src="../assets/rubys-flame/scene_v.webp" alt="" width="1238" height="941" loading="lazy"></div>
     <div class="wrap scene-inner">
       <div class="txt reveal">
-        <span class="ribbon">THE TURNING POINT</span>
+        <span class="ribbon" data-i18n="the-turning-point">THE TURNING POINT</span>
         <span class="numeral" aria-hidden="true">V</span>
-        <span class="where">CANTO V · EXIT AT DAWN</span>
-        <h3>The False Dawn</h3>
-        <p class="verse lines"><span>A tear of sky! Is this finally the end?</span><span>No. It's bait. The egg still cries deep below.</span></p>
-        <p class="guard">Guardian <b>the False Herald</b> who sells the sun for the egg</p>
+        <span class="where" data-i18n="canto-v-exit-at">CANTO V · EXIT AT DAWN</span>
+        <h3 data-i18n="the-false-dawn">The False Dawn</h3>
+        <p class="verse lines" data-i18n-lines="v-a-tear-of-sky"><span>A tear of sky! Is this finally the end?</span><span>No. It's bait. The egg still cries deep below.</span></p>
+        <p class="guard" data-i18n-html="guardian-the-false-herald">Guardian <b>the False Herald</b> who sells the sun for the egg</p>
       </div>
-      <div class="art"><div class="gd" style="--k:24;--d:3.55s;--ar:240/240;--g:255,205,110" tabindex="0" role="button" aria-pressed="false" aria-label="Animate the False Herald"><div class="fr"><img src="../assets/rubys-flame/guardian_arautofalso_anim.webp" alt="The False Herald, a golden eagle Guardian" width="5760" height="240" loading="lazy"></div></div></div>
+      <div class="art"><div class="gd" style="--k:24;--d:3.55s;--ar:240/240;--g:255,205,110" tabindex="0" role="button" aria-pressed="false" aria-label="Animate the False Herald" data-i18n-aria="a-animate-the-false-herald"><div class="fr"><img src="../assets/rubys-flame/guardian_arautofalso_anim.webp" alt="The False Herald, a golden eagle Guardian" width="5760" height="240" loading="lazy" data-i18n-alt="a-the-false-herald-a"></div></div></div>
     </div>
   </article>
 
@@ -841,45 +878,45 @@
       <div class="bg" aria-hidden="true"><img srcset="../assets/rubys-flame/scene_vi_m.webp 800w, ../assets/rubys-flame/scene_vi.webp 1600w" sizes="(max-width:1100px) 100vw, 50vw" src="../assets/rubys-flame/scene_vi.webp" alt="" width="1600" height="900" loading="lazy"></div>
       <div class="txt">
         <span class="numeral" aria-hidden="true">VI</span>
-        <span class="where">CANTO VI · ETERNAL ICE</span>
-        <h3>The Stopped Heart</h3>
-        <p class="verse lines"><span>Beneath the false morning, the cold —</span><span>where even time forgets to beat.</span></p>
-        <p class="guard">Guardian <b>Frosty</b> the Stopped Heart</p>
+        <span class="where" data-i18n="canto-vi-eternal-ice">CANTO VI · ETERNAL ICE</span>
+        <h3 data-i18n="the-stopped-heart">The Stopped Heart</h3>
+        <p class="verse lines" data-i18n-lines="v-beneath-the-false-morning"><span>Beneath the false morning, the cold —</span><span>where even time forgets to beat.</span></p>
+        <p class="guard" data-i18n-html="guardian-frosty-the-stopped">Guardian <b>Frosty</b> the Stopped Heart</p>
       </div>
-      <div class="art"><div class="gd" style="--k:24;--d:4.4s;--ar:333/240;--g:170,220,255" tabindex="0" role="button" aria-pressed="false" aria-label="Animate Frosty"><div class="fr"><img src="../assets/rubys-flame/guardian_gelido_anim.webp" alt="Frosty, a slender ice dragon Guardian" width="7992" height="240" loading="lazy"></div></div></div>
+      <div class="art"><div class="gd" style="--k:24;--d:4.4s;--ar:333/240;--g:170,220,255" tabindex="0" role="button" aria-pressed="false" aria-label="Animate Frosty" data-i18n-aria="a-animate-frosty"><div class="fr"><img src="../assets/rubys-flame/guardian_gelido_anim.webp" alt="Frosty, a slender ice dragon Guardian" width="7992" height="240" loading="lazy" data-i18n-alt="a-frosty-a-slender-ice"></div></div></div>
     </article>
     <article class="band reveal" id="canto-7" data-depth="CANTO VII" style="--g:150,235,170">
       <div class="bg" aria-hidden="true"><img srcset="../assets/rubys-flame/scene_vii_m.webp 800w, ../assets/rubys-flame/scene_vii.webp 1600w" sizes="(max-width:1100px) 100vw, 50vw" src="../assets/rubys-flame/scene_vii.webp" alt="" width="1600" height="900" loading="lazy"></div>
       <div class="txt">
         <span class="numeral" aria-hidden="true">VII</span>
-        <span class="where">CANTO VII · PHOSPHORESCENT SWAMP</span>
-        <h3>The Light That Deceives</h3>
-        <p class="verse lines"><span>Little lights call from the sweet mud:</span><span>“come, rest” — and you never leave again.</span></p>
-        <p class="guard">Guardian <b>Wisp</b> the Light That Deceives</p>
+        <span class="where" data-i18n="canto-vii-phosphorescent-swamp">CANTO VII · PHOSPHORESCENT SWAMP</span>
+        <h3 data-i18n="the-light-that-deceives">The Light That Deceives</h3>
+        <p class="verse lines" data-i18n-lines="v-little-lights-call-from"><span>Little lights call from the sweet mud:</span><span>“come, rest” — and you never leave again.</span></p>
+        <p class="guard" data-i18n-html="guardian-wisp-the-light">Guardian <b>Wisp</b> the Light That Deceives</p>
       </div>
-      <div class="art"><div class="gd" style="--k:24;--d:4.4s;--ar:348/204;--g:190,150,255" tabindex="0" role="button" aria-pressed="false" aria-label="Animate Wisp"><div class="fr"><img src="../assets/rubys-flame/guardian_fatua_anim.webp" alt="Wisp, a grinning violet will-o'-the-wisp Guardian" width="8352" height="204" loading="lazy"></div></div></div>
+      <div class="art"><div class="gd" style="--k:24;--d:4.4s;--ar:348/204;--g:190,150,255" tabindex="0" role="button" aria-pressed="false" aria-label="Animate Wisp" data-i18n-aria="a-animate-wisp"><div class="fr"><img src="../assets/rubys-flame/guardian_fatua_anim.webp" alt="Wisp, a grinning violet will-o'-the-wisp Guardian" width="8352" height="204" loading="lazy" data-i18n-alt="a-wisp-a-grinning-violet"></div></div></div>
     </article>
     <article class="band reveal" id="canto-8" data-depth="CANTO VIII" style="--g:255,180,90">
       <div class="bg" aria-hidden="true"><img srcset="../assets/rubys-flame/scene_viii_m.webp 800w, ../assets/rubys-flame/scene_viii.webp 1600w" sizes="(max-width:1100px) 100vw, 50vw" src="../assets/rubys-flame/scene_viii.webp" alt="" width="1600" height="919" loading="lazy"></div>
       <div class="txt">
         <span class="numeral" aria-hidden="true">VIII</span>
-        <span class="where">CANTO VIII · ABANDONED MINES</span>
-        <h3>She Who Spins the Dark</h3>
-        <p class="verse lines"><span>In the tunnels where others got lost,</span><span>a web stitches together the darkness of those who fall.</span></p>
-        <p class="guard">Guardian <b>the Weaver</b> keeper of the lost</p>
+        <span class="where" data-i18n="canto-viii-abandoned-mines">CANTO VIII · ABANDONED MINES</span>
+        <h3 data-i18n="she-who-spins-the">She Who Spins the Dark</h3>
+        <p class="verse lines" data-i18n-lines="v-in-the-tunnels-where"><span>In the tunnels where others got lost,</span><span>a web stitches together the darkness of those who fall.</span></p>
+        <p class="guard" data-i18n-html="guardian-the-weaver-keeper">Guardian <b>the Weaver</b> keeper of the lost</p>
       </div>
-      <div class="art"><div class="gd" style="--k:24;--d:4.4s;--ar:348/209;--g:255,180,90" tabindex="0" role="button" aria-pressed="false" aria-label="Animate the Weaver"><div class="fr"><img src="../assets/rubys-flame/guardian_tecela_anim.webp" alt="The Weaver, a bronze spider Guardian carrying a fire-spitting tank" width="8352" height="209" loading="lazy"></div></div></div>
+      <div class="art"><div class="gd" style="--k:24;--d:4.4s;--ar:348/209;--g:255,180,90" tabindex="0" role="button" aria-pressed="false" aria-label="Animate the Weaver" data-i18n-aria="a-animate-the-weaver"><div class="fr"><img src="../assets/rubys-flame/guardian_tecela_anim.webp" alt="The Weaver, a bronze spider Guardian carrying a fire-spitting tank" width="8352" height="209" loading="lazy" data-i18n-alt="a-the-weaver-a-bronze"></div></div></div>
     </article>
     <article class="band reveal" id="canto-9" data-depth="CANTO IX" style="--g:90,220,210">
       <div class="bg" aria-hidden="true"><img srcset="../assets/rubys-flame/scene_ix_m.webp 800w, ../assets/rubys-flame/scene_ix.webp 1558w" sizes="(max-width:1100px) 100vw, 50vw" src="../assets/rubys-flame/scene_ix.webp" alt="" width="1558" height="941" loading="lazy"></div>
       <div class="txt">
         <span class="numeral" aria-hidden="true">IX</span>
-        <span class="where">CANTO IX · FLOODED CAVERN</span>
-        <h3>The Drowner</h3>
-        <p class="verse lines"><span>The black water rises to put out</span><span>the last ember before the end.</span></p>
-        <p class="guard">Guardian <b>Abyssal</b> the dead tide</p>
+        <span class="where" data-i18n="canto-ix-flooded-cavern">CANTO IX · FLOODED CAVERN</span>
+        <h3 data-i18n="the-drowner">The Drowner</h3>
+        <p class="verse lines" data-i18n-lines="v-the-black-water-rises"><span>The black water rises to put out</span><span>the last ember before the end.</span></p>
+        <p class="guard" data-i18n-html="guardian-abyssal-the-dead">Guardian <b>Abyssal</b> the dead tide</p>
       </div>
-      <div class="art"><div class="gd" style="--k:20;--d:3.65s;--ar:348/230;--g:90,220,210" tabindex="0" role="button" aria-pressed="false" aria-label="Animate Abyssal"><div class="fr"><img src="../assets/rubys-flame/guardian_abissal_anim.webp" alt="Abyssal, a teal jellyfish Guardian" width="6960" height="230" loading="lazy"></div></div></div>
+      <div class="art"><div class="gd" style="--k:20;--d:3.65s;--ar:348/230;--g:90,220,210" tabindex="0" role="button" aria-pressed="false" aria-label="Animate Abyssal" data-i18n-aria="a-animate-abyssal"><div class="fr"><img src="../assets/rubys-flame/guardian_abissal_anim.webp" alt="Abyssal, a teal jellyfish Guardian" width="6960" height="230" loading="lazy" data-i18n-alt="a-abyssal-a-teal-jellyfish"></div></div></div>
     </article>
   </div>
 
@@ -896,13 +933,13 @@
     </div>
     <div class="wrap scene-inner">
       <span class="numeral" aria-hidden="true">X</span>
-      <div class="art"><div class="gd" style="--k:24;--d:3.4s;--ar:328/240;--g:140,200,255" tabindex="0" role="button" aria-pressed="false" aria-label="Animate Nix"><div class="fr"><img src="../assets/rubys-flame/guardian_nix_anim.webp" alt="Nix, an icy winged creature with crystal feathers" width="7872" height="240" loading="lazy"></div></div></div>
+      <div class="art"><div class="gd" style="--k:24;--d:3.4s;--ar:328/240;--g:140,200,255" tabindex="0" role="button" aria-pressed="false" aria-label="Animate Nix" data-i18n-aria="a-animate-nix"><div class="fr"><img src="../assets/rubys-flame/guardian_nix_anim.webp" alt="Nix, an icy winged creature with crystal feathers" width="7872" height="240" loading="lazy" data-i18n-alt="a-nix-an-icy-winged-2"></div></div></div>
       <div class="txt reveal">
-        <span class="ribbon ice">THE THRONE</span>
-        <span class="where">CANTO X · FROZEN CITADEL</span>
-        <h3>The Frozen Throne</h3>
-        <p class="verse lines"><span>In the depths of everything, on a throne of ice,</span><span>Nix laughs with your egg in his lap.</span></p>
-        <p class="guard">Waiting <b>Nix</b> lord of the hungry cold</p>
+        <span class="ribbon ice" data-i18n="the-throne">THE THRONE</span>
+        <span class="where" data-i18n="canto-x-frozen-citadel">CANTO X · FROZEN CITADEL</span>
+        <h3 data-i18n="the-frozen-throne">The Frozen Throne</h3>
+        <p class="verse lines" data-i18n-lines="v-in-the-depths-of"><span>In the depths of everything, on a throne of ice,</span><span>Nix laughs with your egg in his lap.</span></p>
+        <p class="guard" data-i18n-html="waiting-nix-lord-of">Waiting <b>Nix</b> lord of the hungry cold</p>
       </div>
     </div>
   </article>
@@ -916,9 +953,9 @@
     <i class="cold" style="left:82%;animation-duration:11s;animation-delay:2s;--dx:30px"></i>
   </div>
   <div class="wrap turn-grid reveal">
-    <h2>That is only <span class="cold-t">halfway down</span>.</h2>
+    <h2 data-i18n-html="that-is-only-halfway">That is only <span class="cold-t">halfway down</span>.</h2>
     <div>
-      <p>Ten more Cantos wait below the throne. And not every Guardian down here is a villain: some are just afraid.</p>
+      <p data-i18n="ten-more-cantos-wait">Ten more Cantos wait below the throne. And not every Guardian down here is a villain: some are just afraid.</p>
     </div>
   </div>
 </section>
@@ -928,25 +965,25 @@
   <div class="wrap">
     <div class="act-head reveal" data-depth="ACT II">
       <div>
-        <span class="kicker" style="color:#ff9c80">ACT II · THE DEEP</span>
-        <h2 class="h2" id="act2">Ten Cantos <em class="nw">no one</em> has told</h2>
+        <span class="kicker" style="color:#ff9c80" data-i18n="act-ii-the-deep">ACT II · THE DEEP</span>
+        <h2 class="h2" id="act2" data-i18n-html="ten-cantos-no-one">Ten Cantos <em class="nw">no one</em> has told</h2>
       </div>
-      <p class="lede">One verse per gate. The Stone will not name what waits. Swipe deeper.</p>
+      <p class="lede" data-i18n="one-verse-per-gate">One verse per gate. The Stone will not name what waits. Swipe deeper.</p>
     </div>
   </div>
   <div class="strip-wrap">
-    <div class="strip" id="strip" tabindex="0" role="region" aria-label="Cantos XI to XIX">
-      <article class="dc" data-depth="CANTO XI"><div class="bg" aria-hidden="true"><img src="../assets/rubys-flame/scene_xi.webp" alt="" width="1505" height="941" loading="lazy"></div><span class="num" aria-hidden="true">XI</span><h3>Salt Desert</h3><p class="verse">The ice cracked, but the ground didn't stop — something deeper calls from beneath the salt.</p></article>
-      <article class="dc" data-depth="CANTO XII"><div class="bg" aria-hidden="true"><img src="../assets/rubys-flame/scene_xii.webp" alt="" width="1600" height="919" loading="lazy"></div><span class="num" aria-hidden="true">XII</span><h3>Serpentine Rift</h3><p class="verse">A single rift, coiled in fear — it isn't hatred that holds her there.</p></article>
-      <article class="dc" data-depth="CANTO XIII" style="--g:255,120,60"><div class="bg" aria-hidden="true"><img src="../assets/rubys-flame/scene_xiii.webp" alt="" width="1600" height="919" loading="lazy"></div><div class="shadow" aria-hidden="true"><div class="gd" style="--k:24;--d:4.4s;--ar:348/188"><div class="fr"><img src="../assets/rubys-flame/guardian_cerne_anim.webp" alt="" width="8352" height="188" loading="lazy"></div></div></div><span class="num" aria-hidden="true">XIII</span><h3>Heart of Stone</h3><p class="verse">Here the stone pulses as if it had bones — and the world now seems a body.</p></article>
-      <article class="dc" data-depth="CANTO XIV" style="--g:230,120,255"><div class="bg" aria-hidden="true"><img src="../assets/rubys-flame/scene_xiv.webp" alt="" width="1600" height="919" loading="lazy"></div><span class="num" aria-hidden="true">XIV</span><h3>Spore Grove</h3><p class="verse">A thousand voices in a single breath whisper: “she wakes. she feels. she comes.”</p></article>
-      <article class="dc" data-depth="CANTO XV" style="--g:200,150,255"><div class="bg" aria-hidden="true"><img src="../assets/rubys-flame/scene_xv.webp" alt="" width="1600" height="919" loading="lazy"></div><div class="shadow" aria-hidden="true"><div class="gd" style="--k:24;--d:4.4s;--ar:327/240"><div class="fr"><img src="../assets/rubys-flame/guardian_vigilia_anim.webp" alt="" width="7848" height="240" loading="lazy"></div></div></div><span class="num" aria-hidden="true">XV</span><h3>Lilac Moss Garden</h3><p class="verse">It is the prettiest place so far. And something here already knows her name.</p></article>
-      <article class="dc" data-depth="CANTO XVI" style="--g:160,210,220"><div class="bg" aria-hidden="true"><img src="../assets/rubys-flame/scene_xvi.webp" alt="" width="1505" height="941" loading="lazy"></div><span class="num" aria-hidden="true">XVI</span><h3>Veil of Clouds</h3><p class="verse">Those who descended before her float here — none came back to tell the tale.</p></article>
-      <article class="dc" data-depth="CANTO XVII" style="--g:120,160,255"><div class="bg" aria-hidden="true"><img src="../assets/rubys-flame/scene_xvii.webp" alt="" width="1589" height="941" loading="lazy"></div><span class="num" aria-hidden="true">XVII</span><h3>Underground River</h3><p class="verse">Even the water here wants to swallow — something hungry has already reached the river.</p></article>
-      <article class="dc" data-depth="CANTO XVIII" style="--g:255,190,70"><div class="bg" aria-hidden="true"><img src="../assets/rubys-flame/scene_xviii.webp" alt="" width="1555" height="941" loading="lazy"></div><div class="shadow" aria-hidden="true"><div class="gd" style="--k:24;--d:2.3s;--ar:287/240"><div class="fr"><img src="../assets/rubys-flame/guardian_rainha_quitina_anim.webp" alt="" width="6888" height="240" loading="lazy"></div></div></div><span class="num" aria-hidden="true">XVIII</span><h3>Chitin Hive</h3><p class="verse">An entire colony turned into shells, trying to hide from what is coming.</p></article>
-      <article class="dc" data-depth="CANTO XIX" style="--g:190,215,240"><div class="bg" aria-hidden="true"><img src="../assets/rubys-flame/scene_xix.webp" alt="" width="1555" height="941" loading="lazy"></div><span class="num" aria-hidden="true">XIX</span><h3>Howling Cliffs</h3><p class="verse">The wind here howls too deep to be just wind — it is the breath of something waking.</p></article>
+    <div class="strip" id="strip" tabindex="0" role="region" aria-label="Cantos XI to XIX" data-i18n-aria="a-cantos-xi-to-xix">
+      <article class="dc" data-depth="CANTO XI"><div class="bg" aria-hidden="true"><img src="../assets/rubys-flame/scene_xi.webp" alt="" width="1505" height="941" loading="lazy"></div><span class="num" aria-hidden="true">XI</span><h3 data-i18n="salt-desert">Salt Desert</h3><p class="verse" data-i18n="the-ice-cracked-but">The ice cracked, but the ground didn't stop — something deeper calls from beneath the salt.</p></article>
+      <article class="dc" data-depth="CANTO XII"><div class="bg" aria-hidden="true"><img src="../assets/rubys-flame/scene_xii.webp" alt="" width="1600" height="919" loading="lazy"></div><span class="num" aria-hidden="true">XII</span><h3 data-i18n="serpentine-rift">Serpentine Rift</h3><p class="verse" data-i18n="a-single-rift-coiled">A single rift, coiled in fear — it isn't hatred that holds her there.</p></article>
+      <article class="dc" data-depth="CANTO XIII" style="--g:255,120,60"><div class="bg" aria-hidden="true"><img src="../assets/rubys-flame/scene_xiii.webp" alt="" width="1600" height="919" loading="lazy"></div><div class="shadow" aria-hidden="true"><div class="gd" style="--k:24;--d:4.4s;--ar:348/188"><div class="fr"><img src="../assets/rubys-flame/guardian_cerne_anim.webp" alt="" width="8352" height="188" loading="lazy"></div></div></div><span class="num" aria-hidden="true">XIII</span><h3 data-i18n="heart-of-stone">Heart of Stone</h3><p class="verse" data-i18n="here-the-stone-pulses">Here the stone pulses as if it had bones — and the world now seems a body.</p></article>
+      <article class="dc" data-depth="CANTO XIV" style="--g:230,120,255"><div class="bg" aria-hidden="true"><img src="../assets/rubys-flame/scene_xiv.webp" alt="" width="1600" height="919" loading="lazy"></div><span class="num" aria-hidden="true">XIV</span><h3 data-i18n="spore-grove">Spore Grove</h3><p class="verse" data-i18n="a-thousand-voices-in">A thousand voices in a single breath whisper: “she wakes. she feels. she comes.”</p></article>
+      <article class="dc" data-depth="CANTO XV" style="--g:200,150,255"><div class="bg" aria-hidden="true"><img src="../assets/rubys-flame/scene_xv.webp" alt="" width="1600" height="919" loading="lazy"></div><div class="shadow" aria-hidden="true"><div class="gd" style="--k:24;--d:4.4s;--ar:327/240"><div class="fr"><img src="../assets/rubys-flame/guardian_vigilia_anim.webp" alt="" width="7848" height="240" loading="lazy"></div></div></div><span class="num" aria-hidden="true">XV</span><h3 data-i18n="lilac-moss-garden">Lilac Moss Garden</h3><p class="verse" data-i18n="it-is-the-prettiest">It is the prettiest place so far. And something here already knows her name.</p></article>
+      <article class="dc" data-depth="CANTO XVI" style="--g:160,210,220"><div class="bg" aria-hidden="true"><img src="../assets/rubys-flame/scene_xvi.webp" alt="" width="1505" height="941" loading="lazy"></div><span class="num" aria-hidden="true">XVI</span><h3 data-i18n="veil-of-clouds">Veil of Clouds</h3><p class="verse" data-i18n="those-who-descended-before">Those who descended before her float here — none came back to tell the tale.</p></article>
+      <article class="dc" data-depth="CANTO XVII" style="--g:120,160,255"><div class="bg" aria-hidden="true"><img src="../assets/rubys-flame/scene_xvii.webp" alt="" width="1589" height="941" loading="lazy"></div><span class="num" aria-hidden="true">XVII</span><h3 data-i18n="underground-river">Underground River</h3><p class="verse" data-i18n="even-the-water-here">Even the water here wants to swallow — something hungry has already reached the river.</p></article>
+      <article class="dc" data-depth="CANTO XVIII" style="--g:255,190,70"><div class="bg" aria-hidden="true"><img src="../assets/rubys-flame/scene_xviii.webp" alt="" width="1555" height="941" loading="lazy"></div><div class="shadow" aria-hidden="true"><div class="gd" style="--k:24;--d:2.3s;--ar:287/240"><div class="fr"><img src="../assets/rubys-flame/guardian_rainha_quitina_anim.webp" alt="" width="6888" height="240" loading="lazy"></div></div></div><span class="num" aria-hidden="true">XVIII</span><h3 data-i18n="chitin-hive">Chitin Hive</h3><p class="verse" data-i18n="an-entire-colony-turned">An entire colony turned into shells, trying to hide from what is coming.</p></article>
+      <article class="dc" data-depth="CANTO XIX" style="--g:190,215,240"><div class="bg" aria-hidden="true"><img src="../assets/rubys-flame/scene_xix.webp" alt="" width="1555" height="941" loading="lazy"></div><span class="num" aria-hidden="true">XIX</span><h3 data-i18n="howling-cliffs">Howling Cliffs</h3><p class="verse" data-i18n="the-wind-here-howls">The wind here howls too deep to be just wind — it is the breath of something waking.</p></article>
     </div>
-    <div class="wrap strip-nav"><button type="button" data-dir="-1" aria-label="Scroll the Cantos back">&#8592;</button><button type="button" data-dir="1" aria-label="Scroll the Cantos forward">&#8594;</button></div>
+    <div class="wrap strip-nav"><button type="button" data-dir="-1" aria-label="Scroll the Cantos back" data-i18n-aria="a-scroll-the-cantos-back">&#8592;</button><button type="button" data-dir="1" aria-label="Scroll the Cantos forward" data-i18n-aria="a-scroll-the-cantos-forward">&#8594;</button></div>
   </div>
 
   <div class="wrap">
@@ -954,9 +991,9 @@
       <div class="bg" aria-hidden="true"><img src="../assets/rubys-flame/scene_xx.webp" alt="" width="1555" height="941" loading="lazy"></div>
       <div class="seal" aria-hidden="true">? ? ?</div>
       <div>
-        <span class="where">CANTO XX · WORLD'S CORE · SEALED</span>
-        <p class="verse lines"><span>At the center of everything, neither cold nor fire —</span><span>only hunger, waiting since before the sun.</span></p>
-        <span class="ask">WHAT DOES IT WANT? WHERE IS THE SPARK?</span>
+        <span class="where" data-i18n="canto-xx-world-s">CANTO XX · WORLD'S CORE · SEALED</span>
+        <p class="verse lines" data-i18n-lines="v-at-the-center-of"><span>At the center of everything, neither cold nor fire —</span><span>only hunger, waiting since before the sun.</span></p>
+        <span class="ask" data-i18n="what-does-it-want">WHAT DOES IT WANT? WHERE IS THE SPARK?</span>
       </div>
     </article>
   </div>
@@ -967,41 +1004,41 @@
   <div class="wrap">
     <div class="act-head reveal">
       <div>
-        <span class="kicker">BEFORE YOU DESCEND</span>
-        <h2 class="h2">A small dragon, <em class="fire">a long way down</em></h2>
+        <span class="kicker" data-i18n="before-you-descend">BEFORE YOU DESCEND</span>
+        <h2 class="h2" data-i18n-html="a-small-dragon-a">A small dragon, <em class="fire">a long way down</em></h2>
       </div>
     </div>
     <div class="fx">
       <div class="f hero-f reveal">
         <div>
-          <span class="big fire-t">Free</span>
-          <h3>Free to play, your way</h3>
-          <p>No account, no login. Just open it and fly.</p>
+          <span class="big fire-t" data-i18n="free">Free</span>
+          <h3 data-i18n="free-to-play-your">Free to play, your way</h3>
+          <p data-i18n="no-account-no-login">No account, no login. Just open it and fly.</p>
         </div>
         <div class="split">
-          <div class="opt"><b>Free version</b><span>With ads. Needs internet to start a run.</span></div>
-          <div class="opt ice"><b>Remove ads · one-time purchase</b><span>No ads, fully offline.</span></div>
+          <div class="opt"><b data-i18n="free-version">Free version</b><span data-i18n="with-ads-needs-internet">With ads. Needs internet to start a run.</span></div>
+          <div class="opt ice"><b data-i18n="remove-ads-one-time">Remove ads · one-time purchase</b><span data-i18n="no-ads-fully-offline">No ads, fully offline.</span></div>
         </div>
       </div>
       <div class="f reveal">
         <span class="big fire-t">20</span>
-        <h3>Cantos and Guardians</h3>
-        <p>Twenty worlds, each with its own Guardian.</p>
+        <h3 data-i18n="cantos-and-guardians">Cantos and Guardians</h3>
+        <p data-i18n="twenty-worlds-each-with">Twenty worlds, each with its own Guardian.</p>
       </div>
       <div class="f ice reveal">
         <span class="big cold-t">3</span>
-        <h3>Difficulty levels</h3>
-        <p>Left-handed mode included.</p>
+        <h3 data-i18n="difficulty-levels">Difficulty levels</h3>
+        <p data-i18n="left-handed-mode-included">Left-handed mode included.</p>
       </div>
       <div class="f ice reveal">
         <span class="big cold-t">5</span>
-        <h3>Languages</h3>
+        <h3 data-i18n="languages">Languages</h3>
         <ul class="langs" aria-label="Languages"><li>English</li><li>Português</li><li>Español</li><li lang="ja">日本語</li><li lang="ko">한국어</li></ul>
       </div>
       <div class="f reveal">
         <span class="big fire-t">2</span>
-        <h3>Thumbs, one dragon</h3>
-        <p>Flap on the right, fire on the left.</p>
+        <h3 data-i18n="thumbs-one-dragon">Thumbs, one dragon</h3>
+        <p data-i18n="flap-on-the-right">Flap on the right, fire on the left.</p>
       </div>
     </div>
   </div>
@@ -1010,18 +1047,18 @@
 <!-- ======================= FINALE ======================= -->
 <section class="finale" id="get" data-depth="DESCEND">
   <div class="wrap finale-grid">
-    <div class="ruby" role="img" aria-label="Ruby flying"><div class="frames"><img src="../assets/rubys-flame/ruby_fly.webp" alt="" width="7600" height="289" loading="lazy"></div></div>
+    <div class="ruby" role="img" aria-label="Ruby flying" data-i18n-aria="a-ruby-flying"><div class="frames"><img src="../assets/rubys-flame/ruby_fly.webp" alt="" width="7600" height="289" loading="lazy"></div></div>
     <div class="reveal">
-      <h2>Descend, little Ruby</h2>
-      <p>The Spark is somewhere in the deep. <span class="nw">Bring it home.</span></p>
+      <h2 data-i18n="descend-little-ruby">Descend, little Ruby</h2>
+      <p data-i18n-html="the-spark-is-somewhere">The Spark is somewhere in the deep. <span class="nw">Bring it home.</span></p>
       <div class="cta-row">
       <a class="btn btn-play" href="https://play.google.com/store/apps/details?id=com.rodrigox.rubysflame" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3.5v17c0 .4.2.7.5.9l9.6-9.4L3.5 2.6c-.3.2-.5.5-.5.9zM16.8 12l2.7-1.6c.7-.4.7-1.4 0-1.8L16.5 7 13.7 9.8 16.8 12zM4.3 21.4l9-8.8 2.4 2.4-9.9 6.9c-.5.3-1.1.1-1.5-.5zM4.3 2.6l9.9 6.9-2.4 2.4-9-8.8c.4-.6 1-.8 1.5-.5z"/></svg>
-          <span class="t"><small>Get it on</small><b>Google Play</b></span>
+          <span class="t"><small data-i18n="get-it-on">Get it on</small><b>Google Play</b></span>
         </a>
-        <a class="btn btn-play btn-store" href="https://apps.apple.com/app/id6841659814" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.03-2.4 1.96-3.55 2.05-3.6-1.12-1.63-2.86-1.86-3.48-1.88-1.48-.15-2.9.87-3.65.87-.75 0-1.92-.85-3.15-.83-1.62.02-3.12.94-3.95 2.39-1.69 2.93-.43 7.26 1.21 9.64.8 1.16 1.76 2.47 3.01 2.42 1.21-.05 1.67-.78 3.13-.78 1.46 0 1.87.78 3.15.75 1.3-.02 2.12-1.18 2.92-2.35.92-1.35 1.3-2.65 1.32-2.72-.03-.01-2.53-.97-2.56-3.86zM14 5.5c.66-.8 1.11-1.92.99-3.03-.96.04-2.12.64-2.8 1.44-.61.71-1.15 1.85-1.01 2.94 1.07.08 2.16-.54 2.82-1.35z"/></svg><span class="t"><small>Download on the</small><b>App Store</b></span></a>
+        <a class="btn btn-play btn-store" href="https://apps.apple.com/app/id6841659814" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.03-2.4 1.96-3.55 2.05-3.6-1.12-1.63-2.86-1.86-3.48-1.88-1.48-.15-2.9.87-3.65.87-.75 0-1.92-.85-3.15-.83-1.62.02-3.12.94-3.95 2.39-1.69 2.93-.43 7.26 1.21 9.64.8 1.16 1.76 2.47 3.01 2.42 1.21-.05 1.67-.78 3.13-.78 1.46 0 1.87.78 3.15.75 1.3-.02 2.12-1.18 2.92-2.35.92-1.35 1.3-2.65 1.32-2.72-.03-.01-2.53-.97-2.56-3.86zM14 5.5c.66-.8 1.11-1.92.99-3.03-.96.04-2.12.64-2.8 1.44-.61.71-1.15 1.85-1.01 2.94 1.07.08 2.16-.54 2.82-1.35z"/></svg><span class="t"><small data-i18n="download-on-the">Download on the</small><b>App Store</b></span></a>
       </div>
-      <ul class="chips"><li>Free with ads</li><li>Offline with Remove ads</li><li>No login</li><li>5 languages</li></ul>
+      <ul class="chips"><li data-i18n="free-with-ads">Free with ads</li><li data-i18n="offline-with-remove-ads">Offline with Remove ads</li><li data-i18n="no-login">No login</li><li data-i18n="5-languages">5 languages</li></ul>
     </div>
   </div>
 </section>
@@ -1030,23 +1067,91 @@
   <div class="wrap">
     <div class="fb"><img src="../assets/rubys-flame/icon_512.jpg" alt="" width="32" height="32" loading="lazy"><span>© <span id="yr">2026</span> rodrigox · Ruby's Flame</span></div>
     <div class="flinks">
-      <a href="../">All games</a>
+      <a href="../" data-i18n="all-games">All games</a>
       <a href="https://play.google.com/store/apps/details?id=com.rodrigox.rubysflame" target="_blank" rel="noopener">Google Play</a>
       <a href="https://apps.apple.com/app/id6841659814" target="_blank" rel="noopener">App Store</a>
-      <a href="support/">Support</a>
-      <a href="privacy/">Privacy Policy</a>
+      <a href="support/" data-i18n="support">Support</a>
+      <a href="privacy/" data-i18n="privacy-policy">Privacy Policy</a>
     </div>
   </div>
 </footer>
 
+<script src="i18n.js"></script>
 <script>
 (function(){
   var d=document,root=d.documentElement;
   d.getElementById('yr').textContent=new Date().getFullYear();
+  // ---------- language: data-i18n swaps text in place (English stays in the HTML as the source) ----------
+  var T=window.RF_I18N||{},LANGS=['en','pt','es','ja','ko'],lang='en',gaugeLabel=null;
+  var els=[].slice.call(d.querySelectorAll('[data-i18n],[data-i18n-html],[data-i18n-lines],[data-i18n-alt],[data-i18n-aria],[data-depth]'));
+  els.forEach(function(e){
+    if(e.hasAttribute('data-i18n-lines'))e.__en=[].map.call(e.children,function(s){return s.textContent;});
+    else if(e.hasAttribute('data-i18n-html'))e.__en=e.innerHTML;
+    else if(e.hasAttribute('data-i18n'))e.__en=e.textContent;
+    if(e.hasAttribute('data-i18n-alt'))e.__alt=e.getAttribute('alt');
+    if(e.hasAttribute('data-i18n-aria'))e.__aria=e.getAttribute('aria-label');
+    if(e.hasAttribute('data-depth'))e.__depth=e.getAttribute('data-depth');
+  });
+  var metaDesc=d.querySelector('meta[name="description"]'),enTitle=d.title,enDesc=metaDesc&&metaDesc.content;
+  function roman(s){var m={I:1,V:5,X:10,L:50},n=0,p=0,i,v;for(i=s.length-1;i>=0;i--){v=m[s[i]];if(!v)return s;n+=v<p?-v:v;p=v;}return n;}
+  function depthOf(dict,orig){
+    if(!dict)return orig;
+    if(dict['d:'+orig])return dict['d:'+orig];
+    var m=/^CANTO (\S+)$/.exec(orig);
+    if(m&&dict._canto)return dict._canto.replace('{0}',lang==='ko'?roman(m[1]):m[1]);
+    return orig;
+  }
+  function setLang(l,save){
+    if(LANGS.indexOf(l)<0)l='en';
+    lang=l;var dict=l==='en'?null:T[l];if(l!=='en'&&!dict){dict=null;}
+    root.lang=l;
+    els.forEach(function(e){
+      var k;
+      if((k=e.getAttribute('data-i18n-lines'))!==null){
+        var lines=(dict&&dict[k]!=null)?String(dict[k]).split('\n'):e.__en;
+        e.textContent='';
+        lines.forEach(function(t,i){var s=d.createElement('span');s.textContent=t;s.style.setProperty('--i',i);e.appendChild(s);});
+      }else if((k=e.getAttribute('data-i18n-html'))!==null){e.innerHTML=(dict&&dict[k]!=null)?dict[k]:e.__en;}
+      else if((k=e.getAttribute('data-i18n'))!==null){e.textContent=(dict&&dict[k]!=null)?dict[k]:e.__en;}
+      if((k=e.getAttribute('data-i18n-alt'))!==null)e.setAttribute('alt',(dict&&dict[k]!=null)?dict[k]:e.__alt);
+      if((k=e.getAttribute('data-i18n-aria'))!==null)e.setAttribute('aria-label',(dict&&dict[k]!=null)?dict[k]:e.__aria);
+      if(e.__depth!==undefined)e.setAttribute('data-depth',depthOf(dict,e.__depth));
+    });
+    d.title=(dict&&dict._title)||enTitle;
+    if(metaDesc)metaDesc.content=(dict&&dict._desc)||enDesc;
+    if(gaugeLabel)gaugeLabel.textContent=gaugeLabel.__src?gaugeLabel.__src.getAttribute('data-depth'):depthOf(dict,'SURFACE');
+    var cur=d.querySelector('#lang .cur');if(cur)cur.textContent=l.toUpperCase();
+    [].forEach.call(d.querySelectorAll('#lang-menu button'),function(b){if(b.getAttribute('data-lang')===l)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');});
+    if(l==='ja'||l==='ko'){
+      if(!d.getElementById('cjk-'+l)){
+        var f=l==='ja'?'family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;700;900':'family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;700;900';
+        var lk=d.createElement('link');lk.id='cjk-'+l;lk.rel='stylesheet';lk.href='https://fonts.googleapis.com/css2?'+f+'&display=swap';d.head.appendChild(lk);
+      }
+    }
+    if(save){try{localStorage.setItem('rf-lang',l);}catch(e){}}
+  }
+  function detect(){
+    var q=/[?&]lang=(\w+)/.exec(location.search);if(q&&LANGS.indexOf(q[1])>=0)return q[1];
+    try{var s=localStorage.getItem('rf-lang');if(s&&LANGS.indexOf(s)>=0)return s;}catch(e){}
+    var nl=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'en'];
+    for(var i=0;i<nl.length;i++){var c=String(nl[i]).toLowerCase().slice(0,2);if(LANGS.indexOf(c)>=0)return c;}
+    return 'en';
+  }
+  setLang(detect(),false);
+  (function(){
+    var box=d.getElementById('lang');if(!box)return;
+    var btn=box.querySelector('.lang-btn'),menu=d.getElementById('lang-menu');
+    function open(o){menu.hidden=!o;btn.setAttribute('aria-expanded',o?'true':'false');if(o){var a=menu.querySelector('[aria-current]')||menu.querySelector('button');a.focus();}}
+    btn.addEventListener('click',function(){open(menu.hidden);});
+    menu.addEventListener('click',function(e){var b=e.target.closest('button[data-lang]');if(!b)return;setLang(b.getAttribute('data-lang'),true);open(false);btn.focus();});
+    d.addEventListener('click',function(e){if(!menu.hidden&&!box.contains(e.target))open(false);});
+    d.addEventListener('keydown',function(e){if(e.key==='Escape'&&!menu.hidden){open(false);btn.focus();}});
+  })();
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   // number the verse lines so they appear one by one
   d.querySelectorAll('.lines').forEach(function(p){p.querySelectorAll(':scope > span').forEach(function(s,i){s.style.setProperty('--i',i);});});
   var gauge=d.querySelector('.gauge'),label=gauge.querySelector('b');
+  gaugeLabel=label;label.textContent=depthOf(lang==='en'?null:T[lang],'SURFACE');
   if(!('IntersectionObserver' in window)){
     d.querySelectorAll('.reveal,.lines').forEach(function(e){e.classList.add('in');});
   }else{
@@ -1055,7 +1160,7 @@
     // verse lines that are not inside a .reveal block (bands, panels' own reveal covers them)
     d.querySelectorAll('.lines').forEach(function(e){if(!e.closest('.reveal'))io.observe(e);});
     // depth gauge label
-    var dio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)label.textContent=e.target.getAttribute('data-depth');});},{rootMargin:'-45% 0px -45% 0px'});
+    var dio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){label.__src=e.target;label.textContent=e.target.getAttribute('data-depth');}});},{rootMargin:'-45% 0px -45% 0px'});
     d.querySelectorAll('[data-depth]').forEach(function(e){dio.observe(e);});
   }
   // Guardians: hover (mouse) or tap/Enter/Space (touch, keyboard) toggles the animation
