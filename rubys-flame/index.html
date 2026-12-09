@@ -121,6 +121,7 @@
   .hint .t-touch{display:none;}
   @media (hover:none){.hint .t-touch{display:inline;}.hint .t-mouse{display:none;}}
   .gd.woke .hint{opacity:0;}
+  @media (hover:none){.hint{display:none;}}
 
   /* ---------- hero ---------- */
   .hero{--h:min(calc(100svh - 62px),900px);position:relative;height:var(--h);min-height:600px;overflow:hidden;isolation:isolate;background:#18263b;}
@@ -396,6 +397,14 @@
   .screen.big video{border-radius:18px;}
   .watch .screen-meta{justify-content:center;margin-top:22px;font-size:16px;}
   .play-grid.single{grid-template-columns:1fr;}
+  @media (max-width:760px),(orientation:landscape) and (max-height:500px){
+    .watch{padding-top:36px;}
+    .watch .wrap{padding-left:0;padding-right:0;}
+    .watch-head,.watch .screen-meta{padding-left:var(--pad);padding-right:var(--pad);}
+    .screen.big{max-width:none;width:100%;padding:0;border-radius:0;background:none;box-shadow:none;}
+    .screen.big::before{display:none;}
+    .screen.big video{border-radius:0;}
+  }
   @media (min-width:1101px){
     .play-grid.single .how{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-areas:"head pad" "notes pad";gap:0 clamp(28px,4vw,64px);align-items:center;}
     .play-grid.single .how > header{grid-area:head;grid-column:auto;align-self:end;}
@@ -561,8 +570,7 @@
     <div class="hero-copy">
       <h1><img src="../assets/rubys-flame/rf_logo.webp" alt="Ruby's Flame" width="760" height="301" fetchpriority="high"></h1>
       <p class="subtitle">A FABLE OF FIRE AND COLD</p>
-      <p class="whisper">“They say, those who remember: there was a time of fire.”</p>
-      <p class="tagline">The cold villain Nix stole the last dragon egg. Fly deep underground as <b>Ruby</b>, a small and stubborn dragon, breathe fire through <b>20 Cantos</b> and bring the Spark home.</p>
+      <p class="tagline">Nix stole the last dragon egg. Fly down as <b>Ruby</b>, breathe fire through <b>20 Cantos</b> and bring the Spark home.</p>
       <div class="cta-row">
         <a class="btn btn-play" href="https://play.google.com/store/apps/details?id=com.rodrigox.rubysflame" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3.5v17c0 .4.2.7.5.9l9.6-9.4L3.5 2.6c-.3.2-.5.5-.5.9zM16.8 12l2.7-1.6c.7-.4.7-1.4 0-1.8L16.5 7 13.7 9.8 16.8 12zM4.3 21.4l9-8.8 2.4 2.4-9.9 6.9c-.5.3-1.1.1-1.5-.5zM4.3 2.6l9.9 6.9-2.4 2.4-9-8.8c.4-.6 1-.8 1.5-.5z"/></svg>
@@ -588,7 +596,7 @@
     <div class="watch-head reveal">
       <span class="kicker">SEE IT IN ACTION</span>
       <h2 class="h2" id="watch-h">Fire against <span class="cold-t">the cold</span></h2>
-      <p class="lede">Real gameplay, straight from the game: flap through the caverns, breathe fire at what blocks the way and face the Guardian at the end of each Canto.</p>
+      <p class="lede">Real gameplay: flap through the caverns, breathe fire and face a Guardian at the end of each Canto.</p>
     </div>
     <div class="reveal">
       <div class="screen big">
@@ -597,7 +605,7 @@
           <a href="../assets/rubys-flame/gameplay.mp4">Watch the gameplay video</a>
         </video>
       </div>
-      <div class="screen-meta"><span>50 seconds of real gameplay</span><span>Turn the sound on</span><span>Played in landscape</span></div>
+      <div class="screen-meta"><span>50 seconds of real gameplay</span><span>Sound on</span></div>
     </div>
   </div>
 </section>
@@ -618,10 +626,6 @@
           <span>Descend, little Ruby. Canto by Canto.</span>
           <span>Bring your hatchling back to the sun.</span>
         </p>
-        <div class="stone">
-          <svg viewBox="0 0 120 120" fill="none" aria-hidden="true"><path d="M34 108 24 46c-1-8 4-18 14-24l16-10c4-2 9-2 13 0l16 10c10 6 15 16 14 24l-10 62z" fill="#221a35" stroke="#b99cff" stroke-width="3" stroke-linejoin="round"/><path d="M60 36v44M44 52l16 12 16-12M48 88h24" stroke="#d7c6ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <p><b>TOLD BY THE STONE THAT REMEMBERS</b>A voice with no body. It recites the legend in short verses, one at the gate of every Canto.</p>
-        </div>
       </div>
 
       <div class="cast reveal" aria-label="The cast">
@@ -629,19 +633,19 @@
           <div class="art"><div class="ruby" role="img" aria-label="Ruby, a small red dragon, flying"><div class="frames"><img src="../assets/rubys-flame/ruby_fly.webp" alt="" width="7600" height="289" loading="lazy"></div></div></div>
           <span class="role">THE LAST DRAGON</span>
           <h3>Ruby</h3>
-          <p>Small, red and not done yet. She breathes fire, and she does not turn back.</p>
+          <p>Small, red and not done yet.</p>
         </div>
         <div class="who egg">
           <div class="art"><img src="../assets/rubys-flame/spark_egg.webp" alt="The Spark, the last dragon egg, glowing from within" width="202" height="256" loading="lazy"></div>
           <span class="role">THE LAST FLAME</span>
           <h3>The Spark</h3>
-          <p>Her egg. Somewhere below, it is still warm.</p>
+          <p>Her egg. Still warm, somewhere below.</p>
         </div>
         <div class="who cold">
           <div class="art"><div class="nix" role="img" aria-label="Nix, an icy winged creature, flying"><img src="../assets/rubys-flame/nix_fly.webp" alt="" width="10880" height="240" loading="lazy"></div></div>
           <span class="role">LORD OF THE HUNGRY COLD</span>
           <h3>Nix</h3>
-          <p>Cruel, patient, frozen to the core. He fears one thing: a flame that gets close.</p>
+          <p>Cruel, patient, and afraid of a flame that gets close.</p>
         </div>
       </div>
     </div>
@@ -650,20 +654,17 @@
       <article class="chapter reveal">
         <span class="num">I · A TIME OF FIRE</span>
         <h3>The flame that kept the deep awake</h3>
-        <p>Long ago the world below was warm. Dragons carried the <em>First Flame</em>, passing it from one to the next, the way a hearth keeps a whole house awake.</p>
-        <p>It reached the very last of them, a little red dragon named <em>Ruby</em>. She laid a single egg: the <em>Spark</em>, the last flame of all.</p>
+        <p>Long ago the world below was warm, kept awake by the <em>First Flame</em>. It reached the last dragon, <em>Ruby</em>, who laid a single egg: the <em>Spark</em>.</p>
       </article>
       <article class="chapter cold reveal">
         <span class="num">II · THE COLD BELOW</span>
         <h3>Something at the bottom hated the warmth</h3>
-        <p>Where no sun has ever reached, <em>Nix</em> was awake. Born frozen, he hated everything that glowed, and his plan was cruel: put out the last flame and let winter keep the world.</p>
-        <p>So he stole the egg, carried it down, and set a Guardian to watch every cavern on the way.</p>
+        <p>At the bottom of the world, <em>Nix</em> hated everything that glowed. He stole the egg and set a Guardian to watch every cavern.</p>
       </article>
       <article class="chapter reveal">
         <span class="num">III · A VERY SMALL DRAGON</span>
         <h3>Not the strongest. The one who went.</h3>
-        <p>Ruby is not the biggest dragon the legend has known, nor the strongest. She is simply the one who did not stay behind.</p>
-        <p>Not for glory, not for treasure: for her child. Cave by cave, verse by verse, with nothing but her wings and a breath of flame.</p>
+        <p>Ruby is not the biggest or the strongest. She goes for her child, with nothing but her wings and a breath of flame.</p>
       </article>
     </div>
 
@@ -671,7 +672,7 @@
       <span class="q" aria-hidden="true">“</span>
       <div>
         <blockquote>The small flame is the one that lasts longest — learn to protect yours before anything else.</blockquote>
-        <figcaption>THE LAST THING HER MOTHER TOLD HER · ONE OF RUBY'S MEMORIES</figcaption>
+        <figcaption>WHAT HER MOTHER TOLD HER</figcaption>
       </div>
     </figure>
   </div>
@@ -685,7 +686,7 @@
         <header>
           <span class="kicker ice">HOW TO PLAY</span>
           <h2 class="h2">Two thumbs. <em class="fire">One dragon.</em></h2>
-          <p class="lede">Tap the right side of the screen to flap. Tap the left side to breathe fire. That is all you need to start.</p>
+          <p class="lede">Tap right to flap. Tap left to breathe fire.</p>
         </header>
         <div class="pad" role="img" aria-label="Gameplay screen split in two: tap the left half to breathe fire, tap the right half to flap">
           <div class="half left"><span class="tap"></span><span class="label"><span class="sc">Tap left</span><strong>Breathe fire</strong></span></div>
@@ -693,8 +694,8 @@
         </div>
         <ul class="notes">
           <li><svg viewBox="0 0 32 32" fill="none" stroke="#9fdcff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 5 11l6 6"/><path d="M5 11h15a7 7 0 0 1 0 14h-6"/></svg><span><b>Left-handed mode</b> swaps the sides.</span></li>
-          <li><svg viewBox="0 0 32 32" fill="none" stroke="#ffb347" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3l3.5 8.5L28 13l-6.5 6 2 9L16 23.5 8.5 28l2-9L4 13l8.5-1.5z"/></svg><span><b>Powers</b> drop from the creatures you defeat.</span></li>
-          <li><svg viewBox="0 0 32 32" fill="#ff7a1a" aria-hidden="true"><path d="M7 27c-2-5 2-8 2-12 2 2 2 4 2 4 0-5 3-8 3-12 4 4 4 8 4 8s1-2 1-4c3 4 6 9 3 16z"/></svg><span><b>Three difficulty levels</b>: pick your challenge.</span></li>
+          <li><svg viewBox="0 0 32 32" fill="none" stroke="#ffb347" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3l3.5 8.5L28 13l-6.5 6 2 9L16 23.5 8.5 28l2-9L4 13l8.5-1.5z"/></svg><span><b>Powers</b> drop from defeated creatures.</span></li>
+          <li><svg viewBox="0 0 32 32" fill="#ff7a1a" aria-hidden="true"><path d="M7 27c-2-5 2-8 2-12 2 2 2 4 2 4 0-5 3-8 3-12 4 4 4 8 4 8s1-2 1-4c3 4 6 9 3 16z"/></svg><span><b>Three difficulty levels.</b></span></li>
         </ul>
       </div>
     </div>
@@ -718,7 +719,7 @@
         <h2 class="h2" id="act1">Ten Cantos to the <span class="cold-t">Frozen Throne</span></h2>
       </div>
       <div>
-        <p class="lede">Every Canto is a world, and every world has a Guardian of the Nix. This is how the Stone tells it: one verse at the gate of each.</p>
+        <p class="lede">Every Canto is a world with its own Guardian. One verse at each gate.</p>
         <ul class="roman" aria-label="Jump to a Canto">
           <li><a href="#canto-1">I</a></li><li><a href="#canto-2">II</a></li><li><a href="#canto-3">III</a></li><li><a href="#canto-4">IV</a></li><li><a href="#canto-5">V</a></li>
           <li><a class="c" href="#canto-6">VI</a></li><li><a class="c" href="#canto-7">VII</a></li><li><a class="c" href="#canto-8">VIII</a></li><li><a class="c" href="#canto-9">IX</a></li><li><a class="c" href="#canto-10">X</a></li>
@@ -878,8 +879,7 @@
   <div class="wrap turn-grid reveal">
     <h2>That is only <span class="cold-t">halfway down</span>.</h2>
     <div>
-      <p>There are ten more Cantos below the throne. And the deeper Ruby goes, the less the cold seems to be the thing worth fearing.</p>
-      <p>Not every Guardian down here is a villain. Some are just afraid.</p>
+      <p>Ten more Cantos wait below the throne. And not every Guardian down here is a villain: some are just afraid.</p>
     </div>
   </div>
 </section>
@@ -892,7 +892,7 @@
         <span class="kicker" style="color:#ff9c80">ACT II · THE DEEP</span>
         <h2 class="h2" id="act2">Ten Cantos <em>no one</em> has told</h2>
       </div>
-      <p class="lede">The Stone speaks more quietly here. It will not name what waits in the dark, only give one verse at each gate. Swipe deeper.</p>
+      <p class="lede">One verse per gate. The Stone will not name what waits. Swipe deeper.</p>
     </div>
   </div>
   <div class="strip-wrap">
@@ -920,7 +920,6 @@
         <span class="ask">WHAT DOES IT WANT? WHERE IS THE SPARK?</span>
       </div>
     </article>
-    <p class="deep-note">The Stone will not say more. <strong>Some verses only make sense when you fly them yourself.</strong></p>
   </div>
 </section>
 
@@ -932,29 +931,28 @@
         <span class="kicker">BEFORE YOU DESCEND</span>
         <h2 class="h2">A small dragon, <em class="fire">a long way down</em></h2>
       </div>
-      <p class="lede">Everything you need to know before the first flap.</p>
     </div>
     <div class="fx">
       <div class="f hero-f reveal">
         <div>
           <span class="big fire-t">Free</span>
           <h3>Free to play, your way</h3>
-          <p>Download it free on Google Play. No account, no login: just open it and fly.</p>
+          <p>No account, no login. Just open it and fly.</p>
         </div>
         <div class="split">
-          <div class="opt"><b>Free version</b><span>With ads. Needs an internet connection to start a run.</span></div>
-          <div class="opt ice"><b>Remove ads · one-time purchase</b><span>No ads, and you can play fully offline.</span></div>
+          <div class="opt"><b>Free version</b><span>With ads. Needs internet to start a run.</span></div>
+          <div class="opt ice"><b>Remove ads · one-time purchase</b><span>No ads, fully offline.</span></div>
         </div>
       </div>
       <div class="f reveal">
         <span class="big fire-t">20</span>
         <h3>Cantos and Guardians</h3>
-        <p>Twenty worlds, each with its own creatures, its own verse and its own Guardian waiting at the end.</p>
+        <p>Twenty worlds, each with its own Guardian.</p>
       </div>
       <div class="f ice reveal">
         <span class="big cold-t">3</span>
         <h3>Difficulty levels</h3>
-        <p>Choose how hard the descent should be. Left-handed mode is included too.</p>
+        <p>Left-handed mode included.</p>
       </div>
       <div class="f ice reveal">
         <span class="big cold-t">5</span>
@@ -964,7 +962,7 @@
       <div class="f reveal">
         <span class="big fire-t">2</span>
         <h3>Thumbs, one dragon</h3>
-        <p>Flap on the right, fire on the left. Easy to learn, hard to master, with powers dropped by the creatures you defeat.</p>
+        <p>Flap on the right, fire on the left.</p>
       </div>
     </div>
   </div>
@@ -976,7 +974,7 @@
     <div class="ruby" role="img" aria-label="Ruby flying"><div class="frames"><img src="../assets/rubys-flame/ruby_fly.webp" alt="" width="7600" height="289" loading="lazy"></div></div>
     <div class="reveal">
       <h2>Descend, little Ruby</h2>
-      <p>The legend is waiting to be flown, one Canto at a time. The Spark is somewhere in the deep. Bring it home.</p>
+      <p>The Spark is somewhere in the deep. Bring it home.</p>
       <a class="btn btn-play" href="https://play.google.com/store/apps/details?id=com.rodrigox.rubysflame" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3.5v17c0 .4.2.7.5.9l9.6-9.4L3.5 2.6c-.3.2-.5.5-.5.9zM16.8 12l2.7-1.6c.7-.4.7-1.4 0-1.8L16.5 7 13.7 9.8 16.8 12zM4.3 21.4l9-8.8 2.4 2.4-9.9 6.9c-.5.3-1.1.1-1.5-.5zM4.3 2.6l9.9 6.9-2.4 2.4-9-8.8c.4-.6 1-.8 1.5-.5z"/></svg>
         <span class="t"><small>Get it on</small><b>Google Play</b></span>
@@ -1025,6 +1023,11 @@
     g.addEventListener('mouseenter',function(){g.classList.add('woke');});
   });
   d.querySelectorAll('.dc').forEach(function(c){var g=c.querySelector('.gd');if(g)c.addEventListener('click',function(){toggle(g);});});
+  // touch screens: a Guardian animates while it sits in the middle of the screen (vertical scroll or swipe)
+  if(!reduce&&window.matchMedia&&matchMedia('(hover: none)').matches&&'IntersectionObserver' in window){
+    var fio=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('playing',e.isIntersecting);if(e.isIntersecting)e.target.classList.add('woke');});},{rootMargin:'-32% -28% -32% -28%'});
+    d.querySelectorAll('.gd').forEach(function(g){fio.observe(g);});
+  }
   var scenes=[].slice.call(d.querySelectorAll('.scene .bg img')),ticking=false;
   function upd(){
     var max=root.scrollHeight-innerHeight,y=scrollY;
