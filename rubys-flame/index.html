@@ -386,6 +386,22 @@
   footer a{text-decoration:none;color:var(--parch);transition:color .2s;}
   footer a:hover{color:var(--flame);}
 
+
+  /* ---------- gameplay showcase ---------- */
+  .watch{position:relative;padding:clamp(48px,6vw,96px) 0 clamp(40px,5vw,80px);background:radial-gradient(ellipse 70% 60% at 50% 45%,rgba(61,127,196,.22),transparent 70%),radial-gradient(ellipse 50% 40% at 50% 100%,rgba(255,110,30,.12),transparent 70%),var(--abyss);}
+  .watch-head{text-align:center;max-width:760px;margin:0 auto clamp(26px,3vw,44px);}
+  .watch-head .lede{margin-left:auto;margin-right:auto;}
+  .screen.big{max-width:min(1360px,100%);margin:0 auto;padding:clamp(8px,.9vw,14px);border-radius:26px;box-shadow:0 40px 110px rgba(0,0,0,.7),0 0 110px rgba(255,110,30,.22),0 0 70px rgba(61,127,196,.22);}
+  .screen.big::before{content:"";position:absolute;inset:-3px;border-radius:29px;z-index:-1;background:conic-gradient(from 0deg,rgba(255,122,26,0),rgba(255,122,26,.6),rgba(159,220,255,.55),rgba(255,122,26,0));filter:blur(22px);opacity:.7;}
+  .screen.big video{border-radius:18px;}
+  .watch .screen-meta{justify-content:center;margin-top:22px;font-size:16px;}
+  .play-grid.single{grid-template-columns:1fr;}
+  @media (min-width:1101px){
+    .play-grid.single .how{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-areas:"head pad" "notes pad";gap:0 clamp(28px,4vw,64px);align-items:center;}
+    .play-grid.single .how > header{grid-area:head;grid-column:auto;align-self:end;}
+    .play-grid.single .how .pad{grid-area:pad;}
+    .play-grid.single .how .notes{grid-area:notes;margin-top:6px;align-self:start;}
+  }
   /* ---------- responsive ---------- */
   @media (min-width:1700px){
     body{font-size:19px;}
@@ -511,7 +527,7 @@
     <a class="brand" href="#top"><img src="../assets/rubys-flame/icon_512.jpg" alt="" width="36" height="36"><span>RUBY'S FLAME</span></a>
     <div class="links">
       <a href="#legend">The Legend</a>
-      <a href="#play">Gameplay</a>
+      <a href="#watch">Gameplay</a>
       <a href="#descent">The Descent</a>
       <a href="#deep">The Deep</a>
       <a href="#features">Features</a>
@@ -552,7 +568,7 @@
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3.5v17c0 .4.2.7.5.9l9.6-9.4L3.5 2.6c-.3.2-.5.5-.5.9zM16.8 12l2.7-1.6c.7-.4.7-1.4 0-1.8L16.5 7 13.7 9.8 16.8 12zM4.3 21.4l9-8.8 2.4 2.4-9.9 6.9c-.5.3-1.1.1-1.5-.5zM4.3 2.6l9.9 6.9-2.4 2.4-9-8.8c.4-.6 1-.8 1.5-.5z"/></svg>
           <span class="t"><small>Get it on</small><b>Google Play</b></span>
         </a>
-        <a class="btn btn-ghost" href="#play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>Watch gameplay</a>
+        <a class="btn btn-ghost" href="#watch"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>Watch gameplay</a>
       </div>
       <ul class="chips" aria-label="Highlights"><li>Free</li><li>Offline with Remove ads</li><li>No login</li><li>5 languages</li></ul>
     </div>
@@ -565,6 +581,26 @@
   </div>
   <a class="scroll-cue" href="#legend" aria-label="Scroll to the legend">DESCEND<span></span></a>
 </header>
+
+<!-- ======================= GAMEPLAY SHOWCASE ======================= -->
+<section class="watch" id="watch" data-depth="IN ACTION" aria-labelledby="watch-h">
+  <div class="wrap">
+    <div class="watch-head reveal">
+      <span class="kicker">SEE IT IN ACTION</span>
+      <h2 class="h2" id="watch-h">Fire against <span class="cold-t">the cold</span></h2>
+      <p class="lede">Real gameplay, straight from the game: flap through the caverns, breathe fire at what blocks the way and face the Guardian at the end of each Canto.</p>
+    </div>
+    <div class="reveal">
+      <div class="screen big">
+        <video controls playsinline preload="metadata" width="1280" height="592" poster="../assets/rubys-flame/gameplay_poster.jpg" aria-label="Ruby's Flame gameplay video">
+          <source src="../assets/rubys-flame/gameplay.mp4" type="video/mp4">
+          <a href="../assets/rubys-flame/gameplay.mp4">Watch the gameplay video</a>
+        </video>
+      </div>
+      <div class="screen-meta"><span>50 seconds of real gameplay</span><span>Turn the sound on</span><span>Played in landscape</span></div>
+    </div>
+  </div>
+</section>
 
 <!-- ======================= THE LEGEND ======================= -->
 <section class="legend" id="legend" data-depth="PROLOGUE">
@@ -644,16 +680,7 @@
 <!-- ======================= GAMEPLAY ======================= -->
 <section class="play" id="play" data-depth="LEARN TO FLY">
   <div class="wrap">
-    <div class="play-grid">
-      <div class="reveal">
-        <div class="screen">
-          <video controls playsinline preload="metadata" width="1280" height="592" poster="../assets/rubys-flame/gameplay_poster.jpg" aria-label="Ruby's Flame gameplay video">
-            <source src="../assets/rubys-flame/gameplay.mp4" type="video/mp4">
-            <a href="../assets/rubys-flame/gameplay.mp4">Watch the gameplay video</a>
-          </video>
-        </div>
-        <div class="screen-meta"><span>50 seconds of real gameplay</span><span>Turn the sound on</span><span>Played in landscape</span></div>
-      </div>
+    <div class="play-grid single">
       <div class="how reveal">
         <header>
           <span class="kicker ice">HOW TO PLAY</span>
