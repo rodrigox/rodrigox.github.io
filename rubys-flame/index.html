@@ -605,12 +605,12 @@
     </div>
     <div class="reveal">
       <div class="screen big">
-        <video controls playsinline preload="metadata" width="1280" height="592" poster="../assets/rubys-flame/gameplay_poster.jpg" aria-label="Ruby's Flame gameplay video">
+        <video controls muted loop playsinline preload="metadata" width="1280" height="592" poster="../assets/rubys-flame/gameplay_poster.jpg" aria-label="Ruby's Flame gameplay video">
           <source src="../assets/rubys-flame/gameplay.mp4" type="video/mp4">
           <a href="../assets/rubys-flame/gameplay.mp4">Watch the gameplay video</a>
         </video>
       </div>
-      <div class="screen-meta"><span>50 seconds of real gameplay</span><span>Sound on</span></div>
+      <div class="screen-meta"><span>50 seconds of real gameplay</span><span>Tap the speaker for sound</span></div>
     </div>
   </div>
 </section>
@@ -1054,6 +1054,18 @@
   }
   addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(upd);}},{passive:true});
   addEventListener('resize',upd);upd();
+  // gameplay video: plays (muted) while it is in view, pauses when it leaves; manual pause is respected
+  var vid=d.querySelector('.screen.big video');
+  if(vid&&!reduce&&'IntersectionObserver' in window){
+    var sys=false,manual=false;
+    vid.muted=true;
+    vid.addEventListener('pause',function(){if(sys)sys=false;else manual=true;});
+    vid.addEventListener('play',function(){manual=false;});
+    new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting){if(!manual){var p=vid.play();if(p&&p.catch)p.catch(function(){});}}
+      else if(!vid.paused){sys=true;vid.pause();}
+    });},{threshold:.6}).observe(vid);
+  }
   var strip=d.getElementById('strip');
   d.querySelectorAll('.strip-nav button').forEach(function(b){b.addEventListener('click',function(){
     strip.scrollBy({left:(+b.getAttribute('data-dir'))*Math.max(300,strip.clientWidth*.7),behavior:reduce?'auto':'smooth'});
